@@ -1,5 +1,7 @@
 <template>
   <header>
+  <h1>Uppsala Universitet</h1>  
+  <h2>Tekniska Fakultet</h2>
     <div v-bind:class="['hamburger', {'close': !hideNav}]" 
          v-on:click="toggleNav">
     </div>
