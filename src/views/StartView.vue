@@ -110,6 +110,37 @@ Välkommen till Teknisk-Naturvetenskapliga Fakulteten vid Uppsala Universitet! I
 </div>
 </div>
 
+<section id="games">
+<div class="wrapper">
+
+<div>
+            <h2>Valkompass</h2>
+            <img src="/img/kompass.png" style="width:200px;height:200px">
+            <p>Svara på frågor för att ta reda på vilken program som passar dig bäst!</p>
+            </div>
+
+            <div>
+            <h2>Flyttlådan</h2>
+            <img src="/img/box.png" style="width:200px;height:200px">
+            <p>Klicka på dina favoritämnen för att paras ihop med ditt framtida program</p>
+            </div>
+
+            <div>
+            <h2>Tiktok</h2>
+            <img src="/img/skrolla.png" style="width:200px;height:200px">
+            <p>Skrolla bland videos för att veta mer om programmen</p>
+            </div>
+
+            <div>
+            <h2>Jämför program</h2>
+            <img src="/img/vag.png" style="width:200px;height:200px">
+            <p>Klicka på flera program samtidigt för att jämföra olika program</p>
+            </div>
+        </div>
+
+        </section>
+
+
 </template>
 
 <script>
@@ -224,8 +255,13 @@ grid-template-columns: repeat(3, 1fr);
   background-color: white;  /* Svag bakgrundsfärg så rutan lyfts fram */
 }
 
-h1, h2, h3, th, p, td {
+h1, h2, h3, th, td {
   color: #990000;
+}
+
+.games {
+
+
 }
 
 </style>
