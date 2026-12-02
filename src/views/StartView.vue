@@ -119,11 +119,12 @@ Välkommen till Teknisk-Naturvetenskapliga Fakulteten vid Uppsala Universitet! I
             <p>Svara på frågor för att ta reda på vilken program som passar dig bäst!</p>
             </div>
 
-            <div>
+            <router-link to="/flyttladan" class="game-link">
             <h2>Flyttlådan</h2>
             <img src="/img/box.png" style="width:200px;height:200px">
             <p>Klicka på dina favoritämnen för att paras ihop med ditt framtida program</p>
-            </div>
+            </router-link>
+            
 
             <div>
             <h2>Tiktok</h2>
@@ -292,6 +293,21 @@ width: 100%
   margin: 0;
 }
 
+.game-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+  box-sizing: border-box;
+  text-decoration: none; /* Tar bort understrykningen */
+  color: inherit;        /* Behåller din vanliga textfärg */
+  cursor: pointer;
+}
+
+.game-link:hover {
+  opacity: 0.85;         /* Liten visuell effekt när man håller musen över */
+}
 
 
 </style>
