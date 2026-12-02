@@ -113,11 +113,11 @@ Välkommen till Teknisk-Naturvetenskapliga Fakulteten vid Uppsala Universitet! I
 <section id="games">
 <div class="wrapper">
 
-<div>
+            <router-link to="/Valkompass" class="game-link">
             <h2>Valkompass</h2>
             <img src="/img/kompass.png" style="width:200px;height:200px">
             <p>Svara på frågor för att ta reda på vilken program som passar dig bäst!</p>
-            </div>
+            </router-link>
 
             <router-link to="/flyttladan" class="game-link">
             <h2>Flyttlådan</h2>
@@ -126,17 +126,17 @@ Välkommen till Teknisk-Naturvetenskapliga Fakulteten vid Uppsala Universitet! I
             </router-link>
             
 
-            <div>
-            <h2>Tiktok</h2>
+            <router-link to="/skroll" class="game-link">
+            <h2>Skrolla</h2>
             <img src="/img/skroll.png" style="width:200px;height:200px">
             <p>Skrolla bland videos för att veta mer om programmen</p>
-            </div>
+            </router-link>
 
-            <div>
+            <router-link to="/jamfor" class="game-link">
             <h2>Jämför program</h2>
             <img src="/img/scale.png" style="width:200px;height:200px">
             <p>Klicka på flera program samtidigt för att jämföra olika program</p>
-            </div>
+            </router-link>
         </div>
 
         </section>
@@ -294,11 +294,6 @@ width: 100%
 }
 
 .game-link {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 0 20px;
   box-sizing: border-box;
   text-decoration: none; /* Tar bort understrykningen */
   color: inherit;        /* Behåller din vanliga textfärg */
@@ -306,7 +301,7 @@ width: 100%
 }
 
 .game-link:hover {
-  opacity: 0.85;         /* Liten visuell effekt när man håller musen över */
+  opacity: 0.75;         /* Liten visuell effekt när man håller musen över */
 }
 
 
