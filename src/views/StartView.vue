@@ -127,13 +127,13 @@ Välkommen till Teknisk-Naturvetenskapliga Fakulteten vid Uppsala Universitet! I
 
             <div>
             <h2>Tiktok</h2>
-            <img src="/img/skrolla.png" style="width:200px;height:200px">
+            <img src="/img/skroll.png" style="width:200px;height:200px">
             <p>Skrolla bland videos för att veta mer om programmen</p>
             </div>
 
             <div>
             <h2>Jämför program</h2>
-            <img src="/img/vag.png" style="width:200px;height:200px">
+            <img src="/img/scale.png" style="width:200px;height:200px">
             <p>Klicka på flera program samtidigt för att jämföra olika program</p>
             </div>
         </div>
@@ -255,13 +255,43 @@ grid-template-columns: repeat(3, 1fr);
   background-color: white;  /* Svag bakgrundsfärg så rutan lyfts fram */
 }
 
-h1, h2, h3, th, td {
+h1, h3, th, td {
   color: #990000;
 }
 
-.games {
 
-
+#games {
+  background-color: #990000;
+  width: 100%;
+  padding: 40px 0;        
+  margin-top: 60px;
 }
+
+.wrapper {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+width: 100%
+}
+.wrapper > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;       /* Centrerar rubrik, bild och text i varje kolumn */
+  text-align: center;
+  padding: 0 20px;           /* Luft på sidorna inuti varje fjärdedel så texten inte krockar */
+  box-sizing: border-box;
+}
+
+.wrapper img {
+  width: 160px;              /* Exakt samma storlek på alla 4 bildrutor */
+  height: 160px;
+  object-fit: contain;       /* Håller proportionerna utan att klippa bort delar av ikonerna */
+  margin: 15px 0;            /* Lika mycket luft över och under varje bild */
+}
+
+.wrapper h2, .wrapper p {
+  margin: 0;
+}
+
+
 
 </style>
