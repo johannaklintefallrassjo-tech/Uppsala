@@ -16,7 +16,7 @@ export default {
 </script>
 <style scoped>
   nav {
-    background-color: var(--theme-bg-color);
+    background-color: #990000;
     width:100%;
     height: 4em;
     display: grid;
