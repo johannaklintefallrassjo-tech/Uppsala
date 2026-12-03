@@ -31,11 +31,11 @@ const router = createRouter({
       component: () => import('../views/ResultView.vue')
     },
     {
-<<<<<<< HEAD
       path: '/valkompass',
       name: 'ValkompassView',
       component: () => import('../views/ValkompassView.vue')
-=======
+    },
+    }
       path: '/flyttladan',
       name: 'FlyttlådanView',
       component: () => import('../views/FlyttlådanView.vue')
