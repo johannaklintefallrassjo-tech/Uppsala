@@ -7,6 +7,9 @@ function sockets(io, socket, data, staticData) {
   socket.on('getRandomCourseQuestion', function(lang) {
     socket.emit('randomCourseQuestion', staticData.getRandomCourseQuestion(lang));
   });
+  socket.on('getKompassPrograms', function(lang){
+    socket.emit('kompassPrograms', staticData.getProgramsForKompass(lang));
+  })
 
   socket.on('createPoll', function(d) {
     data.createPoll(d.pollId, d.lang)

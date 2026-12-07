@@ -1,30 +1,62 @@
 [
-    {
-        "id": 0,
-        "category": "programming",
-        "question": "Jag vill ägna en stor del av utbildningen åt programmering och AI."
-    },
-    {
-        "id": 1,
-        "category": "physics",
-        "question": "Jag vill ägna en stor del av utbildningen åt fysik och mekanik."
+{
+    "id": 0,
+    "type": "filter_bachelor",
+    "question": "Har du redan en kandidatexamen (eller motsvarande på minst 180 hp)?",
+    "customOptions": [
+      { "label": "Ja, jag söker masterprogram", "value": "master" },
+      { "label": "Nej, jag söker grundutbildning", "value": "undergrad" }
+    ]
+  },
+  {
+    "id": 1,
+    "type": "filter_length",
+    "question": "Hur lång utbildning vill du läsa?",
+    "customOptions": [
+      { "label": "3 år (Kandidat / Högskoleingenjör)", "value": "3yr" },
+      { "label": "5 år (Civilingenjör)", "value": "5yr" },
+      { "label": "Spelar ingen roll", "value": "any" }
+    ]
+  },
 
-    },
-    {
-        "id": 2,
-        "category": "environment",
-        "question": "Jag vill ägna en stor del av utbildningen åt att läsa om miljö och hållbarhet."
-    },
-    {
-        "id": 3,
-        "category": "mathematics",
-        "question": "Jag vill ägna en stor del av utbildningen åt att beräkna kluriga matematiska problem(:"
-    },
-    {
-        "id": 4,
-        "category": "biology",
-        "question": "Jag vill ägna en stor del av utbildningen åt biologi."
-    }
-
-
+  {
+    "id": 2,
+    "subjects": ["Datavetenskap", "Dataanalys", "Bildanalys och maskininlärning", "Inbyggda system", "Människa-datorinteraktion"],
+    "question": "Jag vill ägna en stor del av utbildningen åt programmering, AI och datorsystem."
+  },
+  {
+    "id": 3,
+    "subjects": ["Elektroteknik", "Fysik", "Kvantteknologi", "Materialfysik"],
+    "question": "Jag tycker det är spännande att förstå hur robotar, elektronik och fysikaliska system fungerar i verkligheten."
+  },
+  {
+    "id": 4,
+    "subjects": ["Energiteknik", "Förnybar elproduktion", "Hållbar energiomställning", "Hållbar utveckling", "Vindkraftsprojektering", "Vattenteknik"],
+    "question": "Jag vill arbeta med energiomställning, förnybar energi och hållbar samhällsutveckling."
+  },
+  {
+    "id": 5,
+    "subjects": ["Industriell teknik", "Företagsekonomi", "Nationalekonomi", "Finansiell matematik"],
+    "question": "Jag lockas av att kombinera teknik med företagsekonomi, projektledning och ledarskap."
+  },
+  {
+    "id": 6,
+    "subjects": ["Biologi", "Kemi", "Molekylär bioteknik", "Tillämpad bioteknik", "Bioinformatik", "Farmaceutisk kemi", "Läkemedelsutveckling"],
+    "question": "Jag är intresserad av kemi, bioteknik och medicinska eller farmaceutiska tillämpningar."
+  },
+  {
+    "id": 7,
+    "subjects": ["Matematik", "Tillämpad beräkningsvetenskap", "Finansiell matematik"],
+    "question": "Jag tycker om avancerad matematik och abstrakt problemlösning."
+  },
+  {
+    "id": 8,
+    "subjects": ["Materialteknik", "Materialvetenskap", "Batteriteknik"],
+    "question": "Jag vill utveckla framtidens material, batteriteknik och hållbara tillverkningsmetoder."
+  },
+  {
+    "id": 9,
+    "subjects": ["System i teknik och samhälle", "Miljövetenskap", "Geovetenskap", "Geografi"],
+    "question": "Jag vill förstå samspelet mellan teknik, miljö, klimat och samhällsutveckling."
+  }
 ]
