@@ -1,4 +1,4 @@
-<template> */detta är StartView.vue*/
+<template>
   <header>
     <div v-bind:class="['hamburger', {'close': !hideNav}]" 
          v-on:click="toggleNav">
@@ -14,10 +14,11 @@
     <img src="/img/uk_flag.webp" style="width:75px;height:50px">
       {{ uiLabels.changeLanguage }}
     </button>
-      <label class="search" style="color: white; margin-right: 1em;">
+
+      <label class="search">
    <img src="/img/search.webp" style="width:20px;height:20px">
     Search: 
-    <input type="text" v-model="newPollId">
+    <input type="text" v-model="searchQuery">
   </label>
   </ResponsiveNav>
 
@@ -30,16 +31,16 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
 </p>
 
 
-<section id="games">
+<section id="games" v-if="showValkompass || showJamfor">
 <div class="wrapper">
 
-            <router-link to="/Valkompass" class="game-link">
+            <router-link v-if="showValkompass" to="/Valkompass" class="game-link">
             <h2>Valkompass</h2>
             <img src="/img/kompass.png" style="width:200px;height:200px">
             <p>Svara på frågor för att ta reda på vilken program som passar dig bäst!</p>
             </router-link>
 
-            <router-link to="/jamfor" class="game-link">
+            <router-link v-if="showJamfor" to="/jamfor" class="game-link">
             <h2>Jämför program</h2>
             <img src="/img/scale.png" style="width:200px;height:200px">
             <p>Klicka på flera program samtidigt för att jämföra olika program</p>
@@ -52,28 +53,15 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
 <p>Nedan kan du se alla program</p>
 
         <div class="tables-container">
-<div class="table-column">
+<div class="table-column" v-if="filteredIngenjor.length > 0">
 
 
 <table>
 <tr><th>Ingenjörsprogram</th></tr>
 
-<tr><td><router-link to="/civilingenjor-elektroteknik" class="program-link">Civilingenjörsprogrammet i elektroteknik</router-link></td></tr>
-    <tr><td><router-link to="/energisystem" class="program-link">Civilingenjörsprogrammet i energisystem</router-link></td></tr>
-    <tr><td><router-link to="/industriell-ekonomi" class="program-link">Civilingenjörsprogrammet i industriell ekonomi</router-link></td></tr>
-    <tr><td><router-link to="/informationsteknologi" class="program-link">Civilingenjörsprogrammet i informationsteknologi</router-link></td></tr>
-    <tr><td><router-link to="/kemiteknik" class="program-link">Civilingenjörsprogrammet i kemiteknik</router-link></td></tr>
-    <tr><td><router-link to="/miljo-och-vattenteknik" class="program-link">Civilingenjörsprogrammet i miljö- och vattenteknik</router-link></td></tr>
-    <tr><td><router-link to="/molekylar-bioteknik" class="program-link">Civilingenjörsprogrammet i molekylär bioteknik</router-link></td></tr>
-    <tr><td><router-link to="/system-i-teknik-och-samhalle" class="program-link">Civilingenjörsprogrammet i system i teknik och samhälle</router-link></td></tr>
-    <tr><td><router-link to="/teknisk-fysik" class="program-link">Civilingenjörsprogrammet i teknisk fysik</router-link></td></tr>
-    <tr><td><router-link to="/teknisk-fysik-materialvetenskap" class="program-link">Civilingenjörsprogrammet i teknisk fysik med materialvetenskap</router-link></td></tr>
-    <tr><td><router-link to="/teknisk-matematik" class="program-link">Civilingenjörsprogrammet i teknisk matematik</router-link></td></tr>
-    <tr><td><router-link to="/byggteknik" class="program-link">Högskoleingenjörsprogrammet i byggteknik</router-link></td></tr>
-    <tr><td><router-link to="/hogskoleingenjor-elektroteknik" class="program-link">Högskoleingenjörsprogrammet i elektroteknik</router-link></td></tr>
-    <tr><td><router-link to="/maskinteknik" class="program-link">Högskoleingenjörsprogrammet i maskinteknik</router-link></td></tr>
-    <tr><td><router-link to="/medicinsk-teknik" class="program-link">Högskoleingenjörsprogrammet i medicinsk teknik</router-link></td></tr>
-    <tr><td><router-link to="/landskapsingenjor" class="program-link">Landskapsingenjörsprogrammet – Uppsala</router-link></td></tr>
+<tr v-for="program in filteredIngenjor" :key="program.path">
+        <td><router-link :to="program.path">{{ program.name }}</router-link></td>
+      </tr>
 </table>
 </div>
  
@@ -82,14 +70,9 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
 <table>
 <tr><th>Kandidatprogram</th></tr>
 
-<tr><td><router-link to="/biologi-molekylarbiologi" class="program-link">Kandidatprogram i biologi/molekylärbiologi</router-link></td></tr>
-<tr><td><router-link to="/datavetenskap" class="program-link">Kandidatprogram i datavetenskap</router-link></td></tr>
-<tr><td><router-link to="/energiomstallning" class="program-link">Kandidatprogram i energiomställning</router-link></td></tr>
-<tr><td><router-link to="/fysik" class="program-link">Kandidatprogram i fysik</router-link></td></tr>
-<tr><td><router-link to="/geovetenskap" class="program-link">Kandidatprogram i geovetenskap</router-link></td></tr>
-<tr><td><router-link to="/kemi" class="program-link">Kandidatprogram i kemi</router-link></td></tr>
-<tr><td><router-link to="/ledarskap" class="program-link">Kandidatprogram i ledarskap</router-link></td></tr>
-<tr><td><router-link to="/matematik" class="program-link">Kandidatprogram i matematik</router-link></td></tr>
+<tr v-for="program in filteredKandidat" :key="program.path">
+        <td><router-link :to="program.path">{{ program.name }}</router-link></td>
+      </tr>
 
 </table>
 </div>
@@ -98,30 +81,10 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
 <table>
 <tr><th>Masterprogram</th></tr>
 
-<tr><td><router-link to="/master-analytisk-kemi" class="program-link">Masterprogram i analytisk kemi</router-link></td></tr>
-<tr><td><router-link to="/master-batteriteknik-och-energilagring" class="program-link">Masterprogram i batteriteknik och energilagring</router-link></td></tr>
-<tr><td><router-link to="/master-bildanalys-och-maskininlarning" class="program-link">Masterprogram i bildanalys och maskininlärning</router-link></td></tr>
-<tr><td><router-link to="/master-bioinformatik" class="program-link">Masterprogram i bioinformatik</router-link></td></tr>
-<tr><td><router-link to="/master-biologi" class="program-link">Masterprogram i biologi</router-link></td></tr>
-<tr><td><router-link to="/master-dataanalys" class="program-link">Masterprogram i dataanalys</router-link></td></tr>
-<tr><td><router-link to="/master-datavetenskap" class="program-link">Masterprogram i datavetenskap</router-link></td></tr>
-<tr><td><router-link to="/master-elektriska-framdrivningssystem" class="program-link">Masterprogram i elektriska framdrivningssystem</router-link></td></tr>
-<tr><td><router-link to="/master-evolutionsbiologi" class="program-link">Masterprogram i evolutionsbiologi</router-link></td></tr>
-<tr><td><router-link to="/master-fysik" class="program-link">Masterprogram i fysik</router-link></td></tr>
-<tr><td><router-link to="/master-fornybar-elgenerering" class="program-link">Masterprogram i förnybar elgenerering</router-link></td></tr>
-<tr><td><router-link to="/master-geovetenskap" class="program-link">Masterprogram i geovetenskap</router-link></td></tr>
-<tr><td><router-link to="/master-hallbar-och-innovativ-hantering-av-naturresurser" class="program-link">Masterprogram i hållbar och innovativ hantering av naturresurser</router-link></td></tr>
-<tr><td><router-link to="/master-hallbar-utveckling" class="program-link">Masterprogram i hållbar utveckling</router-link></td></tr>
-<tr><td><router-link to="/master-hallbar-utveckling-av-kustomraden" class="program-link">Masterprogram i hållbar utveckling av kustområden</router-link></td></tr>
-<tr><td><router-link to="/master-inbyggda-system" class="program-link">Masterprogram i inbyggda system</router-link></td></tr>
-<tr><td><router-link to="/master-industriell-ledning-och-innovation" class="program-link">Masterprogram i industriell ledning och innovation</router-link></td></tr>
-<tr><td><router-link to="/master-kemi" class="program-link">Masterprogram i kemi</router-link></td></tr>
-<tr><td><router-link to="/master-kvantteknologi" class="program-link">Masterprogram i kvantteknologi</router-link></td></tr>
-<tr><td><router-link to="/master-matematik" class="program-link">Masterprogram i matematik</router-link></td></tr>
-<tr><td><router-link to="/master-materialvetenskap" class="program-link">Masterprogram i materialvetenskap</router-link></td></tr>
-<tr><td><router-link to="/master-paleobiologi" class="program-link">Masterprogram i paleobiologi</router-link></td></tr>
-<tr><td><router-link to="/master-tillampad-berakningsvetenskap" class="program-link">Masterprogram i tillämpad beräkningsvetenskap</router-link></td></tr>
-<tr><td><router-link to="/magister-vindkraftsprojektering" class="program-link">Magisterprogram i vindkraftsprojektering</router-link></td></tr>
+<tr v-for="program in filteredMaster" :key="program.path">
+        <td><router-link :to="program.path">{{ program.name }}</router-link></td>
+      </tr>
+
 </table>
 
 </div>
@@ -145,9 +108,103 @@ export default {
       uiLabels: {},
       newPollId: "",
       lang: localStorage.getItem( "lang") || "en",
-      hideNav: true
+      hideNav: true,
+
+  searchQuery: "",
+
+      ingenjorsprogram: [
+        { name: "Civilingenjörsprogrammet i elektroteknik", path: "/civilingenjor-elektroteknik" },
+        { name: "Civilingenjörsprogrammet i energisystem", path: "/energisystem" },
+        { name: "Civilingenjörsprogrammet i industriell ekonomi", path: "/industriell-ekonomi" },
+        { name: "Civilingenjörsprogrammet i informationsteknologi", path: "/informationsteknologi" },
+        { name: "Civilingenjörsprogrammet i kemiteknik", path: "/kemiteknik" },
+        { name: "Civilingenjörsprogrammet i miljö- och vattenteknik", path: "/miljo-och-vattenteknik" },
+        { name: "Civilingenjörsprogrammet i molekylär bioteknik", path: "/molekylar-bioteknik" },
+        { name: "Civilingenjörsprogrammet i system i teknik och samhälle", path: "/system-i-teknik-och-samhalle" },
+        { name: "Civilingenjörsprogrammet i teknisk fysik", path: "/teknisk-fysik" },
+        { name: "Civilingenjörsprogrammet i teknisk fysik med materialvetenskap", path: "/teknisk-fysik-materialvetenskap" },
+        { name: "Civilingenjörsprogrammet i teknisk matematik", path: "/teknisk-matematik" },
+        { name: "Högskoleingenjörsprogrammet i byggteknik", path: "/byggteknik" },
+        { name: "Högskoleingenjörsprogrammet i elektroteknik", path: "/hogskoleingenjor-elektroteknik" },
+        { name: "Högskoleingenjörsprogrammet i maskinteknik", path: "/maskinteknik" },
+        { name: "Högskoleingenjörsprogrammet i medicinsk teknik", path: "/medicinsk-teknik" },
+        { name: "Landskapsingenjörsprogrammet – Uppsala", path: "/landskapsingenjor" }
+      ],
+
+      kandidatprogram: [
+        { name: "Kandidatprogram i biologi/molekylärbiologi", path: "/biologi-molekylarbiologi" },
+        { name: "Kandidatprogram i datavetenskap", path: "/datavetenskap" },
+        { name: "Kandidatprogram i energiomställning", path: "/energiomstallning" },
+        { name: "Kandidatprogram i fysik", path: "/fysik" },
+        { name: "Kandidatprogram i geovetenskap", path: "/geovetenskap" },
+        { name: "Kandidatprogram i kemi", path: "/kemi" },
+        { name: "Kandidatprogram i ledarskap", path: "/ledarskap" },
+        { name: "Kandidatprogram i matematik", path: "/matematik" }
+      ],
+
+      masterprogram: [
+        { name: "Masterprogram i analytisk kemi", path: "/master-analytisk-kemi" },
+        { name: "Masterprogram i batteriteknik och energilagring", path: "/master-batteriteknik-och-energilagring" },
+        { name: "Masterprogram i bildanalys och maskininlärning", path: "/master-bildanalys-och-maskininlarning" },
+        { name: "Masterprogram i bioinformatik", path: "/master-bioinformatik" },
+        { name: "Masterprogram i biologi", path: "/master-biologi" },
+        { name: "Masterprogram i dataanalys", path: "/master-dataanalys" },
+        { name: "Masterprogram i datavetenskap", path: "/master-datavetenskap" },
+        { name: "Masterprogram i elektriska framdrivningssystem", path: "/master-elektriska-framdrivningssystem" },
+        { name: "Masterprogram i evolutionsbiologi", path: "/master-evolutionsbiologi" },
+        { name: "Masterprogram i fysik", path: "/master-fysik" },
+        { name: "Masterprogram i förnybar elgenerering", path: "/master-fornybar-elgenerering" },
+        { name: "Masterprogram i geovetenskap", path: "/master-geovetenskap" },
+        { name: "Masterprogram i hållbar och innovativ hantering av naturresurser", path: "/master-hallbar-och-innovativ-hantering-av-naturresurser" },
+        { name: "Masterprogram i hållbar utveckling", path: "/master-hallbar-utveckling" },
+        { name: "Masterprogram i hållbar utveckling av kustområden", path: "/master-hallbar-utveckling-av-kustomraden" },
+        { name: "Masterprogram i inbyggda system", path: "/master-inbyggda-system" },
+        { name: "Masterprogram i industriell ledning och innovation", path: "/master-industriell-ledning-och-innovation" },
+        { name: "Masterprogram i kemi", path: "/master-kemi" },
+        { name: "Masterprogram i kvantteknologi", path: "/master-kvantteknologi" },
+        { name: "Masterprogram i matematik", path: "/master-matematik" },
+        { name: "Masterprogram i materialvetenskap", path: "/master-materialvetenskap" },
+        { name: "Masterprogram i paleobiologi", path: "/master-paleobiologi" },
+        { name: "Masterprogram i tillämpad beräkningsvetenskap", path: "/master-tillampad-berakningsvetenskap" },
+        { name: "Magisterprogram i vindkraftsprojektering", path: "/magister-vindkraftsprojektering" }
+      ]
     }
   },
+
+computed: {
+  cleanQuery() {
+    return this.searchQuery.toLowerCase().trim();
+  },
+  showValkompass() {
+    if (!this.cleanQuery) return true;
+    const text = "valkompass svara på frågor för att ta reda på vilken program som passar dig bäst";
+    return text.includes(this.cleanQuery);
+  },
+  showJamfor() {
+    if (!this.cleanQuery) return true;
+    const text = "jämför program klicka på flera program samtidigt för att jämföra olika program";
+    return text.includes(this.cleanQuery);
+  },
+  filteredIngenjor() {
+    return this.ingenjorsprogram.filter(p => p.name.toLowerCase().includes(this.cleanQuery));
+  },
+  filteredKandidat() {
+    return this.kandidatprogram.filter(p => p.name.toLowerCase().includes(this.cleanQuery));
+  },
+  filteredMaster() {
+    return this.masterprogram.filter(p => p.name.toLowerCase().includes(this.cleanQuery));
+  },
+  noResults() {
+    return (
+      !this.showValkompass &&
+      !this.showJamfor &&
+      this.filteredIngenjor.length === 0 &&
+      this.filteredKandidat.length === 0 &&
+      this.filteredMaster.length === 0
+    );
+  }
+},
+
   created: function () {
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.emit( "getUILabels", this.lang );
