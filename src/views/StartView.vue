@@ -62,37 +62,50 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
 
 
 <table>
-<tr><th>Ingenjörsprogram</th></tr>
+<tr>
+<th v-on:click="showIngenjor = !showIngenjor" class="clickable-header">
+          Ingenjörsprogram {{ showIngenjor ? '▲' : '▼' }}
+        </th>
+</tr>
 
-<tr v-for="program in filteredIngenjor" :key="program.path">
-        <td><router-link :to="program.path">{{ program.name }}</router-link></td>
-      </tr>
-</table>
-</div>
+<tbody v-if="showIngenjor">
+        <tr v-for="program in ingenjorsprogram" :key="program.path">
+          <td><router-link :to="program.path">{{ program.name }}</router-link></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
  
   <div class="table-column">
 
 <table>
-<tr><th>Kandidatprogram</th></tr>
-
-<tr v-for="program in filteredKandidat" :key="program.path">
-        <td><router-link :to="program.path">{{ program.name }}</router-link></td>
+<tr>
+        <th v-on:click="showKandidat = !showKandidat" class="clickable-header">
+          Kandidatprogram {{ showKandidat ? '▲' : '▼' }}
+        </th>
       </tr>
-
-</table>
-</div>
+      <tbody v-if="showKandidat">
+        <tr v-for="program in kandidatprogram" :key="program.path">
+          <td><router-link :to="program.path">{{ program.name }}</router-link></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
 <div class="table-column">
 <table>
-<tr><th>Masterprogram</th></tr>
-
-<tr v-for="program in filteredMaster" :key="program.path">
-        <td><router-link :to="program.path">{{ program.name }}</router-link></td>
+      <tr>
+        <th v-on:click="showMaster = !showMaster" class="clickable-header">
+          Masterprogram {{ showMaster ? '▲' : '▼' }}
+        </th>
       </tr>
-
-</table>
-
-</div>
+      <tbody v-if="showMaster">
+        <tr v-for="program in masterprogram" :key="program.path">
+          <td><router-link :to="program.path">{{ program.name }}</router-link></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </div>
 
 
@@ -116,6 +129,10 @@ export default {
       hideNav: true,
 
   searchQuery: "",
+
+  showIngenjor: false,
+showKandidat: false,
+showMaster: false,
 
       ingenjorsprogram: [
         { name: "Civilingenjörsprogrammet i elektroteknik", path: "/civilingenjor-elektroteknik" },
@@ -338,15 +355,6 @@ width: 100%
 
 }
 
-.program-link {
-  text-decoration: none;
-  color: inherit;
-  cursor: pointer;
-}
-
-.program-link:hover {
-  opacity: 0.75
-}
 
 :deep(nav) {
   display: flex;
@@ -387,6 +395,25 @@ margin-left: auto;
   padding: 8px;
   color: black;
   text-decoration: none;
+}
+
+.tables-container {
+  align-items: flex-start;
+}
+
+.clickable-header {
+  cursor: pointer;
+  user-select: none;
+}
+
+.table-column td a {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.table-column td a:hover {
+  opacity: 0.75;
 }
 
 </style>
