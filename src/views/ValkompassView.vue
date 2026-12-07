@@ -48,10 +48,6 @@
                 'btn-important',
                 { active: answers[question.id]?.important }
               ]"
-            >
-            v-if = "!question.customOptions"
-          @click="toggleImportant"
-          :disabled="index !== currentIndex || isFinished"
         >
           {{  answers[question.id]?.important 
           ? '★ Viktig fråga (vald)'
