@@ -15,11 +15,16 @@
       {{ uiLabels.changeLanguage }}
     </button>
 
-      <label class="search">
-   <img src="/img/search.webp" style="width:20px;height:20px">
-    Search: 
-    <input type="text" v-model="searchQuery">
-  </label>
+<div class="search-box">
+  <input type="text" v-model="searchQuery" placeholder="Sök...">
+
+  <ul v-if="searchQuery !== ''" class="dropdown">
+    <li v-for="item in searchResults" :key="item.path">
+      <router-link :to="item.path">{{ item.name }}</router-link>
+    </li>
+  </ul>
+</div>
+
   </ResponsiveNav>
 
 
@@ -31,16 +36,16 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
 </p>
 
 
-<section id="games" v-if="showValkompass || showJamfor">
+<section id="games">
 <div class="wrapper">
 
-            <router-link v-if="showValkompass" to="/Valkompass" class="game-link">
+            <router-link to="/Valkompass" class="game-link">
             <h2>Valkompass</h2>
             <img src="/img/kompass.png" style="width:200px;height:200px">
             <p>Svara på frågor för att ta reda på vilken program som passar dig bäst!</p>
             </router-link>
 
-            <router-link v-if="showJamfor" to="/jamfor" class="game-link">
+            <router-link to="/jamfor" class="game-link">
             <h2>Jämför program</h2>
             <img src="/img/scale.png" style="width:200px;height:200px">
             <p>Klicka på flera program samtidigt för att jämföra olika program</p>
@@ -53,7 +58,7 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
 <p>Nedan kan du se alla program</p>
 
         <div class="tables-container">
-<div class="table-column" v-if="filteredIngenjor.length > 0">
+<div class="table-column">
 
 
 <table>
@@ -172,36 +177,18 @@ export default {
   },
 
 computed: {
-  cleanQuery() {
-    return this.searchQuery.toLowerCase().trim();
-  },
-  showValkompass() {
-    if (!this.cleanQuery) return true;
-    const text = "valkompass svara på frågor för att ta reda på vilken program som passar dig bäst";
-    return text.includes(this.cleanQuery);
-  },
-  showJamfor() {
-    if (!this.cleanQuery) return true;
-    const text = "jämför program klicka på flera program samtidigt för att jämföra olika program";
-    return text.includes(this.cleanQuery);
-  },
-  filteredIngenjor() {
-    return this.ingenjorsprogram.filter(p => p.name.toLowerCase().includes(this.cleanQuery));
-  },
-  filteredKandidat() {
-    return this.kandidatprogram.filter(p => p.name.toLowerCase().includes(this.cleanQuery));
-  },
-  filteredMaster() {
-    return this.masterprogram.filter(p => p.name.toLowerCase().includes(this.cleanQuery));
-  },
-  noResults() {
-    return (
-      !this.showValkompass &&
-      !this.showJamfor &&
-      this.filteredIngenjor.length === 0 &&
-      this.filteredKandidat.length === 0 &&
-      this.filteredMaster.length === 0
-    );
+  searchResults() {
+    const sokord = this.searchQuery.toLowerCase();
+
+    const allaAlternativ = [
+      { name: "Valkompass", path: "/Valkompass" },
+      { name: "Jämför program", path: "/jamfor" },
+      ...this.ingenjorsprogram,
+      ...this.kandidatprogram,
+      ...this.masterprogram
+    ];
+
+    return allaAlternativ.filter(item => item.name.toLowerCase().includes(sokord));
   }
 },
 
@@ -374,5 +361,28 @@ margin-left: auto;
   gap: 0.4em;
   color: white;
   }
+
+  .search-box {
+  position: relative;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 300px;
+  background: white;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  z-index: 100;
+}
+
+.dropdown li a {
+  display: block;
+  padding: 8px;
+  color: black;
+  text-decoration: none;
+}
 
 </style>
