@@ -10,26 +10,19 @@
     </div>
   </header>
   <ResponsiveNav v-bind:hideNav="hideNav">
-    <button v-on:click="switchLanguage">
+    <button v-on:click="switchLanguage" style="background: none; border: none; cursor: pointer;">
+    <img src="/img/uk_flag.webp" style="width:75px;height:50px">
       {{ uiLabels.changeLanguage }}
     </button>
-    <router-link to="/create/">
-      {{ uiLabels.createPoll }}
-    </router-link>
-    <a href="">
-      {{ uiLabels.about }}
-    </a>
-    <a href="">FAQ</a>
-  </ResponsiveNav>
-  <h1>{{ uiLabels["sales-pitch"] }}</h1>
-  <h2>{{ uiLabels.subHeading }}</h2>
-  <label>
+      <label class="search" style="color: white; margin-right: 1em;">
+   <img src="/img/search.webp" style="width:20px;height:20px">
     Search: 
     <input type="text" v-model="newPollId">
   </label>
-  <router-link v-bind:to="'/lobby/' + newPollId">
-    {{ uiLabels.participatePoll }}
-  </router-link>
+  </ResponsiveNav>
+
+
+
 
 <p> 
 Välkommen till Teknisk-Naturvetenskapliga Fakulteten vid Uppsala Universitet! Inom teknisk-Naturvetenskapliga Fakulteten inkluderas alla ingenjörer och tekniska kandidat- och masterprogram. 
@@ -310,5 +303,19 @@ width: 100%
 .program-link:hover {
   opacity: 0.75
 }
+
+:deep(nav) {
+  display: flex;
+  align-items: center;
+  padding: 0.3em 1em;
+}
+
+.search {
+margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  color: white;
+  }
 
 </style>

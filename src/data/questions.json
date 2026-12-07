@@ -1,0 +1,30 @@
+[
+    {
+        "id": 0,
+        "category": "programming",
+        "question": "Jag vill ägna en stor del av utbildningen åt programmering och AI."
+    },
+    {
+        "id": 1,
+        "category": "physics",
+        "question": "Jag vill ägna en stor del av utbildningen åt fysik och mekanik."
+
+    },
+    {
+        "id": 2,
+        "category": "environment",
+        "question": "Jag vill ägna en stor del av utbildningen åt att läsa om miljö och hållbarhet."
+    },
+    {
+        "id": 3,
+        "category": "mathematics",
+        "question": "Jag vill ägna en stor del av utbildningen åt att beräkna kluriga matematiska problem(:"
+    },
+    {
+        "id": 4,
+        "category": "biology",
+        "question": "Jag vill ägna en stor del av utbildningen åt biologi."
+    }
+
+
+]
