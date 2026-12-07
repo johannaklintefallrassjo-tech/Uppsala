@@ -1,4 +1,4 @@
-<template>
+<template> */detta är PollView.vue*/
   <div>
     {{pollId}}
     <QuestionComponent v-bind:question="question"
