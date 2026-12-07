@@ -41,15 +41,25 @@
 <script>
 import allCourses from '../../server/data/all_courses.json'
 import allStudieplaner from '../../server/data/all_studieplaner.json'
-import programNames from '../../server/data/program_names_sv.json'
+import programNamesSv from '../../server/data/program_names_sv.json'
+import programNamesEn from '../../server/data/program_names_en.json'  
+import classificationsProfiles from '../../server/data/classifications-profiles_en.json'
+import courseNamesSv from '../../server/data/course_names_sv.json'
+import courseNamesEn from '../../server/data/course_names_en.json'
+
+
 
 export default {
   name: 'JamforView',
   data() {
     return {
-      programNames,
+      programNamesSv,
+      programNamesEn,
       allCourses,
       studieplaner: allStudieplaner,
+      classificationsProfiles,
+      courseNamesSv,
+      courseNamesEn,  
       selectedCode: '',
       comparedCodes: []
     }
