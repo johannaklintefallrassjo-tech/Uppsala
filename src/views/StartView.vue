@@ -4,7 +4,7 @@
          v-on:click="toggleNav">
     </div>
     <div class="logo">
-      <img src="/img/Uppsala_logo.png">
+      <img src="/img/Uppsala_logo.png" style="width:200px;height:200px">
       Uppsala Universitet
       Teknisk-Naturvetenskapliga Fakulteten 
     </div>
@@ -30,7 +30,7 @@
 
 
 
-<p> 
+<p class="intro-text" style="font-family: Georgia"> 
 Välkommen till Teknisk-Naturvetenskapliga Fakulteten vid Uppsala Universitet! Inom teknisk-Naturvetenskapliga Fakulteten inkluderas alla ingenjörer och tekniska kandidat- och masterprogram. 
 Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvara olika frågor för att hitta ditt optimala program. Annars kan du testa vår funktion där du kan jämföra olika program för att lära dig mer om skillnaden mellan våra unika program. 
 </p>
@@ -55,7 +55,7 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
         </section>
 
 
-<p>Nedan kan du se alla program</p>
+<p class="intro-text" style="font-family: Georgia">Nedan kan du se alla program</p>
 
         <div class="tables-container">
 <div class="table-column">
@@ -108,6 +108,8 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
   </div>
 </div>
 
+
+<footer style="padding:100px"> hej </footer>
 
 </template>
 
@@ -240,23 +242,37 @@ computed: {
   header {
     background-color: white;
     width: 100%;
-    display: grid;
-    grid-template-columns: 2em auto;
+
   }
   .logo {
+    background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.71), rgba(255, 255, 255, 0.65)),
+    url("/img/uppsala.jpg");
+    background-size: cover;
+  background-position: center;
+  padding: 180px 200px;
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
     text-transform: uppercase;
     letter-spacing: 0.25em;
     font-size: 2.5rem;
     color: black;
-    padding-top:0.2em;
   }
+
+  
   .logo img {
     height:2.5rem;
     vertical-align: bottom;
     margin-right: 0.5rem; 
   }
   .hamburger {
-    color:white;
+    display: none;
+    color:#990000;
     width:1em;
     display: flex;
     align-items: center;
@@ -295,6 +311,7 @@ grid-template-columns: repeat(3, 1fr);
   margin: 30px auto;              /* Centrerar hela paketet på sidan */
   text-align: left;
   max-width: 80%;
+  padding: 30px;
 
 }
 
@@ -302,12 +319,21 @@ grid-template-columns: repeat(3, 1fr);
   flex: 1;
   text-align: left;        /* Vänsterställer texten snyggt i varje kolumn */
   border: 3px solid #990000;     /* Själva ramen (byt #ccc mot t.ex. #990000 för UU-röd) */
-  padding: 20px;              /* Luft mellan ramen och texten */
+  padding: 30px;              /* Luft mellan ramen och texten */
   background-color: white;  /* Svag bakgrundsfärg så rutan lyfts fram */
+    padding: 30px;
+
 }
 
 h1, h3, th, td {
   color: #990000;
+    padding: 10px;
+
+}
+
+.intro-text {
+  padding: 100px;
+  
 }
 
 
