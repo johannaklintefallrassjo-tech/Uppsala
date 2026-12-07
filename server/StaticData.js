@@ -96,36 +96,57 @@ StaticData.prototype.getProgramsForKompass = function (lang) {
     lang = "sv"; 
 
   const programNames = this.studyData.programNames[lang] || {};
-  const profiles = this.studyData.classificationsProfiles_en || {};
+  const courses = this.studyData.courses || {};
+  const validSubjects = Object.keys(this.studyData.classificationsProfiles_en?.classifications || {});
 
   // Omvandlar en andel (0.0 - 1.0) till er 5 gradiga skala (-2 = mycket starkt, 2 = saknas)
   const shareToScale = (share) => {
-    if (share >= 0.30) return -2;
-    if (share >= 0.18) return -1;
-    if (share >= 0.08) return 0;
+    if (share >= 0.25) return -2;
+    if (share >= 0.14) return -1;
+    if (share >= 0.06) return 0;
     if (share > 0) return 1;
     return 2;
   };
+
+  // Samlar ihop högskolepoäng per ämnesklassificering för varje program
+  const programStats = {};
+  Object.keys(programNames).forEach(programId => {
+    programStats[programId] = { totalCredits: 0, subjectCredits: {} };
+  });
+
+  Object.values(courses).forEach(course => {
+    const credits = Number(course.credits) || 5;
+    const courseText = JSON.stringify(course);
+
+    // Hittar vilka officiella klassificeringar från classifications-profiles_en.json som finns på kursen
+    const matchedSubjects = validSubjects.filter(subj => courseText.includes(subj));
+
+    (course.in_programs || []).forEach(entry => {
+      const pid = entry.program;
+      if (programStats[pid]) {
+        programStats[pid].totalCredits += credits;
+        matchedSubjects.forEach(subj => {
+          programStats[pid].subjectCredits[subj] = (programStats[pid].subjectCredits[subj] || 0) + credits;
+        });
+      }
+    });
+  });
 
   // hämtar alla programkoder från JSON och omvandlar till färdiga objekt för kompassen 
   return Object.keys(programNames).map(programId => {
     const rawName = programNames[programId];
     const name = Array.isArray(rawName) ? rawName[0] : rawName;
-    const rawProfile = profiles[programId] || {};
+    const stats = programStats[programId];
 
-   // Bygger weights-objektet direkt från de ämnen som finns i classifications-profiles_en.json
     const weights = {};
-    Object.entries(rawProfile).forEach(([subject, value]) => {
-
-      // Hanterar både om värdet i JSON är ett decimaltal (0.31) eller heltal (31)
-      const num = Number(value) || 0;
-      const share = num > 1 ? num / 100 : num;
-      weights[subject] = shareToScale(share);
+    validSubjects.forEach(subj => {
+      const subCred = stats.subjectCredits[subj] || 0;
+      const share = stats.totalCredits > 0 ? subCred / stats.totalCredits : 0;
+      weights[subj] = shareToScale(share);
     });
     return {
       id: programId,
       name: name,
-      rawProfile: rawProfile, // Behåller exakta procenttal om det ska visas i jämförelsen
       weights: weights
     };
   });

@@ -1,13 +1,15 @@
-<template> */detta är ValkompassView.vue*/
+<template> 
   <div>
     <h1>Valkompass</h1>
     <router-link to="/">← Tillbaka till start</router-link>
     <hr />
+
     <div class="questions-container" v-if="!isFinished">
       <div
         v-for="(question, index) in questions.slice(0, currentIndex + 1)"
         :key="question.id"
         :id="'question-' + index"
+        v-show ="! (index === 1 && answers[0]?.value === 'master')"
         :class="{
           'previous-question': index < currentIndex,
           'current-question' : index === currentIndex
@@ -19,7 +21,7 @@
         <div>
           
           <button
-            v-for="option in options"
+            v-for="option in (question.customOptions || options)"
             :key="option.value"
             @click="selectOption(option.value)"
             :disabled="index !== currentIndex || isFinished"
@@ -30,8 +32,11 @@
             </span>
           </button>
         </div>
+
         <br />
+
         <button 
+        v-if = "!question.customOptions"
           @click="toggleImportant"
           :disabled="index !== currentIndex || isFinished"
         >
@@ -43,9 +48,7 @@
         <br />
 
         <div v-if="index === currentIndex && !isFinished">
-          <button @click="prevQuestion" 
-          :disabled="currentIndex === 0"
-          >
+          <button @click="prevQuestion" :disabled="currentIndex === 0">
             ← Föregående
           </button>
 
@@ -61,11 +64,12 @@
         <hr />
       </div>
     </div>
+
     <div v-if="isFinished" id="results">
-      <h2>Ditt resultat</h2>
-      <div v-for="program in rankedPrograms" :key="program.id">
-        <h3>{{ program.name }}</h3>
-        <p>Match: {{ program.matchPercent }}% matchning</p>
+      <h2>Här är dina topp 5 matchningar</h2>
+      <div v-for= "(program, idx) in topFivePrograms" :key="program.id">
+        <h3>{{ idx + 1 }}. {{ program.name }}</h3>
+        <p>Matchning: {{ program.matchPercent }}% </p>
       </div>
 
       <button @click="restartKompass">
@@ -79,7 +83,8 @@
 
 <script>
 import questions from '../data/questions.json'
-import programs from '../data/programWeights.json'
+import io from 'socket.io-client'
+const socket = io('localhost:3000')
 
 export default {
   name: 'ValkompassView',
@@ -96,10 +101,17 @@ export default {
         { label: 'Stämmer helt', value: -2 }
       ],
       questions: questions,
-      programs: programs
-          
+      programs: []
     }
   },
+
+    created() {
+        socket.emit('getKompassPrograms', 'sv')
+        socket.on('kompassPrograms', (serverPrograms) => {
+        this.programs = serverPrograms
+        })
+    },
+
   mounted() {
     document.getElementById('question-0').scrollIntoView({
       behavior: 'smooth',
@@ -115,33 +127,67 @@ export default {
       return this.answers[this.currentQuestion.id] || { value: null, important: false }
     },
     rankedPrograms(){
-        return this.programs
-        .map(program => {
-            let totalDiff = 0
-            let maxPossibleDiff = 0
+        const bachelorAnswer = this.answers[0]?.value // 'master' eller 'undergrad'
+        const lengthAnswer = this.answers[1]?.value   // '3yr', '5yr' eller 'any'
 
-            this.questions.forEach(question => {
-                const answer = this.answers[question.id]
-                if (answer && answer.value !== null && answer.value !== undefined) {
-                    const multiplier = answer.important ? 2 : 1
-                    const programValue = program.weights[question.category]
-                     totalDiff += Math.abs(answer.value - programValue) * multiplier
-                    maxPossibleDiff += 4 * multiplier
-                }
-            })
-            const matchPercent =
+        // 1. Filtrera fram master, 3-åriga eller 5-åriga program
+      const filteredPrograms = this.programs.filter((program) => {
+        const name = program.name.toLowerCase()
+        const isMaster = name.includes('master')
+        const isCivil = name.includes('civilingenjör')
+        const is3Year =
+          name.includes('kandidat') || name.includes('högskoleingenjör')
+
+        if (bachelorAnswer === 'master') {
+          return isMaster
+        }
+
+        if (isMaster) return false
+        if (lengthAnswer === '3yr') return is3Year
+        if (lengthAnswer === '5yr') return isCivil
+
+        return true
+      })
+
+      // 2. Räkna ut matchningsprocent mot databasens ämnesvikter
+      return filteredPrograms
+        .map((program) => {
+          let totalDiff = 0
+          let maxPossibleDiff = 0
+
+          this.questions.forEach((question) => {
+            if (question.customOptions) return
+
+            const answer = this.answers[question.id]
+            if (answer && answer.value !== null && answer.value !== undefined) {
+              const multiplier = answer.important ? 2 : 1
+              const subjectValues = (question.subjects || []).map((subj) =>
+                program.weights[subj] !== undefined ? program.weights[subj] : 2
+              )
+              const programValue =
+                subjectValues.length > 0 ? Math.min(...subjectValues) : 2
+
+              totalDiff += Math.abs(answer.value - programValue) * multiplier
+              maxPossibleDiff += 4 * multiplier
+            }
+          })
+
+          const matchPercent =
             maxPossibleDiff === 0
               ? 0
               : Math.round(((maxPossibleDiff - totalDiff) / maxPossibleDiff) * 100)
 
-          return {
-            ...program,
-            matchPercent
-          }
-        })
+              return{
+                ...program,
+                matchPercent    
+              }
+            })
         .sort((a, b) => b.matchPercent - a.matchPercent)
+    },
+    topFivePrograms() {
+        return this.rankedPrograms.slice(0, 5)
     }
-  },
+},
   methods: {
     selectOption(value) {
       const qId = this.currentQuestion.id
@@ -163,7 +209,11 @@ export default {
     },
     nextQuestion() {
       if (this.currentIndex < this.questions.length - 1) {
-        this.currentIndex++
+        if (this.currentIndex == 0 && this.answers[0]?.value == 'master'){
+            this.currentIndex = 2
+        } else {
+          this.currentIndex++
+        }
        
       this.$nextTick(() => {
         const nextQuestion = document.getElementById(
@@ -175,7 +225,6 @@ export default {
         })
       })
       
-
     } else {
         this.isFinished = true
 
@@ -188,7 +237,11 @@ export default {
     },
     prevQuestion() {
       if (this.currentIndex > 0) {
+        if (this.currentIndex == 2 && this.answers[0]?.value == 'master'){
+            this.currentIndex = 0
+        } else {
         this.currentIndex--
+        }
 
         this.$nextTick(() => {
           const prevQuestion = document.getElementById(
