@@ -16,8 +16,8 @@
     </button>
 
 <div class="search-box">
+  <img src="/img/search.webp" style="width:20px;height:20px">
   <input type="text" v-model="searchQuery" placeholder="Sök...">
-
   <ul v-if="searchQuery !== ''" class="dropdown">
     <li v-for="item in searchResults" :key="item.path">
       <router-link :to="item.path">{{ item.name }}</router-link>
@@ -364,6 +364,10 @@ margin-left: auto;
 
   .search-box {
   position: relative;
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: 8px;
 }
 
 .dropdown {
@@ -374,7 +378,7 @@ margin-left: auto;
   background: white;
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: 4px 0 0 0;
   z-index: 100;
 }
 
