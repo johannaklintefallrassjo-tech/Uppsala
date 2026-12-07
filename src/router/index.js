@@ -36,11 +36,15 @@ const router = createRouter({
       component: () => import('../views/ValkompassView.vue')
     },
     {
-      path: '/jamfoer',
-      name: 'JamfoerView',
-      component: () => import('../views/JamfoerView.vue')
-    }
-
+      path: '/jamfor',
+      name: 'JamforView',
+      component: () => import('../views/JamforView.vue')
+    },
+    {
+      path: '/program/:id',
+      name: 'ProgramView',
+      component: () => import('../views/ProgramView.vue')
+    }    
   ]
 })
 
