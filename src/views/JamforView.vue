@@ -4,20 +4,34 @@
     <router-link to="/">← Tillbaka till start</router-link>
     <hr />
 
-    <!-- Välj program -->
+    <!-- Sökfält med dropdown (inspirerat av StartView.vue) -->
     <div class="selector-box">
-      <label for="program-select">Lägg till program att jämföra: </label>
-      <select id="program-select" v-model="selectedCode" @change="addProgram">
-        <option value="" disabled>Välj ett program...</option>
-        <option
-          v-for="(names, code) in programNamesSv"
-          :key="code"
-          :value="code"
-          :disabled="comparedCodes.includes(code)"
-        >
-          {{ names[0] }} ({{ code }})
-        </option>
-      </select>
+      <label for="program-search">Sök och lägg till program att jämföra:</label>
+      <div class="search-box">
+        <img src="/img/search.webp" alt="Sök" style="width: 20px; height: 20px" />
+        <input
+          id="program-search"
+          type="text"
+          v-model="searchQuery"
+          placeholder="Sök programnamn eller programkod (t.ex. TST2Y)..."
+        />
+        <button v-if="searchQuery !== ''" class="clear-search" @click="searchQuery = ''">✕</button>
+
+        <ul v-if="searchQuery.trim() !== ''" class="dropdown">
+          <li
+            v-for="item in filteredPrograms"
+            :key="item.code"
+            @click="addProgram(item.code)"
+            :class="{ disabled: comparedCodes.includes(item.code) }"
+          >
+            <span>{{ item.name }} ({{ item.code }})</span>
+            <span v-if="comparedCodes.includes(item.code)" class="added-tag">✓ Vald</span>
+          </li>
+          <li v-if="filteredPrograms.length === 0" class="no-results">
+            Inga program matchade "{{ searchQuery }}"
+          </li>
+        </ul>
+      </div>
     </div>
 
     <!-- Jämförelsekort sida vid sida -->
@@ -28,7 +42,7 @@
           <button class="remove-btn" @click="removeProgram(code)">Ta bort ✕</button>
         </div>
         <p><strong>Programkod:</strong> {{ code }}</p>
-        <p><strong>Antal kopplade kurser i databasen:</strong> {{ getProgramSummary(code).courseCount }} st</p>
+        <p><strong>Antal kopplade kurser:</strong> {{ getProgramSummary(code).courseCount }} st</p>
 
         <h3>Ämnesfördelning (högskolepoäng):</h3>
         <div v-if="getProgramSummary(code).subjects.length > 0" class="subject-list">
@@ -53,7 +67,7 @@
       </div>
     </div>
 
-    <p v-else>Välj minst ett program i listan ovan för att börja jämföra.</p>
+    <p v-else>Sök efter ett program ovan för att börja jämföra.</p>
   </div>
 </template>
 
@@ -67,16 +81,33 @@ export default {
     return {
       programNamesSv,
       allCourses,
-      selectedCode: '',
+      searchQuery: '',
       comparedCodes: []
     }
   },
+  computed: {
+    filteredPrograms() {
+      const sokord = this.searchQuery.toLowerCase().trim()
+      if (!sokord) return []
+
+      return Object.entries(this.programNamesSv)
+        .map(([code, names]) => ({
+          code,
+          name: names[0]
+        }))
+        .filter(
+          item =>
+            item.name.toLowerCase().includes(sokord) ||
+            item.code.toLowerCase().includes(sokord)
+        )
+    }
+  },
   methods: {
-    addProgram() {
-      if (this.selectedCode && !this.comparedCodes.includes(this.selectedCode)) {
-        this.comparedCodes.push(this.selectedCode)
+    addProgram(code) {
+      if (code && !this.comparedCodes.includes(code)) {
+        this.comparedCodes.push(code)
+        this.searchQuery = ''
       }
-      this.selectedCode = ''
     },
     removeProgram(code) {
       this.comparedCodes = this.comparedCodes.filter(c => c !== code)
@@ -93,9 +124,7 @@ export default {
 
         if (isInProgram) {
           courseCount++
-          // Hämta kurspoäng (hanterar olika vanliga fältnamn i JSON-filen)
           const hp = Number(course.credits || course.hp || course.points || 7.5)
-          // Hämta huvudområde (t.ex. Matematik, Datavetenskap)
           const fields = course.classifications || course.main_field || ['Övrigt']
           const fieldList = Array.isArray(fields) ? fields : [fields]
 
@@ -106,7 +135,6 @@ export default {
         }
       }
 
-      // Sortera ämnena med flest högskolepoäng överst
       const subjects = Object.entries(subjectTotals)
         .map(([subject, hp]) => ({ subject, hp }))
         .sort((a, b) => b.hp - a.hp)
@@ -128,6 +156,86 @@ export default {
 
 .selector-box {
   margin: 20px 0;
+}
+
+.selector-box label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 500px;
+  border: 2px solid #990000;
+  padding: 8px 12px;
+  background: white;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.clear-search {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #666;
+  font-size: 1rem;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: -2px;
+  right: -2px;
+  max-height: 280px;
+  overflow-y: auto;
+  background: white;
+  border: 2px solid #990000;
+  border-top: none;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  z-index: 100;
+}
+
+.dropdown li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  color: black;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.dropdown li:hover:not(.disabled):not(.no-results) {
+  background-color: #f9ecec;
+  color: #990000;
+}
+
+.dropdown li.disabled {
+  color: #888;
+  background-color: #f5f5f5;
+  cursor: default;
+}
+
+.dropdown li.no-results {
+  color: #666;
+  cursor: default;
+}
+
+.added-tag {
+  font-size: 0.85rem;
+  color: #990000;
+  font-weight: bold;
 }
 
 .compare-grid {
