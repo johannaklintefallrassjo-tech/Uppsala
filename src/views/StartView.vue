@@ -312,29 +312,35 @@ h1, h3, th, td {
 
 
 #games {
-  background-color: #990000;
-  width: 100%;
-  padding: 40px 0;        
-  margin-top: 60px;
+  background-color: transparent;
+  padding: 20px 0;        
 }
 
 .wrapper {
 display: grid;
-grid-template-columns: repeat(2, 1fr);
-width: 100%
+grid-template-columns: repeat(2, 500px);
+justify-content: center;
+gap: 30px;
+
 }
-.wrapper > div {
+
+.wrapper > a {
   display: flex;
   flex-direction: column;
   align-items: center;       /* Centrerar rubrik, bild och text i varje kolumn */
+  justify-content: center;
   text-align: center;
-  padding: 0 20px;           /* Luft på sidorna inuti varje fjärdedel så texten inte krockar */
+  padding: 20px;           /* Luft på sidorna inuti varje fjärdedel så texten inte krockar */
   box-sizing: border-box;
+  background-color: #990000;
+  aspect-ratio: 1 / 1;
+  border-radius: 70px;
+
 }
 
 .wrapper img {
-  width: 160px;              /* Exakt samma storlek på alla 4 bildrutor */
-  height: 160px;
+  width: 300px;              /* Exakt samma storlek på alla 4 bildrutor */
+  height: 300px;
   object-fit: contain;       /* Håller proportionerna utan att klippa bort delar av ikonerna */
   margin: 15px 0;            /* Lika mycket luft över och under varje bild */
 }
