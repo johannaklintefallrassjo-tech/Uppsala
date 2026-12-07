@@ -3,46 +3,84 @@
     <h1>Valkompass</h1>
     <router-link to="/">← Tillbaka till start</router-link>
     <hr />
+    <div class="questions-container" v-if="!isFinished">
+      <div
+        v-for="(question, index) in questions.slice(0, currentIndex + 1)"
+        :key="question.id"
+        :id="'question-' + index"
+        :class="{
+          'previous-question': index < currentIndex,
+          'current-question' : index === currentIndex
+        }"
+      > 
+        <p>Fråga {{ index + 1 }} av {{ questions.length }}</p>
+        <h2>{{ question.question }}</h2>
 
-    <!-- Visar vilken fråga man är på -->
-    <p>Fråga {{ currentIndex + 1 }} av {{ questions.length }}</p>
-    <h2>{{ questions[currentIndex].text }}</h2>
+        <div>
+          
+          <button
+            v-for="option in options"
+            :key="option.value"
+            @click="selectOption(option.value)"
+            :disabled="index !== currentIndex || isFinished"
+          >
+            {{ option.label }}
+            <span v-if="answers[question.id]?.value === option.value">
+              ✓
+            </span>
+          </button>
+        </div>
+        <br />
+        <button 
+          @click="toggleImportant"
+          :disabled="index !== currentIndex || isFinished"
+        >
+          {{  answers[question.id]?.important 
+          ? '★ Viktig fråga (vald)'
+          : '☆ Markera som viktig fråga' }}
+        </button>
 
-    <!-- Svarsalternativ -->
-    <div>
-      <button
-        v-for="option in options"
-        :key="option.value"
-        @click="selectOption(option.value)"
-      >
-        {{ option.label }}
-        <span v-if="answers[currentIndex] === option.value"> ✓</span>
+        <br />
+
+        <div v-if="index === currentIndex && !isFinished">
+          <button @click="prevQuestion" 
+          :disabled="currentIndex === 0"
+          >
+            ← Föregående
+          </button>
+
+          <button 
+            @click="nextQuestion"
+            :disabled="currentAnswer.value === null"
+          >
+            {{ currentIndex === questions.length - 1 
+            ? 'Klar' 
+            : 'Nästa fråga→' }}
+          </button>
+        </div>
+        <hr />
+      </div>
+    </div>
+    <div v-if="isFinished" id="results">
+      <h2>Ditt resultat</h2>
+      <div v-for="program in rankedPrograms" :key="program.id">
+        <h3>{{ program.name }}</h3>
+        <p>Match: {{ program.matchPercent }}% matchning</p>
+      </div>
+
+      <button @click="restartKompass">
+        Gör om programmkompassen
       </button>
     </div>
 
-    <br />
-    <div>
-        <button @click="toggleImportant">
-            {{ currentAnswer.important ? '★ Viktig fråga (vald)' : '☆ Markera som viktig fråga' }}
-        </button>
-    </div>
-    <br />
-
-    <!-- Navigeringsknappar -->
-    <button @click="prevQuestion" :disabled="currentIndex === 0">
-      Föregående
-    </button>
-
-    <button @click="nextQuestion" :disabled="currentAnswer.value === null">
-      {{ currentIndex === questions.length - 1 ? 'Klar' : 'Nästa fråga' }}
-    </button>
-
-    <!-- Felsökningsrad så du ser att svaren sparas i bakgrunden -->
-    <p><small>Sparade svar just nu: {{ answers }}</small></p>
+    
   </div>
 </template>
 
 <script>
+import questions from '../data/questions.json'
+import programs from '../data/programWeights.json'
+
 export default {
   name: 'ValkompassView',
   data() {
@@ -57,49 +95,18 @@ export default {
         { label: 'Stämmer ganska bra', value: -1 },
         { label: 'Stämmer helt', value: -2 }
       ],
-      questions: [
-        { id: 0, category: 'programming',text: 'Jag vill ägna en stor del av utbildningen åt programmering och AI.' },
-        { id: 1, category:'physics',text: 'Jag tycker det är spännande att förstå hur robotar, elektronik och fysikaliska system fungerar i verkligheten.' },
-        { id: 2, category:'environment',text: 'Jag vill arbeta med energiomställning, förnybar energi och hållbart samhälle.' },
-        { id: 3, category: 'economy', text: 'Jag lockas av att kombinera teknik med företagsekonomi, projektledning och ledarskap.' },
-        { id: 4, category: 'bio', text: 'Jag är intresserad av kemi, bioteknik och medicinska tillämpningar.' },
-      { id: 5, category: 'math', text: 'Jag tycker om avancerad matematik och abstrakt problemlösning.' }
-      ],
-      // Programprofiler på samma skala (-2 = stämmer helt med programmet, 2 = stämmer inte alls)
-      programs: [
-        {
-          id: 'dv',
-          name: 'Kandidatprogram i datavetenskap',
-          weights: { programming: -2, physics: 1, environment: 1, economy: 1, bio: 2, math: -1 }
-        },
-        {
-          id: 'indek',
-          name: 'Civilingenjörsprogrammet i industriell ekonomi',
-          weights: { programming: -1, physics: 0, environment: 0, economy: -2, bio: 2, math: -1 }
-        },
-        {
-          id: 'elektro',
-          name: 'Civilingenjörsprogrammet i elektroteknik',
-          weights: { programming: -1, physics: -2, environment: -1, economy: 1, bio: 2, math: -2 }
-        },
-        {
-          id: 'energi',
-          name: 'Civilingenjörsprogrammet i energisystem',
-          weights: { programming: 0, physics: -1, environment: -2, economy: -1, bio: 1, math: -1 }
-        },
-        {
-          id: 'bioteknik',
-          name: 'Civilingenjörsprogrammet i molekylär bioteknik',
-          weights: { programming: 0, physics: 1, environment: -1, economy: 1, bio: -2, math: 0 }
-        },
-        {
-          id: 'teknisk-fysik',
-          name: 'Civilingenjörsprogrammet i teknisk fysik',
-          weights: { programming: -1, physics: -2, environment: 0, economy: 2, bio: 1, math: -2 }
-        }
-      ]
+      questions: questions,
+      programs: programs
+          
     }
   },
+  mounted() {
+    document.getElementById('question-0').scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    })
+  },
+
   computed:{
     currentQuestion(){
       return this.questions[this.currentIndex]
@@ -144,11 +151,6 @@ export default {
         value: value,
         important: isImportant
       }
-
-      // Gå automatiskt till nästa fråga om det inte är sista frågan
-      if (this.currentIndex < this.questions.length - 1) {
-        this.currentIndex++
-      }
     },
     toggleImportant() {
       const qId = this.currentQuestion.id
@@ -162,20 +164,96 @@ export default {
     nextQuestion() {
       if (this.currentIndex < this.questions.length - 1) {
         this.currentIndex++
-      } else {
+       
+      this.$nextTick(() => {
+        const nextQuestion = document.getElementById(
+          'question-' + this.currentIndex
+        )
+        nextQuestion.scrollIntoView({ 
+          behavior: 'smooth',
+          block: 'center'
+        })
+      })
+      
+
+    } else {
         this.isFinished = true
+
+        this.$nextTick(() => {
+          document.getElementById('results').scrollIntoView({ 
+            behavior: 'smooth',
+            block: 'start'})
+        })
       }
     },
     prevQuestion() {
       if (this.currentIndex > 0) {
         this.currentIndex--
+
+        this.$nextTick(() => {
+          const prevQuestion = document.getElementById(
+            'question-' + this.currentIndex
+          )
+          prevQuestion.scrollIntoView({ 
+            behavior: 'smooth',
+            block: 'center'})
+        })
       }
     },
     restartKompass() {
       this.currentIndex = 0
       this.isFinished = false
       this.answers = {}
+
+      this.$nextTick(() => {
+        document.getElementById('question-0').scrollIntoView({ 
+          behavior: 'smooth',
+          block: 'center'})
+      })
     }
   }
 }
 </script>
+
+<style scoped>
+
+.questions-container {
+  padding-top: 30vh;
+  padding-bottom: 30vh;
+  text-align: center;
+}
+
+.current-question {
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  opacity: 1;
+}
+
+.previous-question {
+  min-height: 30vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.9rem;
+  opacity: 0.4;
+}
+
+.current-question h2 {
+  font-size: 1.8rem;
+}
+
+.previous-question h2 {
+  font-size: 1.2rem;
+}
+
+.current-question hr,
+.previous-question hr {
+  width: 100%;
+}
+
+</style>

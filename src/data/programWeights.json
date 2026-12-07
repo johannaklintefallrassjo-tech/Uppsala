@@ -1,0 +1,73 @@
+[
+    {
+        "id": "dv",
+        "name": "kandidatprogram i datavetenskap",
+        "weights": {
+            "programming": 5,
+            "physics": 1,
+            "environment": 1,
+            "mathematics": 3,
+            "biology": 1
+        }
+    },
+    {
+          "id": "indek",
+          "name": "Civilingenjörsprogrammet i industriell ekonomi",
+          "weights": {
+              "programming": -1,
+              "physics": 0,
+              "environment": 0,
+              "economy": -2,
+              "biology": 2,
+              "mathematics": -1
+        }
+    },
+    {
+          "id": "elektro",
+          "name": "Civilingenjörsprogrammet i elektroteknik",
+          "weights": {
+              "programming": -1,
+              "physics": -2,
+              "environment": -1,
+              "economy": 1,
+              "biology": 2,
+              "mathematics": -2
+        }
+    },
+    {
+          "id": "energi",
+          "name": "Civilingenjörsprogrammet i energisystem",
+          "weights": {
+              "programming": 0,
+              "physics": -1,
+              "environment": -2,
+              "economy": -1,
+              "biology": 1,
+              "mathematics": -1
+        }
+    },
+    {
+          "id": "bioteknik",
+          "name": "Civilingenjörsprogrammet i molekylär bioteknik",
+          "weights": {
+              "programming": 0,
+              "physics": 1,
+              "environment": -1,
+              "economy": 1,
+              "biology": -2,
+              "mathematics": 0
+        }
+    },
+    {
+          "id": "teknisk-fysik",
+          "name": "Civilingenjörsprogrammet i teknisk fysik",
+          "weights": {
+              "programming": -1,
+              "physics": -2,
+              "environment": 0,
+              "economy": 2,
+              "biology": 1,
+              "mathematics": -2
+        }
+    }
+]
