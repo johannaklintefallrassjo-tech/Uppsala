@@ -18,49 +18,70 @@
         <p>Fråga {{ index + 1 }} av {{ questions.length }}</p>
         <h2>{{ question.question }}</h2>
 
-        <div>
+        <div class="options-grid">
           
           <button
-            v-for="option in (question.customOptions || options)"
+            v-for="(option, optIndex) in (question.customOptions || options)"
             :key="option.value"
             @click="selectOption(option.value)"
             :disabled="index !== currentIndex || isFinished"
+            :class="[
+              'option-card',
+              { selected: answers[question.id]?.value === option.value }
+            ]"
           >
-            {{ option.label }}
-            <span v-if="answers[question.id]?.value === option.value">
-              ✓
-            </span>
+          <span class="option-number">{{ optIndex + 1 }}</span>
+            <span class="option-label">{{ option.label }}</span>
           </button>
-        </div>
+        </div> 
 
         <br />
 
-        <button 
-        v-if = "!question.customOptions"
+        <hr class="divider">
+        <div class="question-footer">
+            <div>
+            <button
+              v-if="!question.customOptions"
+              @click="toggleImportant"
+              :disabled="index !== currentIndex || isFinished"
+              :class="[
+                'btn-important',
+                { active: answers[question.id]?.important }
+              ]"
+            >
+            v-if = "!question.customOptions"
           @click="toggleImportant"
           :disabled="index !== currentIndex || isFinished"
         >
           {{  answers[question.id]?.important 
           ? '★ Viktig fråga (vald)'
           : '☆ Markera som viktig fråga' }}
-        </button>
+          </button>
+        </div>
 
         <br />
 
-        <div v-if="index === currentIndex && !isFinished">
-          <button @click="prevQuestion" :disabled="currentIndex === 0">
+        <div v-if="index === currentIndex && !isFinished" class="nav-buttons">
+            <button
+              @click="prevQuestion"
+              :disabled="currentIndex === 0"
+              class="btn-prev"
+            >
             ← Föregående
           </button>
 
           <button 
             @click="nextQuestion"
             :disabled="currentAnswer.value === null"
+            class="btn-next"
           >
             {{ currentIndex === questions.length - 1 
             ? 'Klar' 
             : 'Nästa fråga→' }}
           </button>
+          </div>
         </div>
+
         <hr />
       </div>
     </div>
@@ -76,8 +97,6 @@
         Gör om programmkompassen
       </button>
     </div>
-
-    
   </div>
 </template>
 
@@ -308,5 +327,145 @@ export default {
 .previous-question hr {
   width: 100%;
 }
+.options-grid {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 900px;
+  margin-top: 24px;
+}
 
+/* Själva svarsrutan */
+.option-card {
+  flex: 1;
+  min-height: 130px;
+  padding: 20px 12px;
+  background-color: #ffffff;
+  border: 2px solid #e5e5e5;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.option-card:hover:not(:disabled) {
+  border-color: #bbb;
+  transform: translateY(-2px);
+}
+
+/* Vald ruta (röd/rosa stil som på bilden) */
+.option-card.selected {
+  background-color: #fdf6f6;
+  border-color: #c86d6d;
+}
+
+/* Cirkeln med siffran 1-5 */
+.option-number {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #f4f2ef;
+  border: 1px solid #d6d3ce;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #222;
+  transition: all 0.2s ease;
+}
+
+.option-card.selected .option-number {
+  border: 2px solid #990000;
+  color: #990000;
+  background-color: #ffffff;
+}
+
+/* Texten under siffran */
+.option-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  text-align: center;
+}
+
+/* Tunn avdelningslinje */
+.divider {
+  width: 100%;
+  max-width: 900px;
+  border: none;
+  border-top: 1px solid #e6e4e0;
+  margin: 28px 0 20px 0;
+}
+
+/* Nedre knappraden */
+.question-footer {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+/* Markera som viktig fråga-knapp */
+.btn-important {
+  padding: 12px 20px;
+  background-color: #ffffff;
+  border: 1.5px solid #dcdad5;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #444;
+  cursor: pointer;
+}
+
+.btn-important.active {
+  border-color: #990000;
+  color: #990000;
+  background-color: #fdf6f6;
+}
+
+/* Föregående-knapp */
+.btn-prev {
+  padding: 12px 22px;
+  background-color: #ffffff;
+  border: 1.5px solid #dcdad5;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #222;
+  cursor: pointer;
+}
+
+.btn-prev:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Nästa-knapp (mörk pillerknapp) */
+.btn-next {
+  padding: 12px 26px;
+  background-color: #1c1a17;
+  border: none;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.btn-next:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
 </style>
