@@ -16,8 +16,8 @@
     </button>
 
 <div class="search-box">
+  <img src="/img/search.webp" style="width:20px;height:20px">
   <input type="text" v-model="searchQuery" placeholder="Sök...">
-
   <ul v-if="searchQuery !== ''" class="dropdown">
     <li v-for="item in searchResults" :key="item.path">
       <router-link :to="item.path">{{ item.name }}</router-link>
@@ -62,37 +62,50 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
 
 
 <table>
-<tr><th>Ingenjörsprogram</th></tr>
+<tr>
+<th v-on:click="showIngenjor = !showIngenjor" class="clickable-header">
+          Ingenjörsprogram {{ showIngenjor ? '▲' : '▼' }}
+        </th>
+</tr>
 
-<tr v-for="program in filteredIngenjor" :key="program.path">
-        <td><router-link :to="program.path">{{ program.name }}</router-link></td>
-      </tr>
-</table>
-</div>
+<tbody v-if="showIngenjor">
+        <tr v-for="program in ingenjorsprogram" :key="program.path">
+          <td><router-link :to="program.path">{{ program.name }}</router-link></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
  
   <div class="table-column">
 
 <table>
-<tr><th>Kandidatprogram</th></tr>
-
-<tr v-for="program in filteredKandidat" :key="program.path">
-        <td><router-link :to="program.path">{{ program.name }}</router-link></td>
+<tr>
+        <th v-on:click="showKandidat = !showKandidat" class="clickable-header">
+          Kandidatprogram {{ showKandidat ? '▲' : '▼' }}
+        </th>
       </tr>
-
-</table>
-</div>
+      <tbody v-if="showKandidat">
+        <tr v-for="program in kandidatprogram" :key="program.path">
+          <td><router-link :to="program.path">{{ program.name }}</router-link></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
 <div class="table-column">
 <table>
-<tr><th>Masterprogram</th></tr>
-
-<tr v-for="program in filteredMaster" :key="program.path">
-        <td><router-link :to="program.path">{{ program.name }}</router-link></td>
+      <tr>
+        <th v-on:click="showMaster = !showMaster" class="clickable-header">
+          Masterprogram {{ showMaster ? '▲' : '▼' }}
+        </th>
       </tr>
-
-</table>
-
-</div>
+      <tbody v-if="showMaster">
+        <tr v-for="program in masterprogram" :key="program.path">
+          <td><router-link :to="program.path">{{ program.name }}</router-link></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </div>
 
 
@@ -116,6 +129,10 @@ export default {
       hideNav: true,
 
   searchQuery: "",
+
+  showIngenjor: false,
+showKandidat: false,
+showMaster: false,
 
       ingenjorsprogram: [
         { name: "Civilingenjörsprogrammet i elektroteknik", path: "/civilingenjor-elektroteknik" },
@@ -295,29 +312,35 @@ h1, h3, th, td {
 
 
 #games {
-  background-color: #990000;
-  width: 100%;
-  padding: 40px 0;        
-  margin-top: 60px;
+  background-color: transparent;
+  padding: 20px 0;        
 }
 
 .wrapper {
 display: grid;
-grid-template-columns: repeat(2, 1fr);
-width: 100%
+grid-template-columns: repeat(2, 500px);
+justify-content: center;
+gap: 30px;
+
 }
-.wrapper > div {
+
+.wrapper > a {
   display: flex;
   flex-direction: column;
   align-items: center;       /* Centrerar rubrik, bild och text i varje kolumn */
+  justify-content: center;
   text-align: center;
-  padding: 0 20px;           /* Luft på sidorna inuti varje fjärdedel så texten inte krockar */
+  padding: 20px;           /* Luft på sidorna inuti varje fjärdedel så texten inte krockar */
   box-sizing: border-box;
+  background-color: #990000;
+  aspect-ratio: 1 / 1;
+  border-radius: 70px;
+
 }
 
 .wrapper img {
-  width: 160px;              /* Exakt samma storlek på alla 4 bildrutor */
-  height: 160px;
+  width: 300px;              /* Exakt samma storlek på alla 4 bildrutor */
+  height: 300px;
   object-fit: contain;       /* Håller proportionerna utan att klippa bort delar av ikonerna */
   margin: 15px 0;            /* Lika mycket luft över och under varje bild */
 }
@@ -338,15 +361,6 @@ width: 100%
 
 }
 
-.program-link {
-  text-decoration: none;
-  color: inherit;
-  cursor: pointer;
-}
-
-.program-link:hover {
-  opacity: 0.75
-}
 
 :deep(nav) {
   display: flex;
@@ -364,6 +378,10 @@ margin-left: auto;
 
   .search-box {
   position: relative;
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: 8px;
 }
 
 .dropdown {
@@ -374,7 +392,7 @@ margin-left: auto;
   background: white;
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: 4px 0 0 0;
   z-index: 100;
 }
 
@@ -383,6 +401,25 @@ margin-left: auto;
   padding: 8px;
   color: black;
   text-decoration: none;
+}
+
+.tables-container {
+  align-items: flex-start;
+}
+
+.clickable-header {
+  cursor: pointer;
+  user-select: none;
+}
+
+.table-column td a {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.table-column td a:hover {
+  opacity: 0.75;
 }
 
 </style>
