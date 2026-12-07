@@ -32,7 +32,8 @@
   </router-link>
 
 <p> 
-Välkommen till Teknisk-Naturvetenskapliga Fakulteten vid Uppsala Universitet! Inom denna fakultet inkluderas alla ingenjörer och tekniska kandidat- och masterprogram. Nedan hittar du alla program som inkluderas av denna fakultet.
+Välkommen till Teknisk-Naturvetenskapliga Fakulteten vid Uppsala Universitet! Inom teknisk-Naturvetenskapliga Fakulteten inkluderas alla ingenjörer och tekniska kandidat- och masterprogram. 
+Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvara olika frågor för att hitta ditt optimala program. Annars kan du testa vår funktion där du kan jämföra olika program för att lära dig mer om skillnaden mellan våra unika program. 
 </p>
 
 
@@ -45,19 +46,6 @@ Välkommen till Teknisk-Naturvetenskapliga Fakulteten vid Uppsala Universitet! I
             <p>Svara på frågor för att ta reda på vilken program som passar dig bäst!</p>
             </router-link>
 
-            <router-link to="/flyttladan" class="game-link">
-            <h2>Flyttlådan</h2>
-            <img src="/img/box.png" style="width:200px;height:200px">
-            <p>Klicka på dina favoritämnen för att paras ihop med ditt framtida program</p>
-            </router-link>
-            
-
-            <router-link to="/skroll" class="game-link">
-            <h2>Skrolla</h2>
-            <img src="/img/skroll.png" style="width:200px;height:200px">
-            <p>Skrolla bland videos för att veta mer om programmen</p>
-            </router-link>
-
             <router-link to="/jamfor" class="game-link">
             <h2>Jämför program</h2>
             <img src="/img/scale.png" style="width:200px;height:200px">
@@ -67,8 +55,12 @@ Välkommen till Teknisk-Naturvetenskapliga Fakulteten vid Uppsala Universitet! I
 
         </section>
 
+
+<p>Nedan kan du se alla program</p>
+
         <div class="tables-container">
 <div class="table-column">
+
 
 <table>
 <tr><th>Ingenjörsprogram</th></tr>
@@ -274,7 +266,7 @@ h1, h3, th, td {
 
 .wrapper {
 display: grid;
-grid-template-columns: repeat(4, 1fr);
+grid-template-columns: repeat(2, 1fr);
 width: 100%
 }
 .wrapper > div {
