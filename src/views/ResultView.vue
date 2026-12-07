@@ -1,4 +1,4 @@
-<template>
+<template>*/detta är ResultView.vue*/
   <div>
     lang: {{ lang }}
     {{ question.q }}

@@ -1,4 +1,4 @@
-<template>
+<template> */detta är CreateView.vue*/
   <div>
     Poll link: 
     <input type="text" v-model="pollId">

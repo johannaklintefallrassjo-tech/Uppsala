@@ -1,4 +1,4 @@
-<template>
+<template> */detta är StartView.vue*/
   <header>
     <div v-bind:class="['hamburger', {'close': !hideNav}]" 
          v-on:click="toggleNav">

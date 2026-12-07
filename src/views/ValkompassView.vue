@@ -1,4 +1,4 @@
-<template>
+<template> */detta är ValkompassView.vue*/
   <div>
     <h1>Valkompass</h1>
     <router-link to="/">← Tillbaka till start</router-link>

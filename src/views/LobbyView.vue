@@ -1,4 +1,4 @@
-<template>
+<template> */detta är LobbyView.vue*/
   <div>
     {{pollId}}
     <div v-if="!joined">
