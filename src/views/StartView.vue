@@ -46,7 +46,7 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
             <p>Svara på frågor för att ta reda på vilken program som passar dig bäst!</p>
             </router-link>
 
-            <router-link to="/jamfor" class="game-link">
+            <router-link to="/jamfoer" class="game-link">
             <h2>Jämför program</h2>
             <img src="/img/scale.png" style="width:200px;height:200px">
             <p>Klicka på flera program samtidigt för att jämföra olika program</p>
