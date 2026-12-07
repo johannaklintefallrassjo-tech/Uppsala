@@ -91,4 +91,45 @@ StaticData.prototype.getRandomCourseQuestion = function (lang) {
   };
 };
 
+StaticData.prototype.getProgramsForKompass = function (lang) {
+  if (!["en", "sv"].some(el => el === lang))
+    lang = "sv"; 
+
+  const programNames = this.studyData.programNames[lang] || {};
+  const profiles = this.studyData.classificationsProfiles_en || {};
+
+  // Omvandlar en andel (0.0 - 1.0) till er 5 gradiga skala (-2 = mycket starkt, 2 = saknas)
+  const shareToScale = (share) => {
+    if (share >= 0.30) return -2;
+    if (share >= 0.18) return -1;
+    if (share >= 0.08) return 0;
+    if (share > 0) return 1;
+    return 2;
+  };
+
+  // hämtar alla programkoder från JSON och omvandlar till färdiga objekt för kompassen 
+  return Object.keys(programNames).map(programId => {
+    const rawName = programNames[programId];
+    const name = Array.isArray(rawName) ? rawName[0] : rawName;
+    const rawProfile = profiles[programId] || {};
+
+   // Bygger weights-objektet direkt från de ämnen som finns i classifications-profiles_en.json
+    const weights = {};
+    Object.entries(rawProfile).forEach(([subject, value]) => {
+
+      // Hanterar både om värdet i JSON är ett decimaltal (0.31) eller heltal (31)
+      const num = Number(value) || 0;
+      const share = num > 1 ? num / 100 : num;
+      weights[subject] = shareToScale(share);
+    });
+    return {
+      id: programId,
+      name: name,
+      rawProfile: rawProfile, // Behåller exakta procenttal om det ska visas i jämförelsen
+      weights: weights
+    };
+  });
+};
+
 export { StaticData };
+
