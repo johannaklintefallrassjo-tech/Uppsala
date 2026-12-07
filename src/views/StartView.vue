@@ -65,22 +65,22 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
 <table>
 <tr><th>Ingenjörsprogram</th></tr>
 
-<tr><td>Civilingenjörsprogrammet i elektroteknik</td></tr>
-<tr><td>Civilingenjörsprogrammet i energisystem</td></tr>
-<tr><td>Civilingenjörsprogrammet i industriell ekonomi</td></tr>
-<tr><td>Civilingenjörsprogrammet i informationsteknologi</td></tr>
-<tr><td>Civilingenjörsprogrammet i kemiteknik</td></tr>
-<tr><td>Civilingenjörsprogrammet i miljö- och vattenteknik</td></tr>
-<tr><td>Civilingenjörsprogrammet i molekylär bioteknik</td></tr>
-<tr><td>Civilingenjörsprogrammet i system i teknik och samhälle</td></tr>
-<tr><td>Civilingenjörsprogrammet i teknisk fysik</td></tr>
-<tr><td>Civilingenjörsprogrammet i teknisk fysik med materialvetenskap</td></tr>
-<tr><td>Civilingenjörsprogrammet i teknisk matematik</td></tr>
-<tr><td>Högskoleingenjörsprogrammet i byggteknik</td></tr>
-<tr><td>Högskoleingenjörsprogrammet i elektroteknik</td></tr>
-<tr><td>Högskoleingenjörsprogrammet i maskinteknik</td></tr>
-<tr><td>Högskoleingenjörsprogrammet i medicinsk teknik</td></tr>
-<tr><td>Landskapsingenjörsprogrammet – Uppsala</td></tr>
+<tr><td><router-link to="/civilingenjor-elektroteknik" class="program-link">Civilingenjörsprogrammet i elektroteknik</router-link></td></tr>
+    <tr><td><router-link to="/energisystem" class="program-link">Civilingenjörsprogrammet i energisystem</router-link></td></tr>
+    <tr><td><router-link to="/industriell-ekonomi" class="program-link">Civilingenjörsprogrammet i industriell ekonomi</router-link></td></tr>
+    <tr><td><router-link to="/informationsteknologi" class="program-link">Civilingenjörsprogrammet i informationsteknologi</router-link></td></tr>
+    <tr><td><router-link to="/kemiteknik" class="program-link">Civilingenjörsprogrammet i kemiteknik</router-link></td></tr>
+    <tr><td><router-link to="/miljo-och-vattenteknik" class="program-link">Civilingenjörsprogrammet i miljö- och vattenteknik</router-link></td></tr>
+    <tr><td><router-link to="/molekylar-bioteknik" class="program-link">Civilingenjörsprogrammet i molekylär bioteknik</router-link></td></tr>
+    <tr><td><router-link to="/system-i-teknik-och-samhalle" class="program-link">Civilingenjörsprogrammet i system i teknik och samhälle</router-link></td></tr>
+    <tr><td><router-link to="/teknisk-fysik" class="program-link">Civilingenjörsprogrammet i teknisk fysik</router-link></td></tr>
+    <tr><td><router-link to="/teknisk-fysik-materialvetenskap" class="program-link">Civilingenjörsprogrammet i teknisk fysik med materialvetenskap</router-link></td></tr>
+    <tr><td><router-link to="/teknisk-matematik" class="program-link">Civilingenjörsprogrammet i teknisk matematik</router-link></td></tr>
+    <tr><td><router-link to="/byggteknik" class="program-link">Högskoleingenjörsprogrammet i byggteknik</router-link></td></tr>
+    <tr><td><router-link to="/hogskoleingenjor-elektroteknik" class="program-link">Högskoleingenjörsprogrammet i elektroteknik</router-link></td></tr>
+    <tr><td><router-link to="/maskinteknik" class="program-link">Högskoleingenjörsprogrammet i maskinteknik</router-link></td></tr>
+    <tr><td><router-link to="/medicinsk-teknik" class="program-link">Högskoleingenjörsprogrammet i medicinsk teknik</router-link></td></tr>
+    <tr><td><router-link to="/landskapsingenjor" class="program-link">Landskapsingenjörsprogrammet – Uppsala</router-link></td></tr>
 </table>
 </div>
  
@@ -89,14 +89,14 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
 <table>
 <tr><th>Kandidatprogram</th></tr>
 
-<tr><td>Kandidatprogram i biologi/molekylärbiologi</td></tr>
-<tr><td>Kandidatprogram i datavetenskap</td></tr>
-<tr><td>Kandidatprogram i energiomställning</td></tr>
-<tr><td>Kandidatprogram i fysik</td></tr>
-<tr><td>Kandidatprogram i geovetenskap</td></tr>
-<tr><td>Kandidatprogram i kemi</td></tr>
-<tr><td>Kandidatprogram i ledarskap</td></tr>
-<tr><td>Kandidatprogram i matematik</td></tr>
+<tr><td><router-link to="/biologi-molekylarbiologi" class="program-link">Kandidatprogram i biologi/molekylärbiologi</router-link></td></tr>
+<tr><td><router-link to="/datavetenskap" class="program-link">Kandidatprogram i datavetenskap</router-link></td></tr>
+<tr><td><router-link to="/energiomstallning" class="program-link">Kandidatprogram i energiomställning</router-link></td></tr>
+<tr><td><router-link to="/fysik" class="program-link">Kandidatprogram i fysik</router-link></td></tr>
+<tr><td><router-link to="/geovetenskap" class="program-link">Kandidatprogram i geovetenskap</router-link></td></tr>
+<tr><td><router-link to="/kemi" class="program-link">Kandidatprogram i kemi</router-link></td></tr>
+<tr><td><router-link to="/ledarskap" class="program-link">Kandidatprogram i ledarskap</router-link></td></tr>
+<tr><td><router-link to="/matematik" class="program-link">Kandidatprogram i matematik</router-link></td></tr>
 
 </table>
 </div>
@@ -105,30 +105,30 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
 <table>
 <tr><th>Masterprogram</th></tr>
 
-<tr><td>Masterprogram i analytisk kemi</td></tr>
-<tr><td>Masterprogram i batteriteknik och energilagring</td></tr>
-<tr><td>Masterprogram i bildanalys och maskininlärning</td></tr>
-<tr><td>Masterprogram i bioinformatik</td></tr>
-<tr><td>Masterprogram i biologi</td></tr>
-<tr><td>Masterprogram i dataanalys</td></tr>
-<tr><td>Masterprogram i datavetenskap</td></tr>
-<tr><td>Masterprogram i elektriska framdrivningssystem</td></tr>
-<tr><td>Masterprogram i evolutionsbiologi</td></tr>
-<tr><td>Masterprogram i fysik</td></tr>
-<tr><td>Masterprogram i förnybar elgenerering</td></tr>
-<tr><td>Masterprogram i geovetenskap</td></tr>
-<tr><td>Masterprogram i hållbar och innovativ hantering av naturresurser</td></tr>
-<tr><td>Masterprogram i hållbar utveckling</td></tr>
-<tr><td>Masterprogram i hållbar utveckling av kustområden</td></tr>
-<tr><td>Masterprogram i inbyggda system</td></tr>
-<tr><td>Masterprogram i industriell ledning och innovation</td></tr>
-<tr><td>Masterprogram i kemi</td></tr>
-<tr><td>Masterprogram i kvantteknologi</td></tr>
-<tr><td>Masterprogram i matematik</td></tr>
-<tr><td>Masterprogram i materialvetenskap</td></tr>
-<tr><td>Masterprogram i paleobiologi</td></tr>
-<tr><td>Masterprogram i tillämpad beräkningsvetenskap</td></tr>
-<tr><td>Magisterprogram i vindkraftsprojektering</td></tr>
+<tr><td><router-link to="/master-analytisk-kemi" class="program-link">Masterprogram i analytisk kemi</router-link></td></tr>
+<tr><td><router-link to="/master-batteriteknik-och-energilagring" class="program-link">Masterprogram i batteriteknik och energilagring</router-link></td></tr>
+<tr><td><router-link to="/master-bildanalys-och-maskininlarning" class="program-link">Masterprogram i bildanalys och maskininlärning</router-link></td></tr>
+<tr><td><router-link to="/master-bioinformatik" class="program-link">Masterprogram i bioinformatik</router-link></td></tr>
+<tr><td><router-link to="/master-biologi" class="program-link">Masterprogram i biologi</router-link></td></tr>
+<tr><td><router-link to="/master-dataanalys" class="program-link">Masterprogram i dataanalys</router-link></td></tr>
+<tr><td><router-link to="/master-datavetenskap" class="program-link">Masterprogram i datavetenskap</router-link></td></tr>
+<tr><td><router-link to="/master-elektriska-framdrivningssystem" class="program-link">Masterprogram i elektriska framdrivningssystem</router-link></td></tr>
+<tr><td><router-link to="/master-evolutionsbiologi" class="program-link">Masterprogram i evolutionsbiologi</router-link></td></tr>
+<tr><td><router-link to="/master-fysik" class="program-link">Masterprogram i fysik</router-link></td></tr>
+<tr><td><router-link to="/master-fornybar-elgenerering" class="program-link">Masterprogram i förnybar elgenerering</router-link></td></tr>
+<tr><td><router-link to="/master-geovetenskap" class="program-link">Masterprogram i geovetenskap</router-link></td></tr>
+<tr><td><router-link to="/master-hallbar-och-innovativ-hantering-av-naturresurser" class="program-link">Masterprogram i hållbar och innovativ hantering av naturresurser</router-link></td></tr>
+<tr><td><router-link to="/master-hallbar-utveckling" class="program-link">Masterprogram i hållbar utveckling</router-link></td></tr>
+<tr><td><router-link to="/master-hallbar-utveckling-av-kustomraden" class="program-link">Masterprogram i hållbar utveckling av kustområden</router-link></td></tr>
+<tr><td><router-link to="/master-inbyggda-system" class="program-link">Masterprogram i inbyggda system</router-link></td></tr>
+<tr><td><router-link to="/master-industriell-ledning-och-innovation" class="program-link">Masterprogram i industriell ledning och innovation</router-link></td></tr>
+<tr><td><router-link to="/master-kemi" class="program-link">Masterprogram i kemi</router-link></td></tr>
+<tr><td><router-link to="/master-kvantteknologi" class="program-link">Masterprogram i kvantteknologi</router-link></td></tr>
+<tr><td><router-link to="/master-matematik" class="program-link">Masterprogram i matematik</router-link></td></tr>
+<tr><td><router-link to="/master-materialvetenskap" class="program-link">Masterprogram i materialvetenskap</router-link></td></tr>
+<tr><td><router-link to="/master-paleobiologi" class="program-link">Masterprogram i paleobiologi</router-link></td></tr>
+<tr><td><router-link to="/master-tillampad-berakningsvetenskap" class="program-link">Masterprogram i tillämpad beräkningsvetenskap</router-link></td></tr>
+<tr><td><router-link to="/magister-vindkraftsprojektering" class="program-link">Magisterprogram i vindkraftsprojektering</router-link></td></tr>
 </table>
 
 </div>
@@ -298,7 +298,17 @@ width: 100%
 
 .game-link:hover {
   opacity: 0.75;         /* Liten visuell effekt när man håller musen över */
+
 }
 
+.program-link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.program-link:hover {
+  opacity: 0.75
+}
 
 </style>
