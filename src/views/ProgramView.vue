@@ -9,4 +9,9 @@ const route = useRoute()
 
 <template>
     <h1>{{ programNames[route.params.id]?.[0] }}</h1>
+
+    <h2>Kurser inom programmet:</h2>
+
+    <div v-for="(course, code) in allCourses" :key="code">     </div>
+
 </template>
