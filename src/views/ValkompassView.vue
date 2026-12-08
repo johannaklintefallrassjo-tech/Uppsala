@@ -1,13 +1,15 @@
-<template> */detta är ValkompassView.vue*/
+<template> 
   <div>
     <h1>Valkompass</h1>
     <router-link to="/">← Tillbaka till start</router-link>
     <hr />
+
     <div class="questions-container" v-if="!isFinished">
       <div
         v-for="(question, index) in questions.slice(0, currentIndex + 1)"
         :key="question.id"
         :id="'question-' + index"
+        v-show ="! (index === 1 && answers[0]?.value === 'master')"
         :class="{
           'previous-question': index < currentIndex,
           'current-question' : index === currentIndex
@@ -16,70 +18,88 @@
         <p>Fråga {{ index + 1 }} av {{ questions.length }}</p>
         <h2>{{ question.question }}</h2>
 
-        <div>
+        <div class="options-grid">
           
           <button
-            v-for="option in options"
+            v-for="(option, optIndex) in (question.customOptions || options)"
             :key="option.value"
             @click="selectOption(option.value)"
             :disabled="index !== currentIndex || isFinished"
+            :class="[
+              'option-card',
+              { selected: answers[question.id]?.value === option.value }
+            ]"
           >
-            {{ option.label }}
-            <span v-if="answers[question.id]?.value === option.value">
-              ✓
-            </span>
+          <span class="option-number">{{ optIndex + 1 }}</span>
+            <span class="option-label">{{ option.label }}</span>
           </button>
-        </div>
+        </div> 
+
         <br />
-        <button 
-          @click="toggleImportant"
-          :disabled="index !== currentIndex || isFinished"
+
+        <hr class="divider">
+        <div class="question-footer">
+            <div>
+            <button
+              v-if="!question.customOptions"
+              @click="toggleImportant"
+              :disabled="index !== currentIndex || isFinished"
+              :class="[
+                'btn-important',
+                { active: answers[question.id]?.important }
+              ]"
         >
           {{  answers[question.id]?.important 
           ? '★ Viktig fråga (vald)'
           : '☆ Markera som viktig fråga' }}
-        </button>
+          </button>
+        </div>
 
         <br />
 
-        <div v-if="index === currentIndex && !isFinished">
-          <button @click="prevQuestion" 
-          :disabled="currentIndex === 0"
-          >
+        <div v-if="index === currentIndex && !isFinished" class="nav-buttons">
+            <button
+              @click="prevQuestion"
+              :disabled="currentIndex === 0"
+              class="btn-prev"
+            >
             ← Föregående
           </button>
 
           <button 
             @click="nextQuestion"
             :disabled="currentAnswer.value === null"
+            class="btn-next"
           >
             {{ currentIndex === questions.length - 1 
             ? 'Klar' 
             : 'Nästa fråga→' }}
           </button>
+          </div>
         </div>
+
         <hr />
       </div>
     </div>
+
     <div v-if="isFinished" id="results">
-      <h2>Ditt resultat</h2>
-      <div v-for="program in rankedPrograms" :key="program.id">
-        <h3>{{ program.name }}</h3>
-        <p>Match: {{ program.matchPercent }}% matchning</p>
+      <h2>Här är dina topp 5 matchningar</h2>
+      <div v-for= "(program, idx) in topFivePrograms" :key="program.id">
+        <h3>{{ idx + 1 }}. {{ program.name }}</h3>
+        <p>Matchning: {{ program.matchPercent }}% </p>
       </div>
 
       <button @click="restartKompass">
         Gör om programmkompassen
       </button>
     </div>
-
-    
   </div>
 </template>
 
 <script>
 import questions from '../data/questions.json'
-import programs from '../data/programWeights.json'
+import io from 'socket.io-client'
+const socket = io('localhost:3000')
 
 export default {
   name: 'ValkompassView',
@@ -96,10 +116,17 @@ export default {
         { label: 'Stämmer helt', value: -2 }
       ],
       questions: questions,
-      programs: programs
-          
+      programs: []
     }
   },
+
+    created() {
+        socket.emit('getKompassPrograms', 'sv')
+        socket.on('kompassPrograms', (serverPrograms) => {
+        this.programs = serverPrograms
+        })
+    },
+
   mounted() {
     document.getElementById('question-0').scrollIntoView({
       behavior: 'smooth',
@@ -115,33 +142,67 @@ export default {
       return this.answers[this.currentQuestion.id] || { value: null, important: false }
     },
     rankedPrograms(){
-        return this.programs
-        .map(program => {
-            let totalDiff = 0
-            let maxPossibleDiff = 0
+        const bachelorAnswer = this.answers[0]?.value // 'master' eller 'undergrad'
+        const lengthAnswer = this.answers[1]?.value   // '3yr', '5yr' eller 'any'
 
-            this.questions.forEach(question => {
-                const answer = this.answers[question.id]
-                if (answer && answer.value !== null && answer.value !== undefined) {
-                    const multiplier = answer.important ? 2 : 1
-                    const programValue = program.weights[question.category]
-                     totalDiff += Math.abs(answer.value - programValue) * multiplier
-                    maxPossibleDiff += 4 * multiplier
-                }
-            })
-            const matchPercent =
+        // 1. Filtrera fram master, 3-åriga eller 5-åriga program
+      const filteredPrograms = this.programs.filter((program) => {
+        const name = program.name.toLowerCase()
+        const isMaster = name.includes('master')
+        const isCivil = name.includes('civilingenjör')
+        const is3Year =
+          name.includes('kandidat') || name.includes('högskoleingenjör')
+
+        if (bachelorAnswer === 'master') {
+          return isMaster
+        }
+
+        if (isMaster) return false
+        if (lengthAnswer === '3yr') return is3Year
+        if (lengthAnswer === '5yr') return isCivil
+
+        return true
+      })
+
+      // 2. Räkna ut matchningsprocent mot databasens ämnesvikter
+      return filteredPrograms
+        .map((program) => {
+          let totalDiff = 0
+          let maxPossibleDiff = 0
+
+          this.questions.forEach((question) => {
+            if (question.customOptions) return
+
+            const answer = this.answers[question.id]
+            if (answer && answer.value !== null && answer.value !== undefined) {
+              const multiplier = answer.important ? 2 : 1
+              const subjectValues = (question.subjects || []).map((subj) =>
+                program.weights[subj] !== undefined ? program.weights[subj] : 2
+              )
+              const programValue =
+                subjectValues.length > 0 ? Math.min(...subjectValues) : 2
+
+              totalDiff += Math.abs(answer.value - programValue) * multiplier
+              maxPossibleDiff += 4 * multiplier
+            }
+          })
+
+          const matchPercent =
             maxPossibleDiff === 0
               ? 0
               : Math.round(((maxPossibleDiff - totalDiff) / maxPossibleDiff) * 100)
 
-          return {
-            ...program,
-            matchPercent
-          }
-        })
+              return{
+                ...program,
+                matchPercent    
+              }
+            })
         .sort((a, b) => b.matchPercent - a.matchPercent)
+    },
+    topFivePrograms() {
+        return this.rankedPrograms.slice(0, 5)
     }
-  },
+},
   methods: {
     selectOption(value) {
       const qId = this.currentQuestion.id
@@ -163,7 +224,11 @@ export default {
     },
     nextQuestion() {
       if (this.currentIndex < this.questions.length - 1) {
-        this.currentIndex++
+        if (this.currentIndex == 0 && this.answers[0]?.value == 'master'){
+            this.currentIndex = 2
+        } else {
+          this.currentIndex++
+        }
        
       this.$nextTick(() => {
         const nextQuestion = document.getElementById(
@@ -175,7 +240,6 @@ export default {
         })
       })
       
-
     } else {
         this.isFinished = true
 
@@ -188,7 +252,11 @@ export default {
     },
     prevQuestion() {
       if (this.currentIndex > 0) {
+        if (this.currentIndex == 2 && this.answers[0]?.value == 'master'){
+            this.currentIndex = 0
+        } else {
         this.currentIndex--
+        }
 
         this.$nextTick(() => {
           const prevQuestion = document.getElementById(
@@ -255,5 +323,145 @@ export default {
 .previous-question hr {
   width: 100%;
 }
+.options-grid {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 900px;
+  margin-top: 24px;
+}
 
+/* Själva svarsrutan */
+.option-card {
+  flex: 1;
+  min-height: 130px;
+  padding: 20px 12px;
+  background-color: #ffffff;
+  border: 2px solid #e5e5e5;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.option-card:hover:not(:disabled) {
+  border-color: #bbb;
+  transform: translateY(-2px);
+}
+
+/* Vald ruta (röd/rosa stil som på bilden) */
+.option-card.selected {
+  background-color: #fdf6f6;
+  border-color: #c86d6d;
+}
+
+/* Cirkeln med siffran 1-5 */
+.option-number {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #f4f2ef;
+  border: 1px solid #d6d3ce;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #222;
+  transition: all 0.2s ease;
+}
+
+.option-card.selected .option-number {
+  border: 2px solid #990000;
+  color: #990000;
+  background-color: #ffffff;
+}
+
+/* Texten under siffran */
+.option-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  text-align: center;
+}
+
+/* Tunn avdelningslinje */
+.divider {
+  width: 100%;
+  max-width: 900px;
+  border: none;
+  border-top: 1px solid #e6e4e0;
+  margin: 28px 0 20px 0;
+}
+
+/* Nedre knappraden */
+.question-footer {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+/* Markera som viktig fråga-knapp */
+.btn-important {
+  padding: 12px 20px;
+  background-color: #ffffff;
+  border: 1.5px solid #dcdad5;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #444;
+  cursor: pointer;
+}
+
+.btn-important.active {
+  border-color: #990000;
+  color: #990000;
+  background-color: #fdf6f6;
+}
+
+/* Föregående-knapp */
+.btn-prev {
+  padding: 12px 22px;
+  background-color: #ffffff;
+  border: 1.5px solid #dcdad5;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #222;
+  cursor: pointer;
+}
+
+.btn-prev:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Nästa-knapp (mörk pillerknapp) */
+.btn-next {
+  padding: 12px 26px;
+  background-color: #1c1a17;
+  border: none;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.btn-next:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
 </style>
