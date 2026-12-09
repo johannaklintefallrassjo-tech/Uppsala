@@ -5,19 +5,27 @@
     </div>
     <div class="logo">
       <img src="/img/Uppsala_logo.png" style="width:200px;height:200px">
-      Uppsala Universitet
-      Teknisk-Naturvetenskapliga Fakulteten 
+      {{ t.university }}
+      {{ t.faculty }}
     </div>
   </header>
   <ResponsiveNav v-bind:hideNav="hideNav">
-    <button v-on:click="switchLanguage" style="background: none; border: none; cursor: pointer;">
-    <img src="/img/uk_flag.webp" style="width:75px;height:50px">
-      {{ uiLabels.changeLanguage }}
-    </button>
+
+
+
+<img
+@click="toggleLanguage"
+      :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
+      :alt="t.flagAlt"
+       style="cursor: pointer; height:63px;width:90px: padding: 10px"
+
+      />
+     
+
 
 <div class="search-box">
   <img src="/img/search.webp" style="width:20px;height:20px">
-  <input type="text" v-model="searchQuery" placeholder="Sök...">
+  <input type="text" v-model="searchQuery" :placeholder="t.searchPlaceholder">
   <ul v-if="searchQuery !== ''" class="dropdown">
     <li v-for="item in searchResults" :key="item.path">
       <router-link :to="item.path">{{ item.name }}</router-link>
@@ -29,26 +37,22 @@
 
 
 
-
-<p class="intro-text" style="font-family: Georgia"> 
-Välkommen till Teknisk-Naturvetenskapliga Fakulteten vid Uppsala Universitet! Inom teknisk-Naturvetenskapliga Fakulteten inkluderas alla ingenjörer och tekniska kandidat- och masterprogram. 
-Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvara olika frågor för att hitta ditt optimala program. Annars kan du testa vår funktion där du kan jämföra olika program för att lära dig mer om skillnaden mellan våra unika program. 
-</p>
+<p>{{ t.welcomeText }}</p>
 
 
 <section id="games">
 <div class="wrapper">
 
             <router-link to="/Valkompass" class="game-link">
-            <h2>Valkompass</h2>
+            <h2>{{t.valkompass}}</h2>
             <img src="/img/kompass.png" style="width:200px;height:200px">
-            <p>Svara på frågor för att ta reda på vilken program som passar dig bäst!</p>
+            <p>{{t.valkompass_description}}</p>
             </router-link>
 
             <router-link to="/jamfor" class="game-link">
-            <h2>Jämför program</h2>
+            <h2>{{t.jamfor}}</h2>
             <img src="/img/scale.png" style="width:200px;height:200px">
-            <p>Klicka på flera program samtidigt för att jämföra olika program</p>
+            <p>{{t.jamfor_description}}</p>
             </router-link>
         </div>
 
@@ -64,7 +68,7 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
 <table>
 <tr>
 <th v-on:click="showIngenjor = !showIngenjor" class="clickable-header">
-          Ingenjörsprogram {{ showIngenjor ? '▲' : '▼' }}
+          {{t.ingenjörsprogram}} {{ showIngenjor ? '▲' : '▼' }}
         </th>
 </tr>
 
@@ -81,7 +85,7 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
 <table>
 <tr>
         <th v-on:click="showKandidat = !showKandidat" class="clickable-header">
-          Kandidatprogram {{ showKandidat ? '▲' : '▼' }}
+          {{t.Kandidatprogram}} {{ showKandidat ? '▲' : '▼' }}
         </th>
       </tr>
       <tbody v-if="showKandidat">
@@ -96,7 +100,7 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
 <table>
       <tr>
         <th v-on:click="showMaster = !showMaster" class="clickable-header">
-          Masterprogram {{ showMaster ? '▲' : '▼' }}
+          {{t.Masterprogram}} {{ showMaster ? '▲' : '▼' }}
         </th>
       </tr>
       <tbody v-if="showMaster">
@@ -109,14 +113,19 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
 </div>
 
 
-<footer style="padding:100px"> hej </footer>
+<footer style="padding:100px"> {{t.footer}} </footer>
 
 </template>
 
 <script>
+
+import { ref, computed } from 'vue'
+import translations from '@/data/translations.json'
 import ResponsiveNav from '@/components/ResponsiveNav.vue';
+
 import io from 'socket.io-client';
 const socket = io("localhost:3000");
+
 
 export default {
   name: 'StartView',
@@ -125,6 +134,7 @@ export default {
   },
   data: function () {
     return {
+      language: 'sv',
       uiLabels: {},
       newPollId: "",
       lang: localStorage.getItem( "lang") || "en",
@@ -136,7 +146,7 @@ export default {
 showKandidat: false,
 showMaster: false,
 
-      ingenjorsprogram: [
+     ingenjorsprogram: [
         { name: "Civilingenjörsprogrammet i elektroteknik", path: "/program/TEL2Y" },
         { name: "Civilingenjörsprogrammet i energisystem", path: "/program/TES2Y" },
         { name: "Civilingenjörsprogrammet i industriell ekonomi", path: "/program/TIE2Y" },
@@ -196,6 +206,9 @@ showMaster: false,
   },
 
 computed: {
+  t() {
+      return translations[this.language]
+    },
   searchResults() {
     const sokord = this.searchQuery.toLowerCase();
 
@@ -216,6 +229,9 @@ computed: {
     socket.emit( "getUILabels", this.lang );
   },
   methods: {
+    toggleLanguage() {
+      this.language = this.language === 'sv' ? 'en' : 'sv'
+    },
     switchLanguage: function() {
       if (this.lang === "en") {
         this.lang = "sv"
@@ -235,6 +251,7 @@ computed: {
 
 
 </script>
+
 
 
 
@@ -373,6 +390,7 @@ gap: 30px;
 
 .wrapper h2, .wrapper p {
   margin: 0;
+  color: white;
 }
 
 .game-link {
