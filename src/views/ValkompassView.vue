@@ -1,5 +1,5 @@
 <template> 
-  <div :class="{ 'kompass-result-mode': isFinished }">
+  <div :class="['kompass-page', { 'kompass-result-mode': isFinished }]">
     <h1>Valkompass</h1>
     <router-link to="/">← Tillbaka till start</router-link>
     <hr />
