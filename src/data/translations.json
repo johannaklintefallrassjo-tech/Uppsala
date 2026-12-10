@@ -12,7 +12,10 @@
     "footer": "hej",
     "ingenjörsprogram": "Ingenjörsprogram",
     "Kandidatprogram": "Kandidatprogram",
-    "Masterprogram": "Masterprogram"
+    "Masterprogram": "Masterprogram",
+    "genvag": "Genvägar",
+    "besok": "Besök oss",
+    "kontakt": "Kontakta oss"
   },
   "en": {
     "university": "UPPSALA UNIVERSITY",
@@ -27,6 +30,9 @@
     "footer": "hello",
     "ingenjörsprogram": "Engineering programs",
     "Kandidatprogram": "Bachelor programs",
-    "Masterprogram": "Master programs"
+    "Masterprogram": "Master programs",
+    "genvag": "Short cuts",
+    "besok": "Visit us",
+    "kontakt": "Contact us"
   }
 }

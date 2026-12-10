@@ -113,7 +113,27 @@
 </div>
 
 
-<footer style="padding:100px"> {{t.footer}} </footer>
+<footer>
+<div class="footer">
+
+<div>
+<h2>{{t.kontakt}}</h2>
+<button type="submit">uppsala@universitet.com</button>
+<button type="submit">0701234567</button>
+</div>
+
+<div>
+<h2>{{t.besok}}</h2>
+ <button type="submit">Polacksbacken 18 </button>
+ </div>
+
+<div>
+<h2>{{t.genvag}}</h2>
+ <button type="submit">Polacksbacken 18 </button>
+ </div>
+
+                        </div>
+         </footer>
 
 </template>
 
@@ -464,6 +484,34 @@ margin-left: auto;
 
 .table-column td a:hover {
   opacity: 0.75;
+}
+
+ .footer {
+     display: grid;
+     grid-gap: 10px;
+     grid-template-columns: 33% 33% 33%;
+     background-color: #990000;
+     padding: 50px;
+     color:white
+
+ }
+
+ .footer > div {
+  display:flex;
+  flex-direction:column;
+  gap:10px
+
+ }
+
+ .footer button {
+  background: none;
+  border: none;
+  color: white;       
+  font-size: 16px;    
+  cursor: pointer;    
+}
+.footer button:hover {
+  text-decoration: underline;
 }
 
 </style>
