@@ -5,19 +5,27 @@
     </div>
     <div class="logo">
       <img src="/img/Uppsala_logo.png" style="width:200px;height:200px">
-      Uppsala Universitet
-      Teknisk-Naturvetenskapliga Fakulteten 
+      {{ t.university }}
+      {{ t.faculty }}
     </div>
   </header>
   <ResponsiveNav v-bind:hideNav="hideNav">
-    <button v-on:click="switchLanguage" style="background: none; border: none; cursor: pointer;">
-    <img src="/img/uk_flag.webp" style="width:75px;height:50px">
-      {{ uiLabels.changeLanguage }}
-    </button>
+
+
+
+<img
+@click="toggleLanguage"
+      :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
+      :alt="t.flagAlt"
+       style="cursor: pointer; height:63px;width:90px: padding: 10px"
+
+      />
+     
+
 
 <div class="search-box">
   <img src="/img/search.webp" style="width:20px;height:20px">
-  <input type="text" v-model="searchQuery" placeholder="Sök...">
+  <input type="text" v-model="searchQuery" :placeholder="t.searchPlaceholder">
   <ul v-if="searchQuery !== ''" class="dropdown">
     <li v-for="item in searchResults" :key="item.path">
       <router-link :to="item.path">{{ item.name }}</router-link>
@@ -29,26 +37,22 @@
 
 
 
-
-<p class="intro-text" style="font-family: Georgia"> 
-Välkommen till Teknisk-Naturvetenskapliga Fakulteten vid Uppsala Universitet! Inom teknisk-Naturvetenskapliga Fakulteten inkluderas alla ingenjörer och tekniska kandidat- och masterprogram. 
-Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvara olika frågor för att hitta ditt optimala program. Annars kan du testa vår funktion där du kan jämföra olika program för att lära dig mer om skillnaden mellan våra unika program. 
-</p>
+<p>{{ t.welcomeText }}</p>
 
 
 <section id="games">
 <div class="wrapper">
 
             <router-link to="/Valkompass" class="game-link">
-            <h2>Valkompass</h2>
+            <h2>{{t.valkompass}}</h2>
             <img src="/img/kompass.png" style="width:200px;height:200px">
-            <p>Svara på frågor för att ta reda på vilken program som passar dig bäst!</p>
+            <p>{{t.valkompass_description}}</p>
             </router-link>
 
             <router-link to="/jamfor" class="game-link">
-            <h2>Jämför program</h2>
+            <h2>{{t.jamfor}}</h2>
             <img src="/img/scale.png" style="width:200px;height:200px">
-            <p>Klicka på flera program samtidigt för att jämföra olika program</p>
+            <p>{{t.jamfor_description}}</p>
             </router-link>
         </div>
 
@@ -64,7 +68,7 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
 <table>
 <tr>
 <th v-on:click="showIngenjor = !showIngenjor" class="clickable-header">
-          Ingenjörsprogram {{ showIngenjor ? '▲' : '▼' }}
+          {{t.ingenjörsprogram}} {{ showIngenjor ? '▲' : '▼' }}
         </th>
 </tr>
 
@@ -81,7 +85,7 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
 <table>
 <tr>
         <th v-on:click="showKandidat = !showKandidat" class="clickable-header">
-          Kandidatprogram {{ showKandidat ? '▲' : '▼' }}
+          {{t.Kandidatprogram}} {{ showKandidat ? '▲' : '▼' }}
         </th>
       </tr>
       <tbody v-if="showKandidat">
@@ -96,7 +100,7 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
 <table>
       <tr>
         <th v-on:click="showMaster = !showMaster" class="clickable-header">
-          Masterprogram {{ showMaster ? '▲' : '▼' }}
+          {{t.Masterprogram}} {{ showMaster ? '▲' : '▼' }}
         </th>
       </tr>
       <tbody v-if="showMaster">
@@ -109,14 +113,19 @@ Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvar
 </div>
 
 
-<footer style="padding:100px"> hej </footer>
+<footer style="padding:100px"> {{t.footer}} </footer>
 
 </template>
 
 <script>
+
+import { ref, computed } from 'vue'
+import translations from '@/data/translations.json'
 import ResponsiveNav from '@/components/ResponsiveNav.vue';
+
 import io from 'socket.io-client';
 const socket = io("localhost:3000");
+
 
 export default {
   name: 'StartView',
@@ -125,6 +134,7 @@ export default {
   },
   data: function () {
     return {
+      language: 'sv',
       uiLabels: {},
       newPollId: "",
       lang: localStorage.getItem( "lang") || "en",
@@ -136,66 +146,69 @@ export default {
 showKandidat: false,
 showMaster: false,
 
-      ingenjorsprogram: [
-        { name: "Civilingenjörsprogrammet i elektroteknik", path: "/civilingenjor-elektroteknik" },
-        { name: "Civilingenjörsprogrammet i energisystem", path: "/energisystem" },
-        { name: "Civilingenjörsprogrammet i industriell ekonomi", path: "/industriell-ekonomi" },
-        { name: "Civilingenjörsprogrammet i informationsteknologi", path: "/informationsteknologi" },
-        { name: "Civilingenjörsprogrammet i kemiteknik", path: "/kemiteknik" },
-        { name: "Civilingenjörsprogrammet i miljö- och vattenteknik", path: "/miljo-och-vattenteknik" },
-        { name: "Civilingenjörsprogrammet i molekylär bioteknik", path: "/molekylar-bioteknik" },
-        { name: "Civilingenjörsprogrammet i system i teknik och samhälle", path: "/system-i-teknik-och-samhalle" },
-        { name: "Civilingenjörsprogrammet i teknisk fysik", path: "/teknisk-fysik" },
-        { name: "Civilingenjörsprogrammet i teknisk fysik med materialvetenskap", path: "/teknisk-fysik-materialvetenskap" },
-        { name: "Civilingenjörsprogrammet i teknisk matematik", path: "/teknisk-matematik" },
-        { name: "Högskoleingenjörsprogrammet i byggteknik", path: "/byggteknik" },
-        { name: "Högskoleingenjörsprogrammet i elektroteknik", path: "/hogskoleingenjor-elektroteknik" },
-        { name: "Högskoleingenjörsprogrammet i maskinteknik", path: "/maskinteknik" },
-        { name: "Högskoleingenjörsprogrammet i medicinsk teknik", path: "/medicinsk-teknik" },
-        { name: "Landskapsingenjörsprogrammet – Uppsala", path: "/landskapsingenjor" }
+     ingenjorsprogram: [
+        { name: "Civilingenjörsprogrammet i elektroteknik", path: "/program/TEL2Y" },
+        { name: "Civilingenjörsprogrammet i energisystem", path: "/program/TES2Y" },
+        { name: "Civilingenjörsprogrammet i industriell ekonomi", path: "/program/TIE2Y" },
+        { name: "Civilingenjörsprogrammet i informationsteknologi", path: "/program/TIT2Y" },
+        { name: "Civilingenjörsprogrammet i kemiteknik", path: "/program/TKT2Y" },
+        { name: "Civilingenjörsprogrammet i miljö- och vattenteknik", path: "/program/TMV2Y" },
+        { name: "Civilingenjörsprogrammet i molekylär bioteknik", path: "/program/TMB2Y" },
+        { name: "Civilingenjörsprogrammet i system i teknik och samhälle", path: "/program/TST2Y" },
+        { name: "Civilingenjörsprogrammet i teknisk fysik", path: "/program/TTF2Y" },
+        { name: "Civilingenjörsprogrammet i teknisk fysik med materialvetenskap", path: "/program/TTM2Y" },
+        { name: "Civilingenjörsprogrammet i teknisk matematik", path: "/program/teknisk-matematik" },
+        { name: "Högskoleingenjörsprogrammet i byggteknik", path: "/program/TBY1Y" },
+        { name: "Högskoleingenjörsprogrammet i elektroteknik", path: "/program/TEL1Y" },
+        { name: "Högskoleingenjörsprogrammet i maskinteknik", path: "/program/TMA1Y" },
+        { name: "Högskoleingenjörsprogrammet i medicinsk teknik", path: "/program/TME1Y" },
+        { name: "Landskapsingenjörsprogrammet – Uppsala", path: "/program/landskapsingenjor" }
       ],
 
       kandidatprogram: [
-        { name: "Kandidatprogram i biologi/molekylärbiologi", path: "/biologi-molekylarbiologi" },
-        { name: "Kandidatprogram i datavetenskap", path: "/datavetenskap" },
-        { name: "Kandidatprogram i energiomställning", path: "/energiomstallning" },
-        { name: "Kandidatprogram i fysik", path: "/fysik" },
-        { name: "Kandidatprogram i geovetenskap", path: "/geovetenskap" },
-        { name: "Kandidatprogram i kemi", path: "/kemi" },
-        { name: "Kandidatprogram i ledarskap", path: "/ledarskap" },
-        { name: "Kandidatprogram i matematik", path: "/matematik" }
+        { name: "Kandidatprogram i biologi/molekylärbiologi", path: "/program/TBM1K" },
+        { name: "Kandidatprogram i datavetenskap", path: "/program/TDV1K" },
+        { name: "Kandidatprogram i energiomställning", path: "/program/TEO1K" },
+        { name: "Kandidatprogram i fysik", path: "/program/TFY1K" },
+        { name: "Kandidatprogram i geovetenskap", path: "/program/TGE1K" },
+        { name: "Kandidatprogram i kemi", path: "/program/TKE1K" },
+        { name: "Kandidatprogram i ledarskap", path: "/program/TKV1K" },
+        { name: "Kandidatprogram i matematik", path: "/program/TMA1K" }
       ],
 
       masterprogram: [
-        { name: "Masterprogram i analytisk kemi", path: "/master-analytisk-kemi" },
-        { name: "Masterprogram i batteriteknik och energilagring", path: "/master-batteriteknik-och-energilagring" },
-        { name: "Masterprogram i bildanalys och maskininlärning", path: "/master-bildanalys-och-maskininlarning" },
-        { name: "Masterprogram i bioinformatik", path: "/master-bioinformatik" },
-        { name: "Masterprogram i biologi", path: "/master-biologi" },
-        { name: "Masterprogram i dataanalys", path: "/master-dataanalys" },
-        { name: "Masterprogram i datavetenskap", path: "/master-datavetenskap" },
-        { name: "Masterprogram i elektriska framdrivningssystem", path: "/master-elektriska-framdrivningssystem" },
-        { name: "Masterprogram i evolutionsbiologi", path: "/master-evolutionsbiologi" },
-        { name: "Masterprogram i fysik", path: "/master-fysik" },
-        { name: "Masterprogram i förnybar elgenerering", path: "/master-fornybar-elgenerering" },
-        { name: "Masterprogram i geovetenskap", path: "/master-geovetenskap" },
-        { name: "Masterprogram i hållbar och innovativ hantering av naturresurser", path: "/master-hallbar-och-innovativ-hantering-av-naturresurser" },
-        { name: "Masterprogram i hållbar utveckling", path: "/master-hallbar-utveckling" },
-        { name: "Masterprogram i hållbar utveckling av kustområden", path: "/master-hallbar-utveckling-av-kustomraden" },
-        { name: "Masterprogram i inbyggda system", path: "/master-inbyggda-system" },
-        { name: "Masterprogram i industriell ledning och innovation", path: "/master-industriell-ledning-och-innovation" },
-        { name: "Masterprogram i kemi", path: "/master-kemi" },
-        { name: "Masterprogram i kvantteknologi", path: "/master-kvantteknologi" },
-        { name: "Masterprogram i matematik", path: "/master-matematik" },
-        { name: "Masterprogram i materialvetenskap", path: "/master-materialvetenskap" },
-        { name: "Masterprogram i paleobiologi", path: "/master-paleobiologi" },
-        { name: "Masterprogram i tillämpad beräkningsvetenskap", path: "/master-tillampad-berakningsvetenskap" },
-        { name: "Magisterprogram i vindkraftsprojektering", path: "/magister-vindkraftsprojektering" }
+        { name: "Masterprogram i analytisk kemi", path: "/program/TAK2M" },
+        { name: "Masterprogram i batteriteknik och energilagring", path: "/program/TBT2M" },
+        { name: "Masterprogram i bildanalys och maskininlärning", path: "/program/TDA2M_BIMA" },
+        { name: "Masterprogram i bioinformatik", path: "/program/TBK2M" },
+        { name: "Masterprogram i biologi", path: "/program/TBI2M" },
+        { name: "Masterprogram i dataanalys", path: "/program/TDA2M" },
+        { name: "Masterprogram i datavetenskap", path: "/program/TDV2M" },
+        { name: "Masterprogram i elektriska framdrivningssystem", path: "/program/TEF2M" },
+        { name: "Masterprogram i evolutionsbiologi", path: "/program/TEB2M" },
+        { name: "Masterprogram i fysik", path: "/program/TFY2M" },
+        { name: "Masterprogram i förnybar elgenerering", path: "/program/TFE2M" },
+        { name: "Masterprogram i geovetenskap", path: "/program/TGV2M" },
+        { name: "Masterprogram i hållbar och innovativ hantering av naturresurser", path: "/program/THH2M" },
+        { name: "Masterprogram i hållbar utveckling", path: "/program/THU2M" },
+        { name: "Masterprogram i hållbar utveckling av kustområden", path: "/program/master-hallbar-utveckling-av-kustomraden" },
+        { name: "Masterprogram i inbyggda system", path: "/program/TIS2M" },
+        { name: "Masterprogram i industriell ledning och innovation", path: "/program/TIL2M" },
+        { name: "Masterprogram i kemi", path: "/program/TKE2M" },
+        { name: "Masterprogram i kvantteknologi", path: "/program/TKT2M" },
+        { name: "Masterprogram i matematik", path: "/program/TMA2M" },
+        { name: "Masterprogram i materialvetenskap", path: "/program/TMV2M" },
+        { name: "Masterprogram i paleobiologi", path: "/program/TPA2M" },
+        { name: "Masterprogram i tillämpad beräkningsvetenskap", path: "/program/master-tillampad-berakningsvetenskap" },
+        { name: "Magisterprogram i vindkraftsprojektering", path: "/program/TVP2N" }
       ]
     }
   },
 
 computed: {
+  t() {
+      return translations[this.language]
+    },
   searchResults() {
     const sokord = this.searchQuery.toLowerCase();
 
@@ -216,6 +229,9 @@ computed: {
     socket.emit( "getUILabels", this.lang );
   },
   methods: {
+    toggleLanguage() {
+      this.language = this.language === 'sv' ? 'en' : 'sv'
+    },
     switchLanguage: function() {
       if (this.lang === "en") {
         this.lang = "sv"
@@ -235,6 +251,7 @@ computed: {
 
 
 </script>
+
 
 
 
@@ -373,6 +390,7 @@ gap: 30px;
 
 .wrapper h2, .wrapper p {
   margin: 0;
+  color: white;
 }
 
 .game-link {

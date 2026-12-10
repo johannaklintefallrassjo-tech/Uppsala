@@ -9,4 +9,29 @@ const route = useRoute()
 
 <template>
     <h1>{{ programNames[route.params.id]?.[0] }}</h1>
+
+    <h2>Programkod: {{ route.params.id }}</h2>
+    
+    <h2>Ämesfördelning:</h2>
+        <div class="subject-diagram">
+
+    <div v-for="([subject, count]) in subjectCounts" :key="subject">
+
+        <p>{{ subject }} – {{ count }} kurser</p>
+
+        <div class="bar-background">
+            <div class="bar"
+                :style="{ width: (count / subjectCounts[0][1] * 100) + '%' }">
+            </div>
+        </div>
+
+    </div>
+
+</div>
+    
+    
+    
+    
+    
+
 </template>

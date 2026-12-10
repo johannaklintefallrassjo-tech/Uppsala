@@ -1,0 +1,32 @@
+{
+  "sv": {
+    "university": "UPPSALA UNIVERSITET",
+    "faculty": "TEKNISK-NATURVETENSKAPLIGA FAKULTETEN",
+    "searchPlaceholder": "Sök...",
+    "welcomeText": "Välkommen till Teknisk-Naturvetenskapliga Fakulteten vid Uppsala Universitet! Inom teknisk-Naturvetenskapliga Fakulteten inkluderas alla ingenjörer och tekniska kandidat- och masterprogram. Vill du veta vad du ska studera? Testa vårt valkompass nedan där du kan besvara olika frågor för att hitta ditt optimala program.",
+    "flagAlt": "Switch to English",
+    "valkompass": "Valkompass",
+    "jamfor": "Jämför program",
+    "jamfor_description": "Klicka här för att jämföra olika program och dess studieplan för att ta reda på vilket program som passar dig bäst",
+    "valkompass_description": "Klicka här för att göra ett kort quiz och ta reda på vilket program som passar dig bäst",
+    "footer": "hej",
+    "ingenjörsprogram": "Ingenjörsprogram",
+    "Kandidatprogram": "Kandidatprogram",
+    "Masterprogram": "Masterprogram"
+  },
+  "en": {
+    "university": "UPPSALA UNIVERSITY",
+    "faculty": "FACULTY OF SCIENCE AND TECHNOLOGY",
+    "searchPlaceholder": "Search...",
+    "welcomeText": "Welcome to the Faculty of Science and Technology at Uppsala University! The Faculty of Science and Technology includes all engineering and technical Bachelor's and Master's programmes. Want to know what to study? Try our study compass below where you can answer various questions to find your optimal programme.",
+    "flagAlt": "Byt till svenska",
+    "valkompass": "Election compass",
+    "jamfor": "Compare programs",
+    "jamfor_description": "Click here to compare diferent programs and find out which program is the best choice for you",
+    "valkompass_description": "Click here to answer a short quiz and find out which program is the best choice for you",
+    "footer": "hello",
+    "ingenjörsprogram": "Engineering programs",
+    "Kandidatprogram": "Bachelor programs",
+    "Masterprogram": "Master programs"
+  }
+}

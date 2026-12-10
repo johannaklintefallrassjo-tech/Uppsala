@@ -1,5 +1,5 @@
 <template> 
-  <div>
+  <div :class="{ 'kompass-result-mode': isFinished }">
     <h1>Valkompass</h1>
     <router-link to="/">← Tillbaka till start</router-link>
     <hr />
@@ -82,22 +82,59 @@
       </div>
     </div>
 
-    <div v-if="isFinished" id="results">
-      <h2>Här är dina topp 5 matchningar</h2>
-      <div v-for= "(program, idx) in topFivePrograms" :key="program.id">
-        <h3>{{ idx + 1 }}. {{ program.name }}</h3>
-        <p>Matchning: {{ program.matchPercent }}% </p>
+    <div v-if="isFinished" id="results" class="results-layout">
+      <!-- Vänster Sida -->
+      <div class="results-left">
+        <h2>Här är dina topp 5 matchningar</h2>
+        <div 
+          v-for= "(program, idx) in topFivePrograms" 
+          :key="program.id"
+          class="result-item"
+        >
+          <h3>{{ idx + 1 }}. {{ program.name }}</h3>
+          <p>Matchning: {{ program.matchPercent }}% </p>
+        </div>
+
+        <button 
+          class="btn-prev"
+          @click="restartKompass">
+          Gör om programmkompassen
+        </button>
       </div>
 
-      <button @click="restartKompass">
-        Gör om programmkompassen
-      </button>
+      <!-- Höger Sida -->
+      <div class="results-right">
+        <h2>Om utbildningarna</h2>
+        <div class="program-info-scroll">
+          <div 
+            v-for= "(program, idx) in topFivePrograms" 
+            :key="program.id"
+            class="program-info-card"
+          >
+            <span class="program-rank">
+              Matchning {{ idx + 1 }}
+            </span>
+            
+            <h3>{{ program.name }}</h3>
+            <p class="program-match">
+              {{ program.matchPercent }}% matchning
+            </p>
+
+            <p>
+              {{ getProgramDescription(program) }}
+            </p>
+
+
+          </div>
+        </div>
+      </div>  
     </div>
   </div>
 </template>
 
 <script>
 import questions from '../data/questions.json'
+import programDescriptions from '../data/programDescriptions.json'
 import io from 'socket.io-client'
 const socket = io('localhost:3000')
 
@@ -243,11 +280,11 @@ export default {
     } else {
         this.isFinished = true
 
-        this.$nextTick(() => {
+        /*this.$nextTick(() => {
           document.getElementById('results').scrollIntoView({ 
             behavior: 'smooth',
             block: 'start'})
-        })
+        })*/
       }
     },
     prevQuestion() {
@@ -268,6 +305,12 @@ export default {
         })
       }
     },
+
+    getProgramDescription(program) {
+      const programName = program.name.toLowerCase().trim()
+      return programDescriptions[programName] || "To be announced soon."
+    },
+
     restartKompass() {
       this.currentIndex = 0
       this.isFinished = false
@@ -464,4 +507,171 @@ export default {
   background-color: #ccc;
   cursor: not-allowed;
 }
+/* Resultatsidan */
+.kompass-result-mode {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+
+  background-color: #f9f8f6;
+  padding: 24px 40px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+}
+
+.kompass-result-mode > h1 {
+  margin: 0 0 12px 0;
+}
+
+.kompass-result-mode > hr {
+  width: 100%;
+}
+
+/*Gjorde denna för att förhindra att själva webbsidan scrollas */
+:global(html:has(.kompass-result-mode)),
+:global(body:has(.kompass-result-mode)) {
+  overflow: hidden;
+}
+
+.results-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 30px;
+
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+
+  padding: 20px;
+}
+
+/* Här har vi vänstersidan*/
+.results-left {
+  padding: 10px 20px;
+
+  overflow: hidden;
+  min-height: 0;
+}
+
+.result-item {
+  margin-bottom: 20px;
+}
+
+.result-item h3 {
+  font-size: 1.15rem;
+  margin-bottom: 5px;
+}
+
+.result-item p {
+  margin-top: 0;
+  color: #555;
+}
+
+.results-left .btn-prev {
+  margin-top: 10px;
+}
+
+/* Här har vi högersidan */
+.results-right {
+  background-color: #f7f6f4;
+
+  border: 1.5px solid #dcdad5;
+  border-radius: 20px;
+
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 0;
+  overflow: hidden;
+}
+
+.results-right > h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+/* Enbart den scrollbara delen */
+.program-info-scroll {
+  overflow-y: scroll;
+  overflow-x: hidden;
+  flex: 1;
+  min-height: 0;
+
+  padding-right: 15px;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+/* Enskilda programinfo-boxar */
+.program-info-card {
+  background-color: white;
+  border: 1.5px solid #e5e5e5;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 18px;
+
+  min-height: 22vh;
+  box-sizing: border-box;
+}
+
+.program-info-card h3 {
+  font-size: 1.3rem;
+  margin-top: 12px;
+  margin-bottom: 8px;
+}
+
+.program-info-card p {
+  line-height: 1.7;
+  color: #444;
+}
+
+.program-rank {
+  display: inline-block;
+  background-color: #fdf6f6;
+  color: #990000;
+  border: 1px solid #c86d6d;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.program-info-card .program-match {
+  color: #990000;
+  font-weight: 600;
+}
+
+/*Alla scrollreglagets element nedan*/
+
+/*bredd på själva scrollreglaget*/
+.program-info-scroll::-webkit-scrollbar {
+  width: 12px;
+}
+
+/* backgrunf bakom scrollreglage */
+.program-info-scroll::-webkit-scrollbar-track {
+  background: #e5e5e5;
+  border-radius: 10px;
+}
+
+/* självaste scrollreglaget */
+
+.program-info-scroll::-webkit-scrollbar-thumb {
+  background: #999999;
+  border-radius: 10px;
+  border: 2px solid #e5e5e5;
+}
+
+/* Då muskpekare befinner sig över scrollreglaget */
+.program-info-scroll::-webkit-scrollbar-thumb:hover {
+  background: #666666;
+}
+
 </style>
