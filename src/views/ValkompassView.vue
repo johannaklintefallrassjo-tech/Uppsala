@@ -147,7 +147,7 @@ export default {
       answers: {},     // Sparar användarens svar, t.ex. { 0: 2, 1: -1 }
       options: [
         { label: 'Stämmer inte alls', value: 2 },
-        { label: 'Stämmer dåligt', value: 1 },
+        { label: 'Stämmer ganska dåligt', value: 1 },
         { label: 'Varken eller', value: 0 },
         { label: 'Stämmer ganska bra', value: -1 },
         { label: 'Stämmer helt', value: -2 }
@@ -401,7 +401,7 @@ export default {
 
 /* Vald ruta (röd/rosa stil som på bilden) */
 .option-card.selected {
-  background-color: #f5dada;
+  background-color: #e79e9e;
   border-color: #ae0f0f;
 }
 
@@ -612,8 +612,8 @@ export default {
 
 /* Enskilda programinfo-boxar */
 .program-info-card {
-  background-color: #343B54;
-  border: 1.5px solid #4B536D;
+  background-color: #621616;
+  border: 1.5px solid #621616;
   border-radius: 16px;
   padding: 24px;
   margin-bottom: 18px;
@@ -686,7 +686,7 @@ export default {
   font-family: 'Libre Caslon Display', serif;
   font-size: clamp(2rem, 3.5vw, 3.5rem);
   font-weight: 400;
-  color: #F3F3F3;
+  color: #651212;
 }
 
 /* Rubrikerna på vänster och höger sida */
@@ -753,37 +753,35 @@ export default {
   font-size: clamp(0.65rem, 0.9vw, 0.95rem);
   font-weight: 500;
 }
-
-div:not(.kompass-result-mode):has(.questions-container) {
-  background-color: #ffffff;
-  color: #0b0101;
-  font-family: 'DM Sans', sans-serif;
+kompass-page {
   min-height: 100vh;
+  background-color: #1b2136;
+  color: #F3F3F3;
+  font-family: 'DM Sans', sans-serif;
   padding: 24px 40px;
   box-sizing: border-box;
   text-align: center;
 }
 
-/* Rubrik & tillbakalänk högst upp */
-div:not(.kompass-result-mode):has(.questions-container) > h1 {
+.kompass-page > h1 {
   font-family: 'Libre Caslon Display', serif;
   font-size: clamp(2rem, 3.5vw, 3.5rem);
   font-weight: 400;
-  color: #780f0f;
+  color: #F3F3F3;
   margin: 0 0 12px 0;
 }
 
-div:not(.kompass-result-mode):has(.questions-container) > a {
-  color: #710d12;
+.kompass-page > a {
+  color: #C5B9EA;
   text-decoration: none;
   font-size: 0.95rem;
 }
 
-div:not(.kompass-result-mode):has(.questions-container) > a:hover {
+.kompass-page > a:hover {
   text-decoration: underline;
 }
 
-div:not(.kompass-result-mode):has(.questions-container) > hr,
+.kompass-page > hr,
 .divider,
 .current-question hr,
 .previous-question hr {
@@ -791,11 +789,11 @@ div:not(.kompass-result-mode):has(.questions-container) > hr,
   border-top: 1px solid #4B536D;
 }
 
-/* Frågerubriker & "Fråga X av Y" (samma storlek, nytt typsnitt & färg) */
+/* Frågerubriker & "Fråga X av Y" */
 .current-question > p,
 .previous-question > p {
   font-family: 'DM Sans', sans-serif;
-  color: #710d12;
+  color: #C5B9EA;
   font-weight: 600;
 }
 
@@ -803,13 +801,13 @@ div:not(.kompass-result-mode):has(.questions-container) > hr,
 .previous-question h2 {
   font-family: 'Libre Caslon Display', serif;
   font-weight: 400;
-  color: #710d12;
+  color: #F3F4F4;
 }
 
-/* Svarskorten (behåller exakt storlek, byter bara färg & typsnitt) */
+/* Svarskorten */
 .option-card {
-  background-color: #282D43;
-  border-color: #4B536D;
+  background-color: #f5a9a9;
+  border-color: #6b0a0a;
   font-family: 'DM Sans', sans-serif;
 }
 
@@ -825,8 +823,8 @@ div:not(.kompass-result-mode):has(.questions-container) > hr,
 
 .option-number {
   background-color: rgba(197, 185, 234, 0.08);
-  border-color: #f9f7f7;
-  color: #f4eeef;
+  border-color: #4B536D;
+  color: #C5B9EA;
 }
 
 .option-card.selected .option-number {
@@ -840,7 +838,7 @@ div:not(.kompass-result-mode):has(.questions-container) > hr,
   font-weight: 500;
 }
 
-/* Knappar (behåller exakt storlek & rundning) */
+/* Knappar */
 .btn-important,
 .btn-prev {
   background-color: #282D43;

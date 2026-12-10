@@ -37,7 +37,7 @@
 
 
 
-<p>{{ t.welcomeText }}</p>
+<p style=padding:150px>{{ t.welcomeText }}</p>
 
 
 <section id="games">
@@ -461,6 +461,7 @@ margin-left: auto;
   align-items: center;
   align-self: center;
   gap: 8px;
+
 }
 
 .dropdown {
