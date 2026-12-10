@@ -328,6 +328,8 @@ export default {
 
 <style scoped>
 
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Display&display=swap');
+
 .questions-container {
   padding-top: 30vh;
   padding-bottom: 30vh;
@@ -399,7 +401,11 @@ export default {
 
 /* Vald ruta (röd/rosa stil som på bilden) */
 .option-card.selected {
+<<<<<<< HEAD
   background-color: #e79e9e;
+=======
+  background-color: #f5dada;
+>>>>>>> a24675ccde1c191f23ae70ca1ed2b85c41165dc0
   border-color: #ae0f0f;
 }
 
@@ -513,7 +519,7 @@ export default {
   inset: 0;
   z-index: 100;
 
-  background-color: #f9f8f6;
+  background-color: #1b2136;
   padding: 24px 40px;
   box-sizing: border-box;
 
@@ -559,7 +565,7 @@ export default {
 }
 
 .result-item {
-  margin-bottom: 20px;
+  margin-bottom: clamp(5px, 1.5vh, 20px);
 }
 
 .result-item h3 {
@@ -569,7 +575,7 @@ export default {
 
 .result-item p {
   margin-top: 0;
-  color: #555;
+  color: #F3F3F3;
 }
 
 .results-left .btn-prev {
@@ -578,9 +584,8 @@ export default {
 
 /* Här har vi högersidan */
 .results-right {
-  background-color: #f7f6f4;
-
-  border: 1.5px solid #dcdad5;
+  background-color: #282D43;
+  border: 1.5px solid #4B536D;
   border-radius: 20px;
 
   padding: 20px;
@@ -611,8 +616,8 @@ export default {
 
 /* Enskilda programinfo-boxar */
 .program-info-card {
-  background-color: white;
-  border: 1.5px solid #e5e5e5;
+  background-color: #343B54;
+  border: 1.5px solid #4B536D;
   border-radius: 16px;
   padding: 24px;
   margin-bottom: 18px;
@@ -634,9 +639,9 @@ export default {
 
 .program-rank {
   display: inline-block;
-  background-color: #fdf6f6;
-  color: #990000;
-  border: 1px solid #c86d6d;
+  background-color: rgba(197, 185, 234, 0.08);
+  color: #C5B9EA;
+  border: 1px solid #C5B9EA;
   border-radius: 999px;
   padding: 6px 12px;
   font-size: 0.85rem;
@@ -657,21 +662,113 @@ export default {
 
 /* backgrunf bakom scrollreglage */
 .program-info-scroll::-webkit-scrollbar-track {
-  background: #e5e5e5;
+  background: #282D43;
   border-radius: 10px;
 }
 
 /* självaste scrollreglaget */
 
 .program-info-scroll::-webkit-scrollbar-thumb {
-  background: #999999;
+  background: #8C91AE;
   border-radius: 10px;
   border: 2px solid #e5e5e5;
 }
 
 /* Då muskpekare befinner sig över scrollreglaget */
 .program-info-scroll::-webkit-scrollbar-thumb:hover {
-  background: #666666;
+  background: #C5B9EA;
 }
 
+/* Grundtypsnitt för hela resultatsidan */
+.kompass-result-mode {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+}
+
+/* Huvudrubriken – Valkompass */
+.kompass-result-mode > h1 {
+  font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  font-weight: 400;
+  color: #F3F3F3;
+}
+
+/* Rubrikerna på vänster och höger sida */
+.results-layout h2 {
+  font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(1.4rem, 2.5vw, 2.5rem);
+  font-weight: 400;
+}
+
+/* Rubriken på vänster sida */
+.results-left h2 {
+  color: #F3F3F3;
+}
+
+/* Rubriken på höger sida */
+.results-right h2 {
+  color: #F3F4F4;
+}
+
+/* Programnamnen på vänster sida */
+.result-item h3 {
+  font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(1rem, 1.7vw, 1.8rem);
+  font-weight: 400;
+  color: #F3F3F3;
+}
+
+/* Matchningsprocenten på vänster sida */
+.result-item p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(0.7rem, 1vw, 1.1rem);
+  font-weight: 600;
+  color: #C9D6E5;
+}
+
+/* Programnamnen på höger sida */
+.program-info-card h3 {
+  font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(1.2rem, 1.8vw, 2rem);
+  font-weight: 400;
+  color: #F3F4F4;
+}
+
+
+/* Programbeskrivningarna */
+.program-info-card p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(0.8rem, 1.1vw, 1.2rem);
+  font-weight: 400;
+  line-height: 1.7;
+  color: #c5cbd9;
+}
+
+/* Matchningsprocenten på höger sida */
+.program-info-card .program-match {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  color: #C5B9EA;
+}
+
+/* Matchningsbubblorna */
+.program-rank {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(0.65rem, 0.9vw, 0.95rem);
+  font-weight: 500;
+}
+
+/* Gör om programkompassen-knappen */
+.results-left .btn-prev {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(0.7rem, 1vw, 1rem);
+  font-weight: 500;
+}
+
+/* Tillbaka till start */
+.kompass-result-mode > a {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  color: #F3F3F3;
+}
 </style>
