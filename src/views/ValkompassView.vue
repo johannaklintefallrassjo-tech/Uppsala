@@ -18,7 +18,9 @@
         <p>Fråga {{ index + 1 }} av {{ questions.length }}</p>
         <h2>{{ question.question }}</h2>
 
-        <div class="options-grid">
+        <div class="options-grid"
+          :class="{'likert-scale': !question.customOptions}"
+          >
           
           <button
             v-for="(option, optIndex) in (question.customOptions || options)"
@@ -863,5 +865,518 @@ kompass-page {
 .btn-next:disabled {
   background-color: #4B536D;
   color: #8C91AE;
+}
+
+/* Detta gör så vänstersidans resultat blir mer framgående vad gäller 1:a, 2:a plats...*/
+
+/* =========================================
+   RESULTATSIDAN – STORLEK EFTER RANKNING
+   ========================================= */
+
+/* 1:a plats – största matchningen */
+.results-left .result-item:nth-of-type(1) h3 {
+  font-size: clamp(1.8rem, 3vw, 3.2rem);
+  color: var(--green-9);
+  font-weight: 400;
+}
+
+/* 2:a plats */
+.results-left .result-item:nth-of-type(2) h3 {
+  font-size: clamp(1.5rem, 2.4vw, 2.5rem);
+}
+
+/* 3:e plats */
+.results-left .result-item:nth-of-type(3) h3 {
+  font-size: clamp(1.2rem, 1.9vw, 2rem);
+}
+
+/* 4:e och 5:e plats */
+.results-left .result-item:nth-of-type(4) h3,
+.results-left .result-item:nth-of-type(5) h3 {
+  font-size: clamp(1rem, 1.5vw, 1.6rem);
+}
+
+/* Matchningsprocent – 1:a plats */
+.results-left .result-item:nth-of-type(1) p {
+  font-size: clamp(1rem, 1.4vw, 1.5rem);
+  font-weight: 700;
+}
+
+/* Matchningsprocent – 2:a plats */
+.results-left .result-item:nth-of-type(2) p {
+  font-size: clamp(0.9rem, 1.2vw, 1.3rem);
+}
+
+/* Matchningsprocent – 3:e plats */
+.results-left .result-item:nth-of-type(3) p {
+  font-size: clamp(0.8rem, 1.1vw, 1.2rem);
+}
+
+/* Matchningsprocent – 4:e och 5:e plats */
+.results-left .result-item:nth-of-type(4) p,
+.results-left .result-item:nth-of-type(5) p {
+  font-size: clamp(0.7rem, 0.9vw, 1rem);
+}
+
+
+
+/* TEst av paletter 
+-----------------------------------------------------------------
+-----------------------------------------------------------------
+
+/* =========================================
+   GEMENSAM GRÖN FÄRGPALETT
+   ========================================= */
+
+.kompass-page {
+  --green-1: #1F3A33;
+  --green-2: #394C45;
+  --green-3: #475849;
+  --green-4: #4E6558;
+  --green-5: #697058;
+  --green-6: #76886B;
+  --green-7: #799072;
+  --green-8: #6E886B;
+  --green-9: #9AB099;
+
+  --text-light: #F7F3EB;
+  --text-muted: #DCE5D8;
+  --text-dark: #101B16;
+}
+
+
+/* =========================================
+   VALKOMPASS – FRÅGESIDAN
+   ========================================= */
+
+/* Sidans bakgrund */
+.kompass-page:not(.kompass-result-mode) {
+  background-color: var(--green-1);
+  color: var(--text-light);
+}
+
+/* Huvudrubrik */
+.kompass-page:not(.kompass-result-mode) > h1 {
+  color: var(--text-light);
+}
+
+/* Tillbaka till start */
+.kompass-page:not(.kompass-result-mode) > a {
+  color: var(--green-9);
+}
+
+/* Fråga X av Y */
+.questions-container .current-question > p,
+.questions-container .previous-question > p {
+  color: var(--green-9);
+}
+
+/* Frågerubriker */
+.questions-container h2 {
+  color: var(--text-light);
+}
+
+/* Avdelningslinjer */
+.kompass-page:not(.kompass-result-mode) hr {
+  border-color: var(--green-4);
+}
+
+/* Vanliga svarskort */
+.questions-container .option-card {
+  background-color: var(--green-2);
+  border-color: var(--green-6);
+  color: var(--text-light);
+}
+
+/* Hover */
+.questions-container .option-card:hover:not(:disabled) {
+  background-color: var(--green-4);
+  border-color: var(--green-9);
+}
+
+/* Valt svar */
+.questions-container .option-card.selected,
+.questions-container .option-card.selected:hover:not(:disabled) {
+  background-color: var(--green-5);
+  border-color: var(--green-9);
+  outline: 3px solid var(--text-light);
+  outline-offset: 4px;
+}
+
+/* Numrerade cirklar */
+.questions-container .option-number {
+  background-color: var(--green-1);
+  border-color: var(--green-6);
+  color: var(--text-light);
+}
+
+/* Numrerad cirkel vid valt svar */
+.questions-container .option-card.selected .option-number {
+  background-color: var(--text-light);
+  border-color: var(--green-9);
+  color: var(--green-1);
+}
+
+/* Svarstext */
+.questions-container .option-label {
+  color: var(--text-light);
+}
+
+.questions-container .option-card.selected .option-label {
+  color: var(--text-light);
+}
+
+
+/* =========================================
+   INSTÄMMANDESKALA – FEM GRÖNA NYANSER
+   ========================================= */
+
+/* 1 – Stämmer inte alls */
+.likert-scale .option-card:nth-child(1) {
+  --card-color: var(--green-9);
+  --card-text: var(--text-dark);
+}
+
+/* 2 – Stämmer ganska dåligt */
+.likert-scale .option-card:nth-child(2) {
+  --card-color: var(--green-7);
+  --card-text: var(--text-dark);
+}
+
+/* 3 – Varken eller */
+.likert-scale .option-card:nth-child(3) {
+  --card-color: var(--green-5);
+  --card-text: var(--text-light);
+}
+
+/* 4 – Stämmer ganska bra */
+.likert-scale .option-card:nth-child(4) {
+  --card-color: var(--green-4);
+  --card-text: var(--text-light);
+}
+
+/* 5 – Stämmer helt */
+.likert-scale .option-card:nth-child(5) {
+  --card-color: var(--green-2);
+  --card-text: var(--text-light);
+}
+
+/* Applicera färgskalan */
+.questions-container .likert-scale .option-card {
+  background-color: var(--card-color);
+  border-color: var(--green-6);
+}
+
+/* Svarstext */
+.questions-container .likert-scale .option-card .option-label {
+  color: var(--card-text);
+}
+
+/* Numrerade cirklar */
+.questions-container .likert-scale .option-number {
+  background-color: var(--green-1);
+  border-color: var(--green-9);
+  color: var(--text-light);
+}
+
+/* Hover på instämmandekorten */
+.questions-container .likert-scale .option-card:hover:not(:disabled) {
+  background-color: var(--card-color);
+  border-color: var(--text-light);
+}
+
+/* Markerat svar behåller sin gröna nyans */
+.questions-container .likert-scale .option-card.selected,
+.questions-container .likert-scale .option-card.selected:hover:not(:disabled) {
+  background-color: var(--card-color);
+  border-color: var(--text-light);
+  outline: 3px solid var(--text-light);
+  outline-offset: 4px;
+}
+
+/* Text i markerat svar */
+.questions-container .likert-scale .option-card.selected .option-label {
+  color: var(--card-text);
+}
+
+/* Siffran i markerat svar */
+.questions-container .likert-scale .option-card.selected .option-number {
+  background-color: var(--text-light);
+  border-color: var(--green-1);
+  color: var(--green-1);
+}
+
+
+/* =========================================
+   VALKOMPASSENS KNAPPAR
+   ========================================= */
+
+/* Föregående och viktig fråga */
+.questions-container .btn-important,
+.questions-container .btn-prev {
+  background-color: var(--green-2);
+  border-color: var(--green-6);
+  color: var(--text-light);
+}
+
+/* Hover */
+.questions-container .btn-important:hover:not(:disabled),
+.questions-container .btn-prev:hover:not(:disabled) {
+  background-color: var(--green-4);
+  border-color: var(--green-9);
+}
+
+/* Markerad viktig fråga */
+.questions-container .btn-important.active {
+  background-color: var(--green-9);
+  border-color: var(--text-light);
+  color: var(--green-1);
+}
+
+/* Nästa fråga */
+.questions-container .btn-next {
+  background-color: var(--green-9);
+  color: var(--green-1);
+}
+
+/* Hover på nästa fråga */
+.questions-container .btn-next:hover:not(:disabled) {
+  background-color: var(--green-7);
+  color: var(--text-dark);
+}
+
+/* Inaktiv nästa-knapp */
+.questions-container .btn-next:disabled {
+  background-color: var(--green-2);
+  color: var(--green-9);
+}
+
+/* Tangentbordsmarkering */
+.questions-container button:focus-visible {
+  outline: 3px solid var(--green-9);
+  outline-offset: 4px;
+}
+
+
+/* =========================================
+   RESULTATSIDAN
+   ========================================= */
+
+/* Hela resultatsidans bakgrund */
+.kompass-result-mode {
+  background-color: var(--green-1);
+  color: var(--text-light);
+}
+
+/* Huvudrubriken – Valkompass */
+.kompass-result-mode > h1 {
+  color: var(--text-light);
+}
+
+/* Tillbaka till start */
+.kompass-result-mode > a {
+  color: var(--green-9);
+}
+
+/* Horisontell avdelningslinje */
+.kompass-result-mode > hr {
+  border-color: var(--green-4);
+}
+
+
+/* =========================================
+   RESULTATSIDAN – VÄNSTER SIDA
+   ========================================= */
+
+/* Rubrik: Här är dina topp 5 matchningar */
+.results-left h2 {
+  color: var(--text-light);
+}
+
+/* Programnamnen */
+.result-item h3 {
+  color: var(--text-light);
+}
+
+/* Matchningsprocenten */
+.result-item p {
+  color: var(--green-9);
+}
+
+/* Förstaplacerade programmets namn */
+.result-item:nth-of-type(1) h3 {
+  color: var(--green-9);
+}
+
+/* Gör om programkompassen */
+.results-left .btn-prev {
+  background-color: var(--green-2);
+  border-color: var(--green-6);
+  color: var(--text-light);
+}
+
+.results-left .btn-prev:hover {
+  background-color: var(--green-4);
+  border-color: var(--green-9);
+}
+
+
+/* =========================================
+   RESULTATSIDAN – HÖGER SIDA
+   ========================================= */
+
+/* Hela högersidans container */
+.results-right {
+  background-color: var(--green-2);
+  border-color: var(--green-4);
+}
+
+/* Rubrik: Om utbildningarna */
+.results-right > h2 {
+  color: var(--text-light);
+}
+
+/* Enskilda programinformationskort */
+.program-info-card {
+  background-color: var(--green-3);
+  border-color: var(--green-8);
+}
+
+/* Programnamnen */
+.program-info-card h3 {
+  color: var(--text-light);
+}
+
+/* Programbeskrivningarna */
+.program-info-card p {
+  color: var(--text-muted);
+}
+
+/* Matchningsprocenten */
+.program-info-card .program-match {
+  color: var(--green-9);
+}
+
+/* Bubblorna med matchningsplacering */
+.program-rank {
+  background-color: var(--green-1);
+  border-color: var(--green-9);
+  color: var(--green-9);
+}
+
+
+/* =========================================
+   RESULTATSIDAN – SCROLLREGLAGE
+   ========================================= */
+
+/* Bakom scrollreglaget */
+.program-info-scroll::-webkit-scrollbar-track {
+  background-color: var(--green-2);
+}
+
+/* Själva scrollreglaget */
+.program-info-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--green-6);
+  border-color: var(--green-2);
+}
+
+/* Hover på scrollreglaget */
+.program-info-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--green-9);
+}
+
+
+/* Detta gör så vänstersidans resultat blir mer framgående vad gäller 1:a, 2:a plats...*/
+
+/* =========================================
+   RESULTATSIDAN – STORLEK EFTER RANKNING
+   ========================================= */
+
+
+.results-left {
+  padding: 8px 20px;
+  overflow-y: auto;
+}
+
+/* Rubriken ovanför matchningarna */
+.results-left h2 {
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  margin-top: 0;
+  margin-bottom: clamp(12px, 2vh, 24px);
+}
+
+/* Avstånd mellan utbildningarna */
+.results-left .result-item {
+  margin-bottom: clamp(8px, 1.6vh, 18px);
+}
+
+/* Gemensamt för alla programnamn */
+.results-left .result-item h3 {
+  margin-top: 0;
+  margin-bottom: 4px;
+  line-height: 1.1;
+  font-weight: 400;
+}
+
+/* Gemensamt för matchningsprocenten */
+.results-left .result-item p {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* 1:a plats */
+.results-left .result-item:nth-of-type(1) h3 {
+  font-size: clamp(1.4rem, 2.8vw, 2.4rem);
+  color: var(--green-10);
+  
+}
+
+/* 2:a plats */
+.results-left .result-item:nth-of-type(2) h3 {
+  font-size: clamp(1.2rem, 1.8vw, 1.9rem);
+  color: var(--green-10);
+}
+
+/* 3:e plats */
+.results-left .result-item:nth-of-type(3) h3 {
+  font-size: clamp(1.1rem, 1.5vw, 1.6rem);
+  color: var(--green-10);
+}
+
+/* 4:e och 5:e plats */
+.results-left .result-item:nth-of-type(4) h3,
+.results-left .result-item:nth-of-type(5) h3 {
+  font-size: clamp(0.95rem, 1.3vw, 1.4rem);
+  color: var(--green-9);
+}
+
+/* Matchningsprocent – 1:a plats */
+.results-left .result-item:nth-of-type(1) p {
+  font-size: clamp(0.85rem, 1.15vw, 1.2rem);
+  font-weight: 700;
+}
+
+/* Matchningsprocent – 2:a plats */
+.results-left .result-item:nth-of-type(2) p {
+  font-size: clamp(0.8rem, 1vw, 1.05rem);
+}
+
+/* Matchningsprocent – resterande */
+.results-left .result-item:nth-of-type(n+3) p {
+  font-size: clamp(0.7rem, 0.85vw, 0.9rem);
+}
+
+/* Diskret avdelare under förstaplatsen */
+.results-left .result-item:nth-of-type(1) {
+  padding-bottom: clamp(8px, 1.5vh, 16px);
+  border-bottom: 1px solid var(--green-4);
+}
+
+/* Gör om programkompassen */
+.results-left .btn-prev {
+  margin-top: 8px;
+  padding: 10px 18px;
+  font-size: clamp(0.7rem, 0.9vw, 0.9rem);
 }
 </style>
