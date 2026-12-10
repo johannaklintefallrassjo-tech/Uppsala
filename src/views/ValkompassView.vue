@@ -1,5 +1,5 @@
 <template> 
-  <div :class="{ 'kompass-result-mode': isFinished }">
+  <div :class="['kompass-page', { 'kompass-result-mode': isFinished }]">
     <h1>Valkompass</h1>
     <router-link to="/">← Tillbaka till start</router-link>
     <hr />
@@ -754,4 +754,116 @@ export default {
   font-weight: 500;
 }
 
+div:not(.kompass-result-mode):has(.questions-container) {
+  background-color: #ffffff;
+  color: #0b0101;
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  padding: 24px 40px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* Rubrik & tillbakalänk högst upp */
+div:not(.kompass-result-mode):has(.questions-container) > h1 {
+  font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  font-weight: 400;
+  color: #780f0f;
+  margin: 0 0 12px 0;
+}
+
+div:not(.kompass-result-mode):has(.questions-container) > a {
+  color: #710d12;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+div:not(.kompass-result-mode):has(.questions-container) > a:hover {
+  text-decoration: underline;
+}
+
+div:not(.kompass-result-mode):has(.questions-container) > hr,
+.divider,
+.current-question hr,
+.previous-question hr {
+  border: none;
+  border-top: 1px solid #4B536D;
+}
+
+/* Frågerubriker & "Fråga X av Y" (samma storlek, nytt typsnitt & färg) */
+.current-question > p,
+.previous-question > p {
+  font-family: 'DM Sans', sans-serif;
+  color: #710d12;
+  font-weight: 600;
+}
+
+.current-question h2,
+.previous-question h2 {
+  font-family: 'Libre Caslon Display', serif;
+  font-weight: 400;
+  color: #710d12;
+}
+
+/* Svarskorten (behåller exakt storlek, byter bara färg & typsnitt) */
+.option-card {
+  background-color: #282D43;
+  border-color: #4B536D;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.option-card:hover:not(:disabled) {
+  background-color: #343B54;
+  border-color: #8C91AE;
+}
+
+.option-card.selected {
+  background-color: #343B54;
+  border-color: #C5B9EA;
+}
+
+.option-number {
+  background-color: rgba(197, 185, 234, 0.08);
+  border-color: #f9f7f7;
+  color: #f4eeef;
+}
+
+.option-card.selected .option-number {
+  border-color: #C5B9EA;
+  color: #F3F3F3;
+  background-color: #282D43;
+}
+
+.option-label {
+  color: #F3F3F3;
+  font-weight: 500;
+}
+
+/* Knappar (behåller exakt storlek & rundning) */
+.btn-important,
+.btn-prev {
+  background-color: #282D43;
+  border-color: #4B536D;
+  color: #F3F3F3;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.btn-important.active {
+  border-color: #C5B9EA;
+  color: #C5B9EA;
+  background-color: rgba(197, 185, 234, 0.12);
+}
+
+.btn-next {
+  background-color: #ffffff;
+  color: #1b2136;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+}
+
+.btn-next:disabled {
+  background-color: #4B536D;
+  color: #8C91AE;
+}
 </style>
