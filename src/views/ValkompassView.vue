@@ -612,8 +612,8 @@ export default {
 
 /* Enskilda programinfo-boxar */
 .program-info-card {
-  background-color: #343B54;
-  border: 1.5px solid #4B536D;
+  background-color: #621616;
+  border: 1.5px solid #621616;
   border-radius: 16px;
   padding: 24px;
   margin-bottom: 18px;
@@ -686,7 +686,7 @@ export default {
   font-family: 'Libre Caslon Display', serif;
   font-size: clamp(2rem, 3.5vw, 3.5rem);
   font-weight: 400;
-  color: #F3F3F3;
+  color: #651212;
 }
 
 /* Rubrikerna på vänster och höger sida */
@@ -806,8 +806,8 @@ kompass-page {
 
 /* Svarskorten */
 .option-card {
-  background-color: #282D43;
-  border-color: #4B536D;
+  background-color: #f5a9a9;
+  border-color: #6b0a0a;
   font-family: 'DM Sans', sans-serif;
 }
 
