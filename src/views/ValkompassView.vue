@@ -401,11 +401,7 @@ export default {
 
 /* Vald ruta (röd/rosa stil som på bilden) */
 .option-card.selected {
-<<<<<<< HEAD
   background-color: #e79e9e;
-=======
-  background-color: #f5dada;
->>>>>>> a24675ccde1c191f23ae70ca1ed2b85c41165dc0
   border-color: #ae0f0f;
 }
 
