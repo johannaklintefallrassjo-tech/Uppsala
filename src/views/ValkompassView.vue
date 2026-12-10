@@ -147,7 +147,7 @@ export default {
       answers: {},     // Sparar användarens svar, t.ex. { 0: 2, 1: -1 }
       options: [
         { label: 'Stämmer inte alls', value: 2 },
-        { label: 'Stämmer dåligt', value: 1 },
+        { label: 'Stämmer ganska dåligt', value: 1 },
         { label: 'Varken eller', value: 0 },
         { label: 'Stämmer ganska bra', value: -1 },
         { label: 'Stämmer helt', value: -2 }
