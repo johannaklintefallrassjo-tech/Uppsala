@@ -4,33 +4,45 @@
     <router-link to="/">← Tillbaka till start</router-link>
     <hr />
 
-    <!-- Sökfält med dropdown (inspirerat av StartView.vue) -->
+    <!-- Sökfält + separat Lägg till-knapp -->
     <div class="selector-box">
       <label for="program-search">Sök och lägg till program att jämföra:</label>
-      <div class="search-box">
-        <img src="/img/search.webp" alt="Sök" style="width: 20px; height: 20px" />
-        <input
-          id="program-search"
-          type="text"
-          v-model="searchQuery"
-          placeholder="Sök programnamn eller programkod (t.ex. TST2Y)..."
-        />
-        <button v-if="searchQuery !== ''" class="clear-search" @click="searchQuery = ''">✕</button>
+      <div class="search-row">
+        <div class="search-box">
+          <img src="/img/search.webp" alt="Sök" style="width: 20px; height: 20px" />
+          <input
+            id="program-search"
+            type="text"
+            v-model="searchQuery"
+            @input="onSearchInput"
+            @keyup.enter="addProgram"
+            placeholder="Sök programnamn eller programkod (t.ex. TST2Y)..."
+          />
+          <button v-if="searchQuery !== ''" class="clear-search" @click="clearSelection">✕</button>
 
-        <ul v-if="searchQuery.trim() !== ''" class="dropdown">
-          <li
-            v-for="item in filteredPrograms"
-            :key="item.code"
-            @click="addProgram(item.code)"
-            :class="{ disabled: comparedCodes.includes(item.code) }"
-          >
-            <span>{{ item.name }} ({{ item.code }})</span>
-            <span v-if="comparedCodes.includes(item.code)" class="added-tag">✓ Vald</span>
-          </li>
-          <li v-if="filteredPrograms.length === 0" class="no-results">
-            Inga program matchade "{{ searchQuery }}"
-          </li>
-        </ul>
+          <ul v-if="showDropdown && searchQuery.trim() !== ''" class="dropdown">
+            <li
+              v-for="item in filteredPrograms"
+              :key="item.code"
+              @click="selectProgram(item)"
+              :class="{ disabled: comparedCodes.includes(item.code) }"
+            >
+              <span>{{ item.name }} ({{ item.code }})</span>
+              <span v-if="comparedCodes.includes(item.code)" class="added-tag">✓ Vald</span>
+            </li>
+            <li v-if="filteredPrograms.length === 0" class="no-results">
+              Inga program matchade "{{ searchQuery }}"
+            </li>
+          </ul>
+        </div>
+
+        <button
+          class="add-btn"
+          @click="addProgram"
+          :disabled="!selectedCode || comparedCodes.includes(selectedCode)"
+        >
+          Lägg till program
+        </button>
       </div>
     </div>
 
@@ -67,7 +79,7 @@
       </div>
     </div>
 
-    <p v-else>Sök efter ett program ovan för att börja jämföra.</p>
+    <p v-else>Sök efter ett program ovan och klicka på "Lägg till program" för att börja jämföra.</p>
   </div>
 </template>
 
@@ -82,6 +94,8 @@ export default {
       programNamesSv,
       allCourses,
       searchQuery: '',
+      selectedCode: '',
+      showDropdown: false,
       comparedCodes: []
     }
   },
@@ -103,14 +117,45 @@ export default {
     }
   },
   methods: {
-    addProgram(code) {
-      if (code && !this.comparedCodes.includes(code)) {
-        this.comparedCodes.push(code)
-        this.searchQuery = ''
+    onSearchInput() {
+      this.selectedCode = ''
+      this.showDropdown = true
+    },
+    selectProgram(item) {
+      if (this.comparedCodes.includes(item.code)) return
+      this.selectedCode = item.code
+      this.searchQuery = `${item.name} (${item.code})`
+      this.showDropdown = false
+    },
+    clearSelection() {
+      this.searchQuery = ''
+      this.selectedCode = ''
+      this.showDropdown = false
+    },
+    addProgram() {
+      if (this.selectedCode && !this.comparedCodes.includes(this.selectedCode)) {
+        this.comparedCodes.push(this.selectedCode)
+        this.clearSelection()
       }
     },
     removeProgram(code) {
       this.comparedCodes = this.comparedCodes.filter(c => c !== code)
+    },
+normalizeSubject(rawField) {
+      if (!rawField) return 'Övrigt'
+
+      // Om klassificeringen i JSON-filen råkar vara ett objekt (t.ex. { name: "Teknik", level: "G1N" })
+      let text = typeof rawField === 'object'
+        ? (rawField.name || rawField.subject || rawField.title || '')
+        : String(rawField)
+
+      text = text
+        .replace(/\s*\(.*?\)\s*/g, '') // Tar bort allt inom parentes, t.ex. (G1N), (A1N), (huvudområde vid SLU)
+        .replace(/\b(G1N|G1F|G1E|G2F|G2E|GXX|A1N|A1F|A1E|A2E|AXX)\b/gi, '') // Tar bort fristående nivå-koder
+        .replace(/[,:-]\s*(grundnivå|avancerad nivå).*$/i, '') // Tar bort ev. text om nivå efter komma/kolon
+        .trim()
+
+      return text || 'Övrigt'
     },
     getProgramSummary(programCode) {
       const subjectTotals = {}
@@ -128,9 +173,11 @@ export default {
           const fields = course.classifications || course.main_field || ['Övrigt']
           const fieldList = Array.isArray(fields) ? fields : [fields]
 
-          fieldList.forEach(field => {
-            const name = field || 'Övrigt'
-            subjectTotals[name] = (subjectTotals[name] || 0) + hp
+          // Använd Set så att samma ämne inte räknas dubbelt på samma kurs
+          const uniqueSubjects = new Set(fieldList.map(f => this.normalizeSubject(f)))
+
+          uniqueSubjects.forEach(subjectName => {
+            subjectTotals[subjectName] = (subjectTotals[subjectName] || 0) + hp
           })
         }
       }
@@ -164,12 +211,19 @@ export default {
   margin-bottom: 8px;
 }
 
+.search-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  max-width: 660px;
+}
+
 .search-box {
   position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
-  max-width: 500px;
+  flex: 1;
   border: 2px solid #990000;
   padding: 8px 12px;
   background: white;
@@ -180,6 +234,27 @@ export default {
   outline: none;
   width: 100%;
   font-size: 1rem;
+}
+
+.add-btn {
+  background-color: #990000;
+  color: white;
+  border: 2px solid #990000;
+  padding: 0 18px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.add-btn:hover:not(:disabled) {
+  background-color: #7a0000;
+}
+
+.add-btn:disabled {
+  background-color: #ccc;
+  border-color: #ccc;
+  cursor: not-allowed;
 }
 
 .clear-search {
