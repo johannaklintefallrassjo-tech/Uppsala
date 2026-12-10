@@ -754,17 +754,4 @@ export default {
   font-weight: 500;
 }
 
-/* Gör om programkompassen-knappen */
-.results-left .btn-prev {
-  font-family: 'DM Sans', sans-serif;
-  font-size: clamp(0.7rem, 1vw, 1rem);
-  font-weight: 500;
-}
-
-/* Tillbaka till start */
-.kompass-result-mode > a {
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 500;
-  color: #F3F3F3;
-}
 </style>
