@@ -399,8 +399,8 @@ export default {
 
 /* Vald ruta (röd/rosa stil som på bilden) */
 .option-card.selected {
-  background-color: #fdf6f6;
-  border-color: #c86d6d;
+  background-color: #e79e9e;
+  border-color: #ae0f0f;
 }
 
 /* Cirkeln med siffran 1-5 */
