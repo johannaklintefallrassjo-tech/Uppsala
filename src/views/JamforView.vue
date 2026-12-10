@@ -54,28 +54,93 @@
           <button class="remove-btn" @click="removeProgram(code)">Ta bort ✕</button>
         </div>
         <p><strong>Programkod:</strong> {{ code }}</p>
-        <p><strong>Antal kopplade kurser:</strong> {{ getProgramSummary(code).courseCount }} st</p>
+        <p><strong>Obligatoriska kurser:</strong> {{ getProgramData(code).mandatoryCourseCount }} st</p>
 
-        <h3>Ämnesfördelning (högskolepoäng):</h3>
-        <div v-if="getProgramSummary(code).subjects.length > 0" class="subject-list">
-          <div
-            v-for="item in getProgramSummary(code).subjects"
-            :key="item.subject"
-            class="subject-row"
-          >
-            <div class="subject-label">
-              <span>{{ item.subject }}</span>
-              <strong>{{ item.hp }} hp</strong>
-            </div>
-            <div class="bar-bg">
-              <div
-                class="bar-fill"
-                :style="{ width: Math.min((item.hp / getProgramSummary(code).maxHp) * 100, 100) + '%' }"
-              ></div>
-            </div>
+        <h3>Ämnesfördelning (100 % av programmet):</h3>
+        <div v-if="getProgramData(code).summaryItems.length > 0" class="stacked-chart-wrapper">
+          <!-- En enda vertikal staplad pelare för hela programmet -->
+          <div class="vertical-bar">
+            <div
+              v-for="item in getProgramData(code).summaryItems"
+              :key="item.subject"
+              class="bar-segment"
+              :style="{
+                height: item.percent + '%',
+                backgroundColor: item.color
+              }"
+              :title="`${item.subject}: ${item.percent} %`"
+            ></div>
           </div>
+
+          <!-- Teckenförklaring bredvid färgerna -->
+          <ul class="legend-list">
+            <li
+              v-for="item in getProgramData(code).summaryItems"
+              :key="item.subject"
+              class="legend-item"
+            >
+              <span
+                class="color-swatch"
+                :style="{ backgroundColor: item.color }"
+              ></span>
+              <span :class="['subject-name', { 'special-text': item.isSpecial }]">
+                {{ item.subject }}
+              </span>
+              <strong class="subject-percent">{{ item.percent }} %</strong>
+            </li>
+          </ul>
         </div>
         <p v-else>Inga kurser hittades för denna programkod.</p>
+
+        <!-- Knapp för årskursfördjupning -->
+        <div class="more-info-actions">
+          <button class="more-info-btn" @click="toggleDetails(code)">
+            {{ expandedCodes[code] ? 'Dölj info ▲' : 'Mer info ▼' }}
+          </button>
+        </div>
+
+        <!-- Fördjupning: Stapeldiagram per årskurs -->
+        <div v-if="expandedCodes[code]" class="year-breakdown-section">
+          <h4>Fördelning per årskurs:</h4>
+          <div class="years-chart-row">
+            <div
+              v-for="yearData in getProgramData(code).years"
+              :key="yearData.year"
+              class="year-column"
+            >
+              <div class="vertical-bar year-bar">
+                <div
+                  v-for="seg in yearData.items"
+                  :key="seg.subject"
+                  class="bar-segment"
+                  :style="{
+                    height: seg.percent + '%',
+                    backgroundColor: seg.color
+                  }"
+                  :title="`Åk ${yearData.year} – ${seg.subject}: ${seg.percent} %`"
+                ></div>
+              </div>
+              <span class="year-label">Åk {{ yearData.year }}</span>
+            </div>
+          </div>
+
+          <!-- Teckenförklaring för samtliga ämnen i årskurserna -->
+          <ul class="legend-list year-legend">
+            <li
+              v-for="subj in getProgramData(code).allLegendSubjects"
+              :key="subj.subject"
+              class="legend-item"
+            >
+              <span
+                class="color-swatch"
+                :style="{ backgroundColor: subj.color }"
+              ></span>
+              <span :class="['subject-name', { 'special-text': subj.isSpecial }]">
+                {{ subj.subject }}
+              </span>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -84,19 +149,48 @@
 </template>
 
 <script>
-import allCourses from '../../server/data/all_courses.json'
+import allStudieplaner from '../../server/data/all_studieplaner.json'
 import programNamesSv from '../../server/data/program_names_sv.json'
+
+const SUBJECT_PALETTE = [
+  '#990000', // UU-röd
+  '#1f4e78', // Marinblå
+  '#2e7d32', // Skogsgrön
+  '#6a1b9a', // Lila
+  '#00838f', // Petrol / turkos
+  '#c2185b', // Cerise
+  '#4e342e', // Mörkbrun
+  '#5c6bc0', // Indigo
+  '#7cb342', // Olivgrön
+  '#ef6c00', // Brandorange
+  '#00695c', // Mörk teal
+  '#8d6e63'  // Varm mullvad
+]
+
+const PROFILE_COLOR = '#e0a800'  // Gyllengul för Profilering
+const ELECTIVE_COLOR = '#b0b5bc' // Ljusgrå för Valbart
+
+// För program där JSON-datan saknar "profile"-taggar på kurserna kan andelen
+// Profilering av det icke-obligatoriska utrymmet per årskurs anges här (0.0 – 1.0)
+const PROGRAM_PROFILE_RATIO_OVERRIDES = {
+  TST2Y: {
+    3: 0.65, // Åk 3: kandidat-/profileringsval + valbara kurser
+    4: 0.75, // Åk 4: inriktningsprofilering + valbart
+    5: 0.50  // Åk 5: masterprofilering + valbart (exjobb 30 hp är obligatoriskt)
+  }
+}
 
 export default {
   name: 'JamforView',
   data() {
     return {
       programNamesSv,
-      allCourses,
+      allStudieplaner,
       searchQuery: '',
       selectedCode: '',
       showDropdown: false,
-      comparedCodes: []
+      comparedCodes: [],
+      expandedCodes: {}
     }
   },
   computed: {
@@ -140,55 +234,244 @@ export default {
     },
     removeProgram(code) {
       this.comparedCodes = this.comparedCodes.filter(c => c !== code)
+      delete this.expandedCodes[code]
     },
-normalizeSubject(rawField) {
+    toggleDetails(code) {
+      this.expandedCodes[code] = !this.expandedCodes[code]
+    },
+    getSubjectColor(subjectName, index = 0) {
+      if (subjectName === 'Profilering') return PROFILE_COLOR
+      if (subjectName === 'Valbart') return ELECTIVE_COLOR
+
+      let hash = 0
+      for (let i = 0; i < subjectName.length; i++) {
+        hash = subjectName.charCodeAt(i) + ((hash << 5) - hash)
+      }
+      const paletteIndex = Math.abs(hash) % SUBJECT_PALETTE.length
+      return SUBJECT_PALETTE[paletteIndex] || SUBJECT_PALETTE[index % SUBJECT_PALETTE.length]
+    },
+    normalizeSubject(rawField) {
       if (!rawField) return 'Övrigt'
 
-      // Om klassificeringen i JSON-filen råkar vara ett objekt (t.ex. { name: "Teknik", level: "G1N" })
       let text = typeof rawField === 'object'
         ? (rawField.name || rawField.subject || rawField.title || '')
         : String(rawField)
 
       text = text
-        .replace(/\s*\(.*?\)\s*/g, '') // Tar bort allt inom parentes, t.ex. (G1N), (A1N), (huvudområde vid SLU)
-        .replace(/\b(G1N|G1F|G1E|G2F|G2E|GXX|A1N|A1F|A1E|A2E|AXX)\b/gi, '') // Tar bort fristående nivå-koder
-        .replace(/[,:-]\s*(grundnivå|avancerad nivå).*$/i, '') // Tar bort ev. text om nivå efter komma/kolon
+        .replace(/\s*\(.*?\)\s*/g, '')
+        .replace(/\b(G1N|G1F|G1E|G2F|G2E|GXX|A1N|A1F|A1E|A2E|AXX)\b/gi, '')
+        .replace(/[,:-]\s*(grundnivå|avancerad nivå).*$/i, '')
         .trim()
 
       return text || 'Övrigt'
     },
-    getProgramSummary(programCode) {
-      const subjectTotals = {}
-      let courseCount = 0
+    getProgramTotalCredits(programCode) {
+      const name = (this.programNamesSv[programCode]?.[0] || '').toLowerCase()
+      if (name.includes('civilingenjör')) return 300
+      if (name.includes('högskoleingenjör') || name.includes('kandidat') || name.includes('landskapsingenjör')) return 180
+      if (name.includes('master')) return 120
+      if (name.includes('magister')) return 60
+      return null
+    },
+    getProgramData(programCode) {
+      const knownTotal = this.getProgramTotalCredits(programCode)
+      const defaultYearCount = knownTotal ? Math.max(Math.round(knownTotal / 60), 1) : 3
 
-      for (const courseId in this.allCourses) {
-        const course = this.allCourses[courseId]
-        const isInProgram = (course.in_programs || []).some(
-          entry => entry.program === programCode
-        )
-
-        if (isInProgram) {
-          courseCount++
-          const hp = Number(course.credits || course.hp || course.points || 7.5)
-          const fields = course.classifications || course.main_field || ['Övrigt']
-          const fieldList = Array.isArray(fields) ? fields : [fields]
-
-          // Använd Set så att samma ämne inte räknas dubbelt på samma kurs
-          const uniqueSubjects = new Set(fieldList.map(f => this.normalizeSubject(f)))
-
-          uniqueSubjects.forEach(subjectName => {
-            subjectTotals[subjectName] = (subjectTotals[subjectName] || 0) + hp
-          })
+      const yearMap = {}
+      for (let y = 1; y <= defaultYearCount; y++) {
+        yearMap[y] = {
+          mandatorySubjects: {},
+          mandatoryHp: 0,
+          profileCatalogHp: 0,
+          electiveCatalogHp: 0
         }
       }
 
-      const subjects = Object.entries(subjectTotals)
-        .map(([subject, hp]) => ({ subject, hp }))
-        .sort((a, b) => b.hp - a.hp)
+      const totalMandatorySubjects = {}
+      let mandatoryCourseCount = 0
 
-      const maxHp = subjects.length > 0 ? subjects[0].hp : 1
+      for (const courseId in this.allStudieplaner) {
+        const course = this.allStudieplaner[courseId]
+        const inPrograms = course.in_programs || []
 
-      return { courseCount, subjects, maxHp }
+        const matchingEntries = inPrograms.filter(
+          e => e.program === programCode || e.program?.startsWith(`${programCode}_`)
+        )
+        if (matchingEntries.length === 0) continue
+
+        const baseEntry = matchingEntries.find(e => e.program === programCode) || matchingEntries[0]
+        const hp = Number(course.credits || 7.5)
+        const isMandatory = Boolean(baseEntry.mandatory)
+
+        const allPeriods = matchingEntries.flatMap(e =>
+          Array.isArray(e['semester-period'])
+            ? e['semester-period'].map(p => ({ ...p, entryProgram: e.program }))
+            : []
+        )
+
+        const uniqueSemesters = [
+          ...new Set(allPeriods.map(p => Number(p.semester)).filter(s => s > 0))
+        ]
+
+        if (isMandatory) {
+          mandatoryCourseCount++
+          const fields = course.classifications || ['Övrigt']
+          const fieldList = Array.isArray(fields) ? fields : [fields]
+          const uniqueSubjects = new Set(fieldList.map(f => this.normalizeSubject(f)))
+          const splitHp = uniqueSubjects.size > 0 ? hp / uniqueSubjects.size : hp
+
+          uniqueSubjects.forEach(subjectName => {
+            totalMandatorySubjects[subjectName] = (totalMandatorySubjects[subjectName] || 0) + splitHp
+          })
+
+          if (uniqueSemesters.length > 0) {
+            const hpPerSemester = hp / uniqueSemesters.length
+            const splitHpPerSem = uniqueSubjects.size > 0 ? hpPerSemester / uniqueSubjects.size : hpPerSemester
+
+            uniqueSemesters.forEach(sem => {
+              const year = Math.ceil(sem / 2)
+              if (!yearMap[year]) {
+                yearMap[year] = { mandatorySubjects: {}, mandatoryHp: 0, profileCatalogHp: 0, electiveCatalogHp: 0 }
+              }
+              yearMap[year].mandatoryHp += hpPerSemester
+              uniqueSubjects.forEach(subjectName => {
+                yearMap[year].mandatorySubjects[subjectName] =
+                  (yearMap[year].mandatorySubjects[subjectName] || 0) + splitHpPerSem
+              })
+            })
+          }
+        } else {
+          // Icke-obligatorisk kurs: kolla efter profile, specialization, recommended eller underprogramkod
+          const hasProfile = allPeriods.some(
+            p =>
+              Boolean(p.profile) ||
+              Boolean(p.specialization) ||
+              Boolean(p.track) ||
+              p.courseType === 'recommended' ||
+              p.entryProgram?.startsWith(`${programCode}_`)
+          )
+
+          if (uniqueSemesters.length > 0) {
+            const hpPerSemester = hp / uniqueSemesters.length
+            uniqueSemesters.forEach(sem => {
+              const year = Math.ceil(sem / 2)
+              if (!yearMap[year]) {
+                yearMap[year] = { mandatorySubjects: {}, mandatoryHp: 0, profileCatalogHp: 0, electiveCatalogHp: 0 }
+              }
+              if (hasProfile) {
+                yearMap[year].profileCatalogHp += hpPerSemester
+              } else {
+                yearMap[year].electiveCatalogHp += hpPerSemester
+              }
+            })
+          }
+        }
+      }
+
+      let totalProfileHp = 0
+      let totalElectiveHp = 0
+      const legendSubjectSet = new Set(Object.keys(totalMandatorySubjects))
+      const overrides = PROGRAM_PROFILE_RATIO_OVERRIDES[programCode] || {}
+
+      const years = Object.keys(yearMap)
+        .map(Number)
+        .sort((a, b) => a - b)
+        .map(year => {
+          const data = yearMap[year]
+          const roundedMandatory = Math.round(data.mandatoryHp * 10) / 10
+          const yearTotal = Math.max(60, roundedMandatory)
+          const remainingHp = Math.max(Math.round((yearTotal - roundedMandatory) * 10) / 10, 0)
+
+          let yearProfileHp = 0
+          let yearElectiveHp = 0
+
+          if (remainingHp > 0) {
+            const catalogSum = data.profileCatalogHp + data.electiveCatalogHp
+            if (data.profileCatalogHp > 0 && catalogSum > 0) {
+              yearProfileHp = Math.round((remainingHp * (data.profileCatalogHp / catalogSum)) * 10) / 10
+              yearElectiveHp = Math.max(Math.round((remainingHp - yearProfileHp) * 10) / 10, 0)
+            } else if (overrides[year] !== undefined) {
+              yearProfileHp = Math.round((remainingHp * overrides[year]) * 10) / 10
+              yearElectiveHp = Math.max(Math.round((remainingHp - yearProfileHp) * 10) / 10, 0)
+            } else {
+              yearElectiveHp = remainingHp
+            }
+          }
+
+          totalProfileHp += yearProfileHp
+          totalElectiveHp += yearElectiveHp
+
+          const items = Object.entries(data.mandatorySubjects)
+            .map(([subject, hp]) => ({
+              subject,
+              percent: Math.round((hp / yearTotal) * 1000) / 10,
+              color: this.getSubjectColor(subject),
+              isSpecial: false
+            }))
+            .sort((a, b) => b.percent - a.percent)
+
+          if (yearProfileHp > 0) {
+            items.push({
+              subject: 'Profilering',
+              percent: Math.round((yearProfileHp / yearTotal) * 1000) / 10,
+              color: PROFILE_COLOR,
+              isSpecial: true
+            })
+          }
+
+          if (yearElectiveHp > 0) {
+            items.push({
+              subject: 'Valbart',
+              percent: Math.round((yearElectiveHp / yearTotal) * 1000) / 10,
+              color: ELECTIVE_COLOR,
+              isSpecial: true
+            })
+          }
+
+          return { year, items }
+        })
+
+      const mandatoryHpSum = Object.values(totalMandatorySubjects).reduce((a, b) => a + b, 0)
+      const totalDenominator = knownTotal && knownTotal >= mandatoryHpSum
+        ? knownTotal
+        : Math.max(mandatoryHpSum + totalProfileHp + totalElectiveHp, 1)
+
+      const summaryItems = Object.entries(totalMandatorySubjects)
+        .map(([subject, hp], idx) => ({
+          subject,
+          percent: Math.round((hp / totalDenominator) * 1000) / 10,
+          color: this.getSubjectColor(subject, idx),
+          isSpecial: false
+        }))
+        .sort((a, b) => b.percent - a.percent)
+
+      if (totalProfileHp > 0) {
+        legendSubjectSet.add('Profilering')
+        summaryItems.push({
+          subject: 'Profilering',
+          percent: Math.round((totalProfileHp / totalDenominator) * 1000) / 10,
+          color: PROFILE_COLOR,
+          isSpecial: true
+        })
+      }
+
+      if (totalElectiveHp > 0) {
+        legendSubjectSet.add('Valbart')
+        summaryItems.push({
+          subject: 'Valbart',
+          percent: Math.round((totalElectiveHp / totalDenominator) * 1000) / 10,
+          color: ELECTIVE_COLOR,
+          isSpecial: true
+        })
+      }
+
+      const allLegendSubjects = Array.from(legendSubjectSet).map(subject => ({
+        subject,
+        color: this.getSubjectColor(subject),
+        isSpecial: subject === 'Profilering' || subject === 'Valbart'
+      }))
+
+      return { mandatoryCourseCount, summaryItems, years, allLegendSubjects }
     }
   }
 }
@@ -205,7 +488,7 @@ normalizeSubject(rawField) {
   margin: 20px 0;
 }
 
-.selector-box label {
+.selector-box > label {
   display: block;
   font-weight: bold;
   margin-bottom: 8px;
@@ -315,9 +598,10 @@ normalizeSubject(rawField) {
 
 .compare-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
   gap: 20px;
   margin-top: 20px;
+  align-items: start;
 }
 
 .program-card {
@@ -344,29 +628,142 @@ normalizeSubject(rawField) {
   white-space: nowrap;
 }
 
-.subject-list {
+/* Vertikal staplad pelare + teckenförklaring */
+.stacked-chart-wrapper {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  align-items: stretch;
+  gap: 20px;
+  margin-top: 14px;
 }
 
-.subject-label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.9rem;
-  margin-bottom: 3px;
-}
-
-.bar-bg {
-  width: 100%;
-  height: 12px;
-  background-color: #eee;
+.vertical-bar {
+  width: 56px;
+  height: 260px;
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
   border-radius: 6px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
 }
 
-.bar-fill {
-  height: 100%;
+.bar-segment {
+  width: 100%;
+  transition: height 0.3s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  box-sizing: border-box;
+}
+
+.bar-segment:last-child {
+  border-bottom: none;
+}
+
+.legend-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.color-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.subject-name {
+  flex: 1;
+}
+
+.subject-percent {
+  white-space: nowrap;
+}
+
+.special-text {
+  font-style: italic;
+  color: #444;
+}
+
+/* Mer info-knapp och årskursvy */
+.more-info-actions {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #eee;
+}
+
+.more-info-btn {
+  width: 100%;
+  background-color: white;
+  color: #990000;
+  border: 2px solid #990000;
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.more-info-btn:hover {
   background-color: #990000;
+  color: white;
+}
+
+.year-breakdown-section {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed #ccc;
+}
+
+.year-breakdown-section h4 {
+  margin: 0 0 12px 0;
+  color: #333;
+}
+
+.years-chart-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 10px 4px;
+  background-color: #fafafa;
+  border-radius: 6px;
+}
+
+.year-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.year-bar {
+  width: 38px;
+  height: 180px;
+}
+
+.year-label {
+  font-weight: bold;
+  font-size: 0.85rem;
+  color: #333;
+}
+
+.year-legend {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 6px 12px;
 }
 </style>
