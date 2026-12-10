@@ -753,5 +753,115 @@ export default {
   font-size: clamp(0.65rem, 0.9vw, 0.95rem);
   font-weight: 500;
 }
+kompass-page {
+  min-height: 100vh;
+  background-color: #1b2136;
+  color: #F3F3F3;
+  font-family: 'DM Sans', sans-serif;
+  padding: 24px 40px;
+  box-sizing: border-box;
+  text-align: center;
+}
 
+.kompass-page > h1 {
+  font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  font-weight: 400;
+  color: #F3F3F3;
+  margin: 0 0 12px 0;
+}
+
+.kompass-page > a {
+  color: #C5B9EA;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.kompass-page > a:hover {
+  text-decoration: underline;
+}
+
+.kompass-page > hr,
+.divider,
+.current-question hr,
+.previous-question hr {
+  border: none;
+  border-top: 1px solid #4B536D;
+}
+
+/* Frågerubriker & "Fråga X av Y" */
+.current-question > p,
+.previous-question > p {
+  font-family: 'DM Sans', sans-serif;
+  color: #C5B9EA;
+  font-weight: 600;
+}
+
+.current-question h2,
+.previous-question h2 {
+  font-family: 'Libre Caslon Display', serif;
+  font-weight: 400;
+  color: #F3F4F4;
+}
+
+/* Svarskorten */
+.option-card {
+  background-color: #282D43;
+  border-color: #4B536D;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.option-card:hover:not(:disabled) {
+  background-color: #343B54;
+  border-color: #8C91AE;
+}
+
+.option-card.selected {
+  background-color: #343B54;
+  border-color: #C5B9EA;
+}
+
+.option-number {
+  background-color: rgba(197, 185, 234, 0.08);
+  border-color: #4B536D;
+  color: #C5B9EA;
+}
+
+.option-card.selected .option-number {
+  border-color: #C5B9EA;
+  color: #F3F3F3;
+  background-color: #282D43;
+}
+
+.option-label {
+  color: #F3F3F3;
+  font-weight: 500;
+}
+
+/* Knappar */
+.btn-important,
+.btn-prev {
+  background-color: #282D43;
+  border-color: #4B536D;
+  color: #F3F3F3;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.btn-important.active {
+  border-color: #C5B9EA;
+  color: #C5B9EA;
+  background-color: rgba(197, 185, 234, 0.12);
+}
+
+.btn-next {
+  background-color: #ffffff;
+  color: #1b2136;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+}
+
+.btn-next:disabled {
+  background-color: #4B536D;
+  color: #8C91AE;
+}
 </style>
