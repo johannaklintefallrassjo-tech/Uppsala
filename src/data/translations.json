@@ -15,7 +15,16 @@
     "Masterprogram": "Masterprogram",
     "genvag": "Genvägar",
     "besok": "Besök oss",
-    "kontakt": "Kontakta oss"
+    "kontakt": "Kontakta oss",
+    "Anders": "Rektor Anders Hagfeldt",
+    "universitetsbutiken": "Universitetsbutiken",
+    "press": "Press",
+    "ledigajobb": "Lediga jobb",
+    "malochregler": "Mål och regler",
+    "stod": "Stöd Uppsala Universitet",
+    "aktuellahandlingar": "Aktuella handlingar",
+    "visselblås": "Visselblåsarfunktion",
+    "wifi": "Wifi för besökare"
   },
   "en": {
     "university": "UPPSALA UNIVERSITY",
@@ -33,6 +42,15 @@
     "Masterprogram": "Master programs",
     "genvag": "Short cuts",
     "besok": "Visit us",
-    "kontakt": "Contact us"
+    "kontakt": "Contact us",
+    "Anders": "President Anders Hagfeldt",
+    "universitetsbutiken": "University store",
+    "press": "Press",
+    "ledigajobb": "Available jobs",
+    "malochregler": "Goals and rules",
+    "stod": "Support Uppsala Universitet",
+    "aktuellahandlingar": "Relevant documents",
+    "visselblås": "Whistleblowing function",
+    "wifi": "Wifi for visitors"
   }
 }

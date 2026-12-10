@@ -125,11 +125,21 @@
 <div>
 <h2>{{t.besok}}</h2>
  <button type="submit">Polacksbacken 18 </button>
+  <button type="submit">{{t.wifi}} </button>
+
  </div>
 
 <div>
 <h2>{{t.genvag}}</h2>
- <button type="submit">Polacksbacken 18 </button>
+ <button type="submit">{{t.Anders}} </button>
+  <button type="submit">{{t.universitetsbutiken}} </button>
+   <button type="submit">{{t.press}} </button>
+ <button type="submit">{{t.ledigajobb}} </button>
+ <button type="submit">{{t.malochregler}} </button>
+ <button type="submit">{{t.stod}} </button>
+  <button type="submit">{{t.aktuellahandlingar}} </button>
+ <button type="submit">{{t.visselblås}} </button>
+
  </div>
 
                         </div>
@@ -273,11 +283,15 @@ computed: {
 </script>
 
 
-
+<style>
+.body, #app {
+  background-color: #DFD3C3; 
+}
+</style>
 
 <style scoped>
   header {
-    background-color: white;
+    background-color: #DFD3C3;
     width: 100%;
 
   }
@@ -298,7 +312,7 @@ computed: {
     text-transform: uppercase;
     letter-spacing: 0.25em;
     font-size: 2.5rem;
-    color: black;
+    color: #1B2A4A;
   }
 
   
@@ -309,7 +323,7 @@ computed: {
   }
   .hamburger {
     display: none;
-    color:#990000;
+    color:#1B2A4A;
     width:1em;
     display: flex;
     align-items: center;
@@ -340,6 +354,7 @@ computed: {
   }
 }
 
+
 .tables-container {
   display: flex;
 grid-template-columns: repeat(3, 1fr);
@@ -355,9 +370,9 @@ grid-template-columns: repeat(3, 1fr);
 .table-column {
   flex: 1;
   text-align: left;        /* Vänsterställer texten snyggt i varje kolumn */
-  border: 3px solid #990000;     /* Själva ramen (byt #ccc mot t.ex. #990000 för UU-röd) */
+  border: 3px solid ;     
   padding: 30px;              /* Luft mellan ramen och texten */
-  background-color: white;  /* Svag bakgrundsfärg så rutan lyfts fram */
+  background-color: #DFD3C3;  /* Svag bakgrundsfärg så rutan lyfts fram */
     padding: 30px;
 
 }
@@ -395,7 +410,7 @@ gap: 30px;
   text-align: center;
   padding: 20px;           /* Luft på sidorna inuti varje fjärdedel så texten inte krockar */
   box-sizing: border-box;
-  background-color: #990000;
+  background-color: #1B2A4A;
   aspect-ratio: 1 / 1;
   border-radius: 70px;
 
@@ -410,7 +425,7 @@ gap: 30px;
 
 .wrapper h2, .wrapper p {
   margin: 0;
-  color: white;
+  color: #DFD3C3;
 }
 
 .game-link {
@@ -437,7 +452,7 @@ margin-left: auto;
   display: flex;
   align-items: center;
   gap: 0.4em;
-  color: white;
+  color: #DFD3C3;
   }
 
   .search-box {
@@ -453,7 +468,7 @@ margin-left: auto;
   top: 100%;
   right: 0;
   width: 300px;
-  background: white;
+  background: #DFD3C3;
   list-style: none;
   padding: 0;
   margin: 4px 0 0 0;
@@ -463,7 +478,7 @@ margin-left: auto;
 .dropdown li a {
   display: block;
   padding: 8px;
-  color: black;
+  color: #1B2A4A;
   text-decoration: none;
 }
 
@@ -490,9 +505,9 @@ margin-left: auto;
      display: grid;
      grid-gap: 10px;
      grid-template-columns: 33% 33% 33%;
-     background-color: #990000;
+     background-color: #1B2A4A;
      padding: 50px;
-     color:white
+     color:#DFD3C3
 
  }
 
@@ -506,7 +521,8 @@ margin-left: auto;
  .footer button {
   background: none;
   border: none;
-  color: white;       
+  color: #DFD3C3;
+  padding: 0;       
   font-size: 16px;    
   cursor: pointer;    
 }
