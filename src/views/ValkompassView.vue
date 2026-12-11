@@ -1,88 +1,133 @@
 <template> 
-  <div :class="['kompass-page', { 'kompass-result-mode': isFinished }]">
-    <h1>Valkompass</h1>
-    <router-link to="/">← Tillbaka till start</router-link>
-    <hr />
+    <div :class="['kompass-page', {'kompass-result-mode' : isFinished }]">
 
-    <div class="questions-container" v-if="!isFinished">
-      <div
-        v-for="(question, index) in questions.slice(0, currentIndex + 1)"
-        :key="question.id"
-        :id="'question-' + index"
-        v-show ="! (index === 1 && answers[0]?.value === 'master')"
-        :class="{
-          'previous-question': index < currentIndex,
-          'current-question' : index === currentIndex
-        }"
-      > 
-        <p>Fråga {{ index + 1 }} av {{ questions.length }}</p>
-        <h2>{{ question.question }}</h2>
+      <router-link to="/" class="btn-back-home">
+        ← Tillbaka
+      </router-link>
 
-        <div class="options-grid"
-          :class="{'likert-scale': !question.customOptions}"
-          >
-          
-          <button
-            v-for="(option, optIndex) in (question.customOptions || options)"
-            :key="option.value"
-            @click="selectOption(option.value)"
-            :disabled="index !== currentIndex || isFinished"
-            :class="[
-              'option-card',
-              { selected: answers[question.id]?.value === option.value }
-            ]"
-          >
-          <span class="option-number">{{ optIndex + 1 }}</span>
-            <span class="option-label">{{ option.label }}</span>
-          </button>
-        </div> 
+      <!--Header enbart på resultatsidan-->
+      <h1 v-if="isFinished">Valkompass Resultat</h1>
+      <hr v-if="isFinished" />
 
-        <br />
+      <!--Valkompassens välkomstsida-->
+      <div v-if="!hasStarted" class="kompass-intro">
+        <!--figurererna-->
+        <div class="intro-figures">
 
-        <hr class="divider">
-        <div class="question-footer">
-            <div>
+          <div class="intro-figure figure-compass">
+            <div class="compass-needle"></div>
+          </div>
+
+        </div>
+
+        <span class="intro-eyebrow">
+          HITTA JUST DITT PROGRAM
+        </span>
+
+        <h1>Vad vill du studera?</h1>
+
+        <p class="intro-description">
+          Att välja utbildning är inte alltid så enkelt.
+          Upptäck vilka utbildningar som passar just dina drömmar.
+        </p>
+
+        <div class="intro-info">
+          <span>⌛Några minuter</span>
+          <span>★ {{ questions.length }} frågor</span>
+        </div>
+
+        <button
+          class="btn-start"
+          @click="startKompass"
+        >
+          Starta valkompassen ➜
+        </button>  
+
+      
+        
+      </div>
+
+      <div class="questions-container"
+        v-if="hasStarted && !isFinished">
+        <div
+          v-for="(question, index) in questions.slice(0, currentIndex + 1)"
+          :key="question.id"
+          :id="'question-' + index"
+          v-show ="! (index === 1 && answers[0]?.value === 'master')"
+          :class="{
+            'previous-question': index < currentIndex,
+            'current-question' : index === currentIndex
+          }"
+        > 
+          <p>Fråga {{ index + 1 }} av {{ questions.length }}</p>
+          <h2>{{ question.question }}</h2>
+
+          <div class="options-grid"
+            :class="{'likert-scale': !question.customOptions}"
+            >
+            
             <button
-              v-if="!question.customOptions"
-              @click="toggleImportant"
+              v-for="(option, optIndex) in (question.customOptions || options)"
+              :key="option.value"
+              @click="selectOption(option.value)"
               :disabled="index !== currentIndex || isFinished"
               :class="[
-                'btn-important',
-                { active: answers[question.id]?.important }
+                'option-card',
+                { selected: answers[question.id]?.value === option.value }
               ]"
-        >
-          {{  answers[question.id]?.important 
-          ? '★ Viktig fråga (vald)'
-          : '☆ Markera som viktig fråga' }}
-          </button>
-        </div>
-
-        <br />
-
-        <div v-if="index === currentIndex && !isFinished" class="nav-buttons">
-            <button
-              @click="prevQuestion"
-              :disabled="currentIndex === 0"
-              class="btn-prev"
             >
-            ← Föregående
-          </button>
+            <span class="option-number">{{ optIndex + 1 }}</span>
+              <span class="option-label">{{ option.label }}</span>
+            </button>
+          </div> 
 
-          <button 
-            @click="nextQuestion"
-            :disabled="currentAnswer.value === null"
-            class="btn-next"
+          <br />
+
+          <hr class="divider">
+          <div class="question-footer">
+              <div>
+              <button
+                v-if="!question.customOptions"
+                @click="toggleImportant"
+                :disabled="index !== currentIndex || isFinished"
+                :class="[
+                  'btn-important',
+                  { active: answers[question.id]?.important }
+                ]"
           >
-            {{ currentIndex === questions.length - 1 
-            ? 'Klar' 
-            : 'Nästa fråga→' }}
-          </button>
+            {{  answers[question.id]?.important 
+            ? '★ Viktig fråga (vald)'
+            : '☆ Markera som viktig fråga' }}
+            </button>
           </div>
-        </div>
 
-        <hr />
+          <br />
+
+          <div v-if="index === currentIndex && !isFinished" class="nav-buttons">
+              <button
+                @click="prevQuestion"
+                :disabled="currentIndex === 0"
+                class="btn-prev"
+              >
+              ← Föregående
+            </button>
+
+            <button 
+              @click="nextQuestion"
+              :disabled="currentAnswer.value === null"
+              class="btn-next"
+            >
+              {{ currentIndex === questions.length - 1 
+              ? 'Klar' 
+              : 'Nästa fråga→' }}
+            </button>
+            </div>
+          </div>
+
+          <hr />
+        </div>
       </div>
-    </div>
+    
 
     <div v-if="isFinished" id="results" class="results-layout">
       <!-- Vänster Sida -->
@@ -144,6 +189,7 @@ export default {
   name: 'ValkompassView',
   data() {
     return {
+      hasStarted: false,
       currentIndex: 0, // Håller koll på vilken fråga som visas (0 = första)
       isFinished:false,
       answers: {},     // Sparar användarens svar, t.ex. { 0: 2, 1: -1 }
@@ -159,18 +205,11 @@ export default {
     }
   },
 
-    created() {
+  created() {
         socket.emit('getKompassPrograms', 'sv')
         socket.on('kompassPrograms', (serverPrograms) => {
         this.programs = serverPrograms
         })
-    },
-
-  mounted() {
-    document.getElementById('question-0').scrollIntoView({
-      behavior: 'smooth',
-      block: 'center'
-    })
   },
 
   computed:{
@@ -243,6 +282,19 @@ export default {
     }
 },
   methods: {
+
+    startKompass()
+    {
+      this.hasStarted = true
+
+      this.$nextTick(() => {
+        document.getElementById('question-0').scrollIntoView({
+          behavior: 'smooth',
+          block: 'center'
+        })
+      })
+    },
+
     selectOption(value) {
       const qId = this.currentQuestion.id
       const isImportant = this.answers[qId]?.important || false
@@ -333,8 +385,8 @@ export default {
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Display&display=swap');
 
 .questions-container {
-  padding-top: 30vh;
-  padding-bottom: 30vh;
+  padding-top: 20vh;
+  padding-bottom: 20vh;
   text-align: center;
 }
 
@@ -755,7 +807,7 @@ export default {
   font-size: clamp(0.65rem, 0.9vw, 0.95rem);
   font-weight: 500;
 }
-kompass-page {
+.kompass-page {
   min-height: 100vh;
   background-color: #1b2136;
   color: #F3F3F3;
@@ -1379,4 +1431,231 @@ kompass-page {
   padding: 10px 18px;
   font-size: clamp(0.7rem, 0.9vw, 0.9rem);
 }
+
+/*om vi ska ta bort sidfot på valkompass*/
+:global(body:has(.kompass-page) footer) {
+  display: none;
+}
+
+/* =========================================
+   VALKOMPASS – VÄLKOMSTSIDA
+   ========================================= */
+
+.kompass-page:has(.kompass-intro) {
+  min-height: 100vh;
+  background-color: var(--green-1);
+  padding: 24px 40px;
+  box-sizing: border-box;
+}
+
+.kompass-intro {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px 20px;
+  box-sizing: border-box;
+}
+
+/* Liten text ovanför huvudrubriken */
+.intro-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: var(--green-9);
+  margin-bottom: 12px;
+}
+
+/* Huvudrubrik */
+.kompass-intro h1 {
+  font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text-light);
+  margin: 0 0 24px;
+}
+
+/* Beskrivande text */
+.intro-description {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(0.9rem, 1.2vw, 1.15rem);
+  line-height: 1.8;
+  color: var(--text-muted);
+  max-width: 550px;
+  margin: 0 0 25px;
+}
+
+/* Kort information om valkompassen */
+.intro-info {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 35px;
+}
+
+.intro-info span {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  color: var(--green-9);
+}
+
+/* Startknappen */
+.btn-start {
+  background-color: var(--green-9);
+  color: var(--green-1);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  padding: 16px 38px;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Hover på startknappen */
+.btn-start:hover {
+  background-color: var(--text-light);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.btn-start:active {
+  transform: translateY(0);
+}
+
+.btn-start:focus-visible {
+  outline: 3px solid var(--text-light);
+  outline-offset: 4px;
+}
+
+/* Liten text under knappen */
+.intro-note {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  color: var(--green-9);
+  margin-top: 20px;
+}
+
+
+/* =========================================
+   DEKORATIVA FIGURER
+   ========================================= */
+
+.intro-figures {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+  min-height: 180px;
+}
+
+.intro-figure {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(65px, 9vw, 115px);
+  aspect-ratio: 1;
+  animation: figure-float 4s ease-in-out infinite;
+}
+
+
+/* Kompassfigur i mitten */
+.figure-compass {
+  background-color: var(--green-9);
+  border-radius: 50%;
+  border: 5px solid var(--green-4);
+  box-sizing: border-box;
+  width: clamp(100px, 13vw, 170px);
+  --rotation: 8deg;
+  animation-delay: 0s;
+}
+
+/* Kompassens inre cirkel */
+.figure-compass::before {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border: 1.5px solid var(--green-1);
+  border-radius: 50%;
+}
+
+/* Kompassnål */
+.compass-needle {
+  width: 24%;
+  height: 65%;
+  background: linear-gradient(
+    to bottom,
+    var(--text-light) 50%,
+    var(--green-1) 50%
+  );
+
+  clip-path: polygon(
+    50% 0%,
+    100% 50%,
+    50% 100%,
+    0% 50%
+  );
+
+  transform: rotate(35deg);
+}
+
+/* Långsam, lekfull animation */
+@keyframes figure-float {
+  0%, 100% {
+    transform: translateY(0) rotate(var(--rotation));
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(var(--rotation));
+  }
+}
+
+/* Respektera användare som föredrar mindre rörelse */
+@media (prefers-reduced-motion: reduce) {
+  .intro-figure {
+    animation: none;
+    transform: rotate(var(--rotation));
+  }
+}
+
+/* Diskret tillbaka-knapp */
+.kompass-page > .btn-back-home {
+  position: fixed;
+  top: 24px;
+  left: 30px;
+  z-index: 110;
+
+  display: inline-flex;
+  align-items: center;
+
+  padding: 8px 16px;
+  border: 1px solid var(--green-6);
+  border-radius: 999px;
+
+  background-color: var(--green-2);
+  color: var(--text-light);
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition: all 0.2s ease;
+}
+
+.kompass-page > .btn-back-home:hover {
+  background-color: var(--green-4);
+  border-color: var(--green-9);
+  text-decoration: none;
+}
+
 </style>
