@@ -321,8 +321,10 @@ computed: {
   text-align: center;
     text-transform: uppercase;
     font-family: 'Libre Caslon Display', serif;
+    rem: 2px;
     letter-spacing: 0.25em;
-    font-size: 2.5rem;
+    font-size: 3rem;
+    font-weight:bold;
     color: #1F3A33;
   }
 
@@ -379,12 +381,12 @@ computed: {
 
 .table-column {
   flex: 1;
-  font-family: 'Libre Caslon Display', serif;
+  font-family: 'DM Sans', sans-serif;
   text-align: left;        /* Vänsterställer texten snyggt i varje kolumn */
   padding: 30px;              /* Luft mellan ramen och texten */
   background-color: #9AB099;  /* Svag bakgrundsfärg så rutan lyfts fram */
-    padding: 30px;
-    border-radius: 30px
+  padding: 8px 16px;
+    border-radius: 10px
 
 }
 
@@ -447,6 +449,8 @@ gap: 30px;
   text-decoration: none; /* Tar bort understrykningen */
   color: inherit;        /* Behåller din vanliga textfärg */
   cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+
 }
 
 .game-link:hover {
