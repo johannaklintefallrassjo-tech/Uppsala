@@ -1,11 +1,11 @@
 <template>
-<div>
+<div class="start-page">
   <header>
     <div v-bind:class="['hamburger', {'close': !hideNav}]" 
          v-on:click="toggleNav">
     </div>
     <div class="logo">
-      <img src="/img/Uppsala_logo.png" style="width:200px;height:200px">
+      <img src="/img/Uppsala_logo.png" style="width:250px;height:250px">
       {{ t.university }}
       {{ t.faculty }}
     </div>
@@ -34,88 +34,92 @@
   </ul>
 </div>
 
-  </ResponsiveNav>
+</ResponsiveNav>
+
+<div class="main-content">
 
 
 
-<p class="intro-text" style="padding:150px">{{ t.welcomeText }}</p>
 
 
-<section id="games">
-<div class="wrapper">
-
-            <router-link to="/Valkompass" class="game-link">
-            <h2>{{t.valkompass}}</h2>
-            <div class="figure-compass">
-            <div class="compass-needle"></div>
-            </div>  
-            <p>{{t.valkompass_description}}</p>
-            </router-link>
-
-            <router-link to="/jamfor" class="game-link">
-            <h2>{{t.jamfor}}</h2>
-            <img src="/img/vag.webp" style="width:200px;height:200px">
-            <p>{{t.jamfor_description}}</p>
-            </router-link>
-        </div>
-
-        </section>
+    <p class="intro-text" style="padding:150px">{{ t.welcomeText }}</p>
 
 
-<p class="intro-text" style="font-family: 'Libre Caslon Display', serif;">Nedan kan du se alla program</p>
+    <section id="games">
+    <div class="wrapper">
 
-        <div class="tables-container">
-<div class="table-column">
+              <router-link to="/Valkompass" class="game-link">
+              <h2>{{t.valkompass}}</h2>
+              <div class="figure-compass">
+              <div class="compass-needle"></div>
+              </div>  
+              <p>{{t.valkompass_description}}</p>
+              </router-link>
+
+              <router-link to="/jamfor" class="game-link">
+              <h2>{{t.jamfor}}</h2>
+              <img src="/img/vag.webp" style="width:200px;height:200px">
+              <p>{{t.jamfor_description}}</p>
+              </router-link>
+          </div>
+
+          </section>
 
 
-<table>
-<tr>
-<th v-on:click="showIngenjor = !showIngenjor" class="clickable-header">
-          {{t.ingenjörsprogram}} {{ showIngenjor ? '▲' : '▼' }}
-        </th>
-</tr>
+    <p class="intro-text" style="font-family: 'Libre Caslon Display', serif;">Nedan kan du se alla program</p>
 
-<tbody v-if="showIngenjor">
-        <tr v-for="program in ingenjorsprogram" :key="program.path">
-          <td><router-link :to="program.path">{{ program.name }}</router-link></td>
+          <div class="tables-container">
+    <div class="table-column">
+
+
+  <table>
+  <tr>
+  <th v-on:click="showIngenjor = !showIngenjor" class="clickable-header">
+            {{t.ingenjörsprogram}} {{ showIngenjor ? '▲' : '▼' }}
+          </th>
+  </tr>
+
+  <tbody v-if="showIngenjor">
+          <tr v-for="program in ingenjorsprogram" :key="program.path">
+            <td><router-link :to="program.path">{{ program.name }}</router-link></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  
+    <div class="table-column">
+
+  <table>
+  <tr>
+          <th v-on:click="showKandidat = !showKandidat" class="clickable-header">
+            {{t.Kandidatprogram}} {{ showKandidat ? '▲' : '▼' }}
+          </th>
         </tr>
-      </tbody>
-    </table>
-  </div>
- 
+        <tbody v-if="showKandidat">
+          <tr v-for="program in kandidatprogram" :key="program.path">
+            <td><router-link :to="program.path">{{ program.name }}</router-link></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
   <div class="table-column">
-
-<table>
-<tr>
-        <th v-on:click="showKandidat = !showKandidat" class="clickable-header">
-          {{t.Kandidatprogram}} {{ showKandidat ? '▲' : '▼' }}
-        </th>
-      </tr>
-      <tbody v-if="showKandidat">
-        <tr v-for="program in kandidatprogram" :key="program.path">
-          <td><router-link :to="program.path">{{ program.name }}</router-link></td>
+  <table>
+        <tr>
+          <th v-on:click="showMaster = !showMaster" class="clickable-header">
+            {{t.Masterprogram}} {{ showMaster ? '▲' : '▼' }}
+          </th>
         </tr>
-      </tbody>
-    </table>
+        <tbody v-if="showMaster">
+          <tr v-for="program in masterprogram" :key="program.path">
+            <td><router-link :to="program.path">{{ program.name }}</router-link></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 
-<div class="table-column">
-<table>
-      <tr>
-        <th v-on:click="showMaster = !showMaster" class="clickable-header">
-          {{t.Masterprogram}} {{ showMaster ? '▲' : '▼' }}
-        </th>
-      </tr>
-      <tbody v-if="showMaster">
-        <tr v-for="program in masterprogram" :key="program.path">
-          <td><router-link :to="program.path">{{ program.name }}</router-link></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
 </div>
-
-
 <footer>
 <div class="footer">
 
@@ -292,40 +296,67 @@ computed: {
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Display&display=swap');
 
-.body, #app {
-  background-color: #1F3A33; 
-}
 </style>
 
 <style scoped>
-  header {
-    background-color: #1F3A33;
+
+  .main-content {
+    background-image: 
+      linear-gradient(rgba(31, 58, 51, 0.65)),
+      url("https://ergo.nu/sites/default/files/inline-images/taket.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    display: flow-root;
+  }
+
+  .start-page {
+    background-image:
+      linear-gradient(rgba(31, 58, 51, 0.5), rgba(31, 58, 51, 0.5)),
+      url("/img/Ångan.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: clip;
+  }
+
+  .header {
+    background-color: transparent;
     width: 100%;
 
   }
   .logo {
-    background-image: 
-    linear-gradient(rgba(252, 254, 253, 0.55), rgb(253, 253, 253, 0.55)),
-    url("/img/Ångan.webp");
-    
-  background-attachment: fixed;
-  background-size: cover;
-  background-position: center;
-  padding: 180px 200px;
-  margin: 0;
-  width: 100%;
-  box-sizing: border-box;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-    text-transform: uppercase;
-    font-family: 'Libre Caslon Display', serif;
-    rem: 2px;
-    letter-spacing: 0.25em;
-    font-size: 3rem;
-    font-weight:bold;
-    color: #1F3A33;
+
+    background-image:
+      linear-gradient(rgba(252, 254, 253, 0.55), rgba(253, 253, 253, 0.55)),
+      url("/img/Ångan.webp");
+
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    padding: 180px 200px;
+    padding: 180px 200px;
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+      text-transform: uppercase;
+      font-family: 'Libre Caslon Display', serif;
+      rem: 2px;
+      letter-spacing: 0.25em;
+      font-size: 3rem;
+      font-weight:bold;
+      color: #1F3A33;
   }
 
   
@@ -380,14 +411,16 @@ computed: {
 }
 
 .table-column {
+  min-width: 0;
+  overflow-wrap: anywhere;
   flex: 1;
   font-family: 'DM Sans', sans-serif;
   text-align: left;        /* Vänsterställer texten snyggt i varje kolumn */
   padding: 30px;              /* Luft mellan ramen och texten */
   background-color: #9AB099;  /* Svag bakgrundsfärg så rutan lyfts fram */
   padding: 8px 16px;
-    border-radius: 10px
-
+    border-radius: 10px;
+  
 }
 
 h1, h3, th, td {
@@ -411,11 +444,12 @@ h1, h3, th, td {
 }
 
 .wrapper {
-display: grid;
-grid-template-columns: repeat(2, 500px);
-justify-content: center;
-gap: 30px;
-
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 500px));
+  justify-content: center;
+  gap: 30px;
+  padding: 0 30px;
+  box-sizing: border-box;
 }
 
 .wrapper > a {
@@ -465,6 +499,10 @@ gap: 30px;
   padding: 0.3em 1em;
   min-height: 150px;   
   gap: 20px;
+
+  background-color: #394c45;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .search {
@@ -475,13 +513,32 @@ margin-left: auto;
   color: #1F3A33;
   }
 
-  .search-box {
+.search-box {
   position: relative;
   display: flex;
   align-items: center;
   align-self: center;
   gap: 8px;
 
+  border: 1.5px solid #9AB099;
+  border-radius: 10px;
+  padding: 10px 20px;
+
+}
+
+.search-box input{
+  background-color: transparent;
+  border: none;
+  outline: none;
+  color: #F7F3EB
+}
+
+.search-box input::placeholder {
+  color: #9AB099;
+}
+
+.search-box:focus-within {
+  border-color: #F7F3EB;
 }
 
 .dropdown {
@@ -526,7 +583,7 @@ margin-left: auto;
  .footer {
      display: grid;
      grid-gap: 10px;
-     grid-template-columns: 33% 33% 33%;
+     grid-template-columns: repeat(3, minmax(0, 1fr));
      background-color: #799072;
      padding: 50px;
      color:#1F3A33;
@@ -591,7 +648,12 @@ margin-left: auto;
     #799072 50%
   );
 }
-
+.start-page > p,
+.start-page > section,
+.tables-container,
+.start-page {
+  background-color: transparent !important;
+}
 
 
 </style>
