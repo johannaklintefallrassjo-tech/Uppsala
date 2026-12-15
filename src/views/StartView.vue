@@ -304,7 +304,9 @@ computed: {
     background-image: 
     linear-gradient(rgba(252, 254, 253, 0.55), rgb(253, 253, 253, 0.55)),
     url("/img/Ångan.webp");
-    background-size: cover;
+    
+  background-attachment: fixed;
+  background-size: cover;
   background-position: center;
   padding: 180px 200px;
   margin: 0;
@@ -579,5 +581,7 @@ margin-left: auto;
     #799072 50%
   );
 }
+
+
 
 </style>
