@@ -17,7 +17,6 @@ export default {
 <style scoped>
   nav {
     background-color: #799072;
-    padding: 50px;
     width:100%;
     height: 4em;
     display: grid;
@@ -35,6 +34,7 @@ export default {
     align-items: center;
     justify-content: center;
     border-left: 1px solid gray;
+    
   }
 
 @media screen and (max-width:50em) {
@@ -47,17 +47,22 @@ export default {
     display: grid;
     grid-template-rows: repeat(auto-fit, 2em);
     transition: 0.5s;
+    
   }
   nav ::v-slotted(a) {
     justify-content: left;
     padding-left: 1em;
+    
   }
   .hide {
     left:-12em;
+        padding: 400px;
+
   }
 
   :deep(input) {
   justify-content: center;
+  
 
 }
 }
