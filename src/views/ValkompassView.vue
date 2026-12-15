@@ -68,7 +68,7 @@
           }"
         > 
           <p>Fråga {{ index + 1 }} av {{ questions.length }}</p>
-          <h2>{{ question.question }}</h2>
+          <h2>{{ language === 'en' ? (question.question_en || question.question) : question.question }}</h2>
 
           <div class="options-grid"
             :class="{'likert-scale': !question.customOptions}"
@@ -85,7 +85,7 @@
               ]"
             >
             <span class="option-number">{{ optIndex + 1 }}</span>
-              <span class="option-label">{{ option.label }}</span>
+              <span class="option-label">{{ language === 'en' ? (option.label_en || option.label) : option.label }}</span>
             </button>
           </div> 
 
@@ -208,11 +208,11 @@ export default {
       isFinished:false,
       answers: {},     // Sparar användarens svar, t.ex. { 0: 2, 1: -1 }
       options: [
-        { label: 'Stämmer inte alls', value: 2 },
-        { label: 'Stämmer ganska dåligt', value: 1 },
-        { label: 'Varken eller', value: 0 },
-        { label: 'Stämmer ganska bra', value: -1 },
-        { label: 'Stämmer helt', value: -2 }
+ { label: 'Stämmer inte alls', label_en: 'Strongly disagree', value: 2 },
+  { label: 'Stämmer ganska dåligt', label_en: 'Disagree', value: 1 },
+  { label: 'Varken eller', label_en: 'Neutral', value: 0 },
+  { label: 'Stämmer ganska bra', label_en: 'Agree', value: -1 },
+  { label: 'Stämmer helt', label_en: 'Strongly agree', value: -2 }
       ],
       questions: questions,
       programs: []

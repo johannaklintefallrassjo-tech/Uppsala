@@ -2,61 +2,88 @@
 {
     "id": 0,
     "type": "filter_bachelor",
-    "question": "Har du redan en kandidatexamen (eller motsvarande på minst 180 hp)?",
-    "customOptions": [
-      { "label": "Ja, jag söker masterprogram", "value": "master" },
-      { "label": "Nej, jag söker grundutbildning", "value": "undergrad" }
+"question": "Har du redan en kandidatexamen (eller motsvarande på minst 180 hp)?",
+  "question_en": "Do you already have a Bachelor's degree (or equivalent of at least 180 credits)?",
+     "customOptions": [
+      { "label": "Ja, jag söker masterprogram",
+        "label_en": "Yes, I am applying for a Master's programme",
+        "value": "master"
+    },
+    {
+       "label": "Nej, jag söker grundutbildning",
+      "label_en": "No, I am applying for a Bachelor's/undergraduate programme",
+    "value": "undergrad" }
     ]
   },
-  {
+   {
     "id": 1,
     "type": "filter_length",
     "question": "Hur lång utbildning vill du läsa?",
+    "question_en": "How long do you want your degree programme to be?",
     "customOptions": [
-      { "label": "3 år (Kandidat / Högskoleingenjör)", "value": "3yr" },
-      { "label": "5 år (Civilingenjör)", "value": "5yr" },
-      { "label": "Spelar ingen roll", "value": "any" }
+      {
+        "label": "3 år (Kandidat / Högskoleingenjör)",
+        "label_en": "3 years (Bachelor's / B.Sc. in Engineering)",
+        "value": "3yr"
+      },
+      {
+        "label": "5 år (Civilingenjör)",
+        "label_en": "5 years (M.Sc. in Engineering)",
+        "value": "5yr"
+      },
+      {
+        "label": "Spelar ingen roll",
+        "label_en": "No preference",
+        "value": "any"
+      }
     ]
   },
-
   {
     "id": 2,
     "subjects": ["Datavetenskap", "Dataanalys", "Bildanalys och maskininlärning", "Inbyggda system", "Människa-datorinteraktion"],
-    "question": "Jag vill ägna en stor del av utbildningen åt programmering, AI och datorsystem."
+    "question": "Jag vill ägna en stor del av utbildningen åt programmering, AI och datorsystem.",
+    "question_en": "I want to dedicate a large part of my studies to programming, AI, and computer systems."
   },
   {
     "id": 3,
     "subjects": ["Elektroteknik", "Fysik", "Kvantteknologi", "Materialfysik"],
-    "question": "Jag tycker det är spännande att förstå hur robotar, elektronik och fysikaliska system fungerar i verkligheten."
+    "question": "Jag tycker det är spännande att förstå hur robotar, elektronik och fysikaliska system fungerar i verkligheten.",
+    "question_en": "I find it exciting to understand how robots, electronics, and physical systems work in reality."
   },
   {
     "id": 4,
     "subjects": ["Energiteknik", "Förnybar elproduktion", "Hållbar energiomställning", "Hållbar utveckling", "Vindkraftsprojektering", "Vattenteknik"],
-    "question": "Jag vill arbeta med energiomställning, förnybar energi och hållbar samhällsutveckling."
+    "question": "Jag vill arbeta med energiomställning, förnybar energi och hållbar samhällsutveckling.",
+    "question_en": "I want to work with the energy transition, renewable energy, and sustainable societal development."
   },
   {
     "id": 5,
     "subjects": ["Industriell teknik", "Företagsekonomi", "Nationalekonomi", "Finansiell matematik"],
-    "question": "Jag lockas av att kombinera teknik med företagsekonomi, projektledning och ledarskap."
+    "question": "Jag lockas av att kombinera teknik med företagsekonomi, projektledning och ledarskap.",
+    "question_en": "I am drawn to combining technology with business administration, project management, and leadership."
   },
   {
     "id": 6,
     "subjects": ["Biologi", "Kemi", "Molekylär bioteknik", "Tillämpad bioteknik", "Bioinformatik", "Farmaceutisk kemi", "Läkemedelsutveckling"],
-    "question": "Jag är intresserad av kemi, bioteknik och medicinska eller farmaceutiska tillämpningar."
+    "question": "Jag är intresserad av kemi, bioteknik och medicinska eller farmaceutiska tillämpningar.",
+    "question_en": "I am interested in chemistry, biotechnology, and medical or pharmaceutical applications."
   },
   {
     "id": 7,
     "subjects": ["Matematik", "Tillämpad beräkningsvetenskap", "Finansiell matematik"],
-    "question": "Jag tycker om avancerad matematik och abstrakt problemlösning."
+    "question": "Jag tycker om avancerad matematik och abstrakt problemlösning.",
+    "question_en": "I enjoy advanced mathematics and abstract problem-solving."
   },
   {
     "id": 8,
     "subjects": ["Materialteknik", "Materialvetenskap", "Batteriteknik"],
-    "question": "Jag vill utveckla framtidens material, batteriteknik och hållbara tillverkningsmetoder."
+    "question": "Jag vill utveckla framtidens material, batteriteknik och hållbara tillverkningsmetoder.",
+    "question_en": "I want to develop future materials, battery technology, and sustainable manufacturing methods."
   },
   {
     "id": 9,
     "subjects": ["System i teknik och samhälle", "Miljövetenskap", "Geovetenskap", "Geografi"],
-    "question": "Jag vill förstå samspelet mellan teknik, miljö, klimat och samhällsutveckling."
+    "question": "Jag vill förstå samspelet mellan teknik, miljö, klimat och samhällsutveckling.",
+    "question_en": "I want to understand the interplay between technology, environment, climate, and societal development."
   }
 ]
