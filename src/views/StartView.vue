@@ -289,6 +289,9 @@ computed: {
 
 
 <style>
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Display&display=swap');
+
 .body, #app {
   background-color: #1F3A33; 
 }
@@ -317,6 +320,7 @@ computed: {
   align-items: center;
   text-align: center;
     text-transform: uppercase;
+    font-family: 'Libre Caslon Display', serif;
     letter-spacing: 0.25em;
     font-size: 2.5rem;
     color: #1F3A33;
@@ -375,7 +379,7 @@ computed: {
 
 .table-column {
   flex: 1;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Libre Caslon Display', serif;
   text-align: left;        /* Vänsterställer texten snyggt i varje kolumn */
   padding: 30px;              /* Luft mellan ramen och texten */
   background-color: #9AB099;  /* Svag bakgrundsfärg så rutan lyfts fram */
@@ -521,7 +525,9 @@ margin-left: auto;
      grid-template-columns: 33% 33% 33%;
      background-color: #799072;
      padding: 50px;
-     color:#1F3A33
+     color:#1F3A33;
+    font-family: 'Libre Caslon Display', serif;
+
 
  }
 
