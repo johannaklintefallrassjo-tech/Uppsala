@@ -5,6 +5,14 @@
         ← Tillbaka
       </router-link>
 
+      <button
+          v-if="hasStarted"
+          @click="restartKompass"
+          class="btn-restart-top"
+        >
+        ↺ Börja om valkompassen
+      </button>
+
       <!--Header enbart på resultatsidan-->
       <h1 v-if="isFinished">Valkompass Resultat</h1>
       <hr v-if="isFinished" />
@@ -37,17 +45,7 @@
           @click="startKompass"
         >
           Starta valkompassen ➜
-        </button>  
-
-        <button
-          v-if="hasStarted"
-          @click="restartKompass"
-          class="btn-restart-top"
-        >
-        ↺ Börja om valkompassen
-        </button>
-        
-      
+        </button>        
       </div>
 
       <div class="questions-container"
