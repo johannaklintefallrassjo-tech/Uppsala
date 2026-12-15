@@ -38,6 +38,16 @@
         >
           Starta valkompassen ➜
         </button>  
+
+        <button
+          v-if="hasStarted"
+          @click="restartKompass"
+          class="btn-restart-top"
+        >
+        ↺ Börja om valkompassen
+        </button>
+        
+      
       </div>
 
       <div class="questions-container"
@@ -352,6 +362,13 @@ export default {
           behavior: 'smooth',
           block: 'center'})
       })
+    },
+    resetToIntro() {
+      this.hasStarted = false
+      this.isFinished = false
+      this.currentIndex = 0
+      this.answers = {}
+      window.scrollTo({ top: 0, behavior: 'smooth' })
     }
   }
 }
@@ -433,6 +450,35 @@ export default {
 }
 
 .kompass-page > .btn-back-home:hover {
+  background-color: var(--green-4);
+  border-color: var(--green-9);
+  text-decoration: none;
+}
+.kompass-page > .btn-restart-top {
+  position: fixed;
+  top: 24px;
+  right: 30px;
+  z-index: 110;
+
+  display: inline-flex;
+  align-items: center;
+
+  padding: 8px 16px;
+  border: 1px solid var(--green-6);
+  border-radius: 999px;
+
+  background-color: var(--green-2);
+  color: var(--text-light);
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition: all 0.2s ease;
+}
+
+.kompass-page > .btn-restart-top:hover {
   background-color: var(--green-4);
   border-color: var(--green-9);
   text-decoration: none;

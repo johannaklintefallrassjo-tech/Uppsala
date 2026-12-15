@@ -18,7 +18,7 @@
 @click="toggleLanguage"
       :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
       :alt="t.flagAlt"
-       style="cursor: pointer; height:63px;width:90px: padding: 10px"
+       style="cursor: pointer; height:63px;width:90px; padding: 10px"
 
       />
      
@@ -38,7 +38,7 @@
 
 
 
-<p class="intro-text" style=padding:150px>{{ t.welcomeText }}</p>
+<p class="intro-text" style="padding:150px">{{ t.welcomeText }}</p>
 
 
 <section id="games">
@@ -62,7 +62,7 @@
         </section>
 
 
-<p class="intro-text" style="font-family: Georgia">Nedan kan du se alla program</p>
+<p class="intro-text" style="font-family: 'Libre Caslon Display', serif;">Nedan kan du se alla program</p>
 
         <div class="tables-container">
 <div class="table-column">
@@ -361,7 +361,7 @@ computed: {
 
 .tables-container {
   display: flex;
-grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;                      /* Luft mellan tabellerna */
   max-width: 1000px;              /* Så de inte blir för utspridda */
   margin: 30px auto;              /* Centrerar hela paketet på sidan */
@@ -373,6 +373,7 @@ grid-template-columns: repeat(3, 1fr);
 
 .table-column {
   flex: 1;
+  font-family: 'DM Sans', sans-serif;
   text-align: left;        /* Vänsterställer texten snyggt i varje kolumn */
   padding: 30px;              /* Luft mellan ramen och texten */
   background-color: #9AB099;  /* Svag bakgrundsfärg så rutan lyfts fram */
@@ -388,7 +389,9 @@ h1, h3, th, td {
 }
 
 .intro-text {
-  padding: 100px;
+  font-family: 'Libre Caslon Display', serif;
+  font-size: 1.7rem;
+  padding: 80px;
   color: #9AB099
   
 }
