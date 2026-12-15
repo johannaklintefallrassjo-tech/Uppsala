@@ -24,7 +24,20 @@
     "stod": "Stöd Uppsala Universitet",
     "aktuellahandlingar": "Aktuella handlingar",
     "visselblås": "Visselblåsarfunktion",
-    "wifi": "Wifi för besökare"
+    "wifi": "Wifi för besökare",
+    "rubrik_valkompass": "Vad vill du studera?",
+    "Tillbaka":"Tillbaka",
+    "hitta": "HITTA JUST DITT PROGRAM",
+    "discover": "Att välja utbildning är inte alltid så enkelt. Upptäck vilka utbildningar som passar just dina drömmar.",
+    "Några_minuter": "Några minuter",
+    "frågor": "frågor",
+    "Starta_valkompassen": "Starta valkompassen",
+    "Börja_om": "Börja om valkompassen",
+    "Klar": "Klar",
+    "Nästa_fråga": "Nästa fråga",
+    "Föregående": "Föregående"
+
+
   },
   "en": {
     "university": "UPPSALA UNIVERSITY",
@@ -51,6 +64,18 @@
     "stod": "Support Uppsala Universitet",
     "aktuellahandlingar": "Relevant documents",
     "visselblås": "Whistleblowing function",
-    "wifi": "Wifi for visitors"
+    "wifi": "Wifi for visitors",
+    "rubrik_valkompass": "What do you want to study?",
+    "Tillbaka": "Go back",
+    "hitta": "FIND YOUR PROGRAM",
+    "discover": "Choosing you education is not always easy. Discover diferent programs that fit your life goals.",
+    "Några_minuter": "A few minutes",
+    "frågor": "questions",
+    "Starta_valkompassen": "Start the election compass",
+    "Börja_om": "Start the election compass again",
+    "Klar": "Finished",
+    "Nästa_fråga": "Next question",
+    "Föregående": "Previous"
+
   }
 }

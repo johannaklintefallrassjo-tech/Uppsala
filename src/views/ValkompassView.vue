@@ -2,15 +2,23 @@
     <div :class="['kompass-page', {'kompass-result-mode' : isFinished }]">
 
       <router-link to="/" class="btn-back-home">
-        ← Tillbaka
+        ← {{t.Tillbaka}}
       </router-link>
+
+      <img
+@click="toggleLanguage"
+      :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
+      :alt="t.flagAlt"
+       style="cursor: pointer; height:63px;width:90px; padding: 10px"
+
+      />
 
       <button
           v-if="hasStarted"
           @click="restartKompass"
           class="btn-restart-top"
         >
-        ↺ Börja om valkompassen
+        ↺ {{t.Börja_om}}
       </button>
 
       <!--Header enbart på resultatsidan-->
@@ -26,25 +34,24 @@
           </div>
         </div>
 
-        <span class="intro-eyebrow"> HITTA JUST DITT PROGRAM</span>
+        <span class="intro-eyebrow">{{t.hitta}}</span>
 
-        <h1>Vad vill du studera?</h1>
+        <h1>{{t.rubrik_valkompass}}</h1>
 
         <p class="intro-description">
-          Att välja utbildning är inte alltid så enkelt.
-          Upptäck vilka utbildningar som passar just dina drömmar.
+          {{t.discover}}
         </p>
 
         <div class="intro-info">
-          <span>⌛Några minuter</span>
-          <span>★ {{ questions.length }} frågor</span>
+          <span>⌛{{t.Några_minuter}}</span>
+          <span>★ {{ questions.length }} {{t.frågor}}</span>
         </div>
 
         <button
           class="btn-start"
           @click="startKompass"
         >
-          Starta valkompassen ➜
+          {{t.Starta_valkompassen}} ➜
         </button>        
       </div>
 
@@ -106,7 +113,7 @@
                 :disabled="currentIndex === 0"
                 class="btn-prev"
               >
-              ← Föregående
+              ← {{t.Föregående}}
             </button>
 
             <button 
@@ -115,8 +122,8 @@
               class="btn-next"
             >
               {{ currentIndex === questions.length - 1 
-              ? 'Klar' 
-              : 'Nästa fråga→' }}
+              ? t.Klar
+              : t.Nästa_fråga+'→' }}
             </button>
             </div>
           </div>
@@ -187,6 +194,7 @@
 <script>
 import questions from '../data/questions.json'
 import programDescriptions from '../data/programDescriptions.json'
+import translations from '@/data/translations.json'
 import io from 'socket.io-client'
 const socket = io('localhost:3000')
 
@@ -194,6 +202,7 @@ export default {
   name: 'ValkompassView',
   data() {
     return {
+      language: 'sv',
       hasStarted: false,
       currentIndex: 0, // Håller koll på vilken fråga som visas (0 = första)
       isFinished:false,
@@ -218,6 +227,9 @@ export default {
   },
 
   computed:{
+    t() {
+      return translations[this.language]  || {}
+    },
     currentQuestion(){
       return this.questions[this.currentIndex]
     },
@@ -284,6 +296,9 @@ export default {
     }
 },
   methods: {
+    toggleLanguage() {
+      this.language = this.language === 'sv' ? 'en' : 'sv'
+    },
     startKompass(){
       this.hasStarted = true
       this.$nextTick(() => {
