@@ -9,7 +9,8 @@
 @click="toggleLanguage"
       :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
       :alt="t.flagAlt"
-       style="cursor: pointer; height:63px;width:90px; padding: 10px"
+       style="cursor: pointer; height:63px;width:90px; padding: 10px" 
+       class="language_flag"
 
       />
 
@@ -1071,4 +1072,21 @@ export default {
 .program-info-scroll::-webkit-scrollbar-thumb:hover {
   background-color: var(--green-9);
 }
+
+.language_flag {
+  position: fixed;
+  bottom: 24px;
+  left: 30px;
+  z-index: 110;
+  width: 52px;
+  height: 36px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.language_flag:hover {
+  transform: scale(1.05);
+}
+
 </style>
