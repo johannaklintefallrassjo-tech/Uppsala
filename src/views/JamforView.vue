@@ -117,6 +117,10 @@ Här är hela **`src/views/JamforView.vue`** uppdaterad med samma gröna färgpa
             >
               {{ expandedCodes[code] ? 'Dölj info ▲' : 'Mer info ▼' }}
             </button>
+
+            <router-link :to="'/program/' + code" class="btn-next btn-program-link">
+            Gå till programsidan ➜
+          </router-link>
           </div>
 
           <!-- Fördjupning: Stapeldiagram per årskurs -->
@@ -883,6 +887,20 @@ export default {
   margin-top: 18px;
   padding-top: 14px;
   border-top: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-program-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 22px;
+  font-size: 0.95rem;
 }
 
 .year-breakdown-section {
