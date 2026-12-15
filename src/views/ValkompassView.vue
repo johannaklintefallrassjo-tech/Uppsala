@@ -392,7 +392,7 @@ export default {
   --text-dark: #101B16;
 
     min-height: 100vh;
-  background-color: var(--green-1);
+  background-color: var(--green-1); /*  Bakgrundsfärg till valkompasssidan */
   color: var(--text-light);
   font-family: 'DM Sans', sans-serif;
   padding: 24px 40px;
@@ -434,7 +434,7 @@ export default {
 
   padding: 8px 16px;
   border: 1px solid var(--green-6);
-  border-radius: 999px;
+  border-radius: 10px;
 
   background-color: var(--green-2);
   color: var(--text-light);
@@ -554,7 +554,7 @@ export default {
   background-color: var(--green-9);
   color: var(--green-1);
   border: 2px solid transparent;
-  border-radius: 999px;
+  border-radius: 10px;
   padding: 16px 38px;
 
   font-family: 'DM Sans', sans-serif;
@@ -701,7 +701,7 @@ export default {
   padding: 20px 12px;
   background-color: var(--green-2);
   border: 2px solid var(--green-6);
-  border-radius: 16px;
+  border-radius: 5px;
   color: var(--text-light);
   font-family: 'DM Sans', sans-serif;
   display: flex;
@@ -822,7 +822,7 @@ export default {
   padding: 12px 22px;
   background-color: var(--green-2);
   border: 1.5px solid var(--green-6);
-  border-radius: 999px;
+  border-radius: 10px;
   font-family: 'DM Sans', sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
@@ -851,7 +851,7 @@ export default {
   padding: 12px 26px;
   background-color: var(--green-9);
   border: none;
-  border-radius: 999px;
+  border-radius: 10px;
   font-family: 'DM Sans', sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
