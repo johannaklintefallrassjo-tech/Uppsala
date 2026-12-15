@@ -56,8 +56,7 @@ export default {
   }
   .hide {
     left:-12em;
-        padding: 400px;
-
+    
   }
 
   :deep(input) {

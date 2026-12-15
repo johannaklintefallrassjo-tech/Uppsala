@@ -35,7 +35,17 @@
     "Börja_om": "Börja om valkompassen",
     "Klar": "Klar",
     "Nästa_fråga": "Nästa fråga",
-    "Föregående": "Föregående"
+    "Föregående": "Föregående",
+   "sok_och_lagg_till": "Sök och lägg till",
+    "sok_programnamn": "Sök programnamn eller programkod (t.ex. TST2Y)...",
+    "add_program": "Lägg till program",
+    "Programkod":"Programkod",
+    "Obligatoriska_kurser": "Obligatoriska kurser",
+    "Ämnesfördelning": "Ämnesfördelning (100 % av programmet):",
+    "Dölj": "Dölj info",
+    "Mer": "Mer info",
+    "go_to": "Gå till programsidan",
+    "Fördelning": "Fördelning per årskurs"
 
 
   },
@@ -75,7 +85,17 @@
     "Börja_om": "Start the election compass again",
     "Klar": "Finished",
     "Nästa_fråga": "Next question",
-    "Föregående": "Previous"
+    "Föregående": "Previous",
+    "sok_och_lagg_till": "Search and add",
+    "sok_programnamn": "Search programme name or code (e.g. TST2Y)...",
+    "add_program": "Add program",
+    "Programkod":"Programkod",
+    "Obligatoriska_kurser" : "Mandatory courses",
+    "Ämnesfördelning": "Subject disputation (100% of the programme)",
+    "Dölj": "Hide info",
+    "Mer": "More info",
+    "go_to":"Go to programme site",
+    "Fördelning": "Disputation per year"
 
   }
 }
