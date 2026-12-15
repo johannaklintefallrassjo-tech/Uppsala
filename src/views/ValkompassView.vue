@@ -38,9 +38,6 @@
         >
           Starta valkompassen ➜
         </button>  
-
-      
-        
       </div>
 
       <div class="questions-container"
@@ -122,6 +119,7 @@
     
 
     <div v-if="isFinished" id="results" class="results-layout">
+
       <!-- Vänster Sida -->
       <div class="results-left">
         <h2>Här är dina topp 5 matchningar</h2>
@@ -130,9 +128,13 @@
           :key="program.id"
           class="result-item"
         >
-          <h3>{{ idx + 1 }}. {{ program.name }}</h3>
-          <p>Matchning: {{ program.matchPercent }}% </p>
-        </div>
+        <h3>
+          <router-link :to=" '/program/'+program.id" class="program-link">
+            {{ idx + 1 }}. {{ program.name }}
+          </router-link>
+        </h3>
+        <p>Matchning: {{ program.matchPercent }}% </p>
+      </div>
 
         <button 
           class="btn-prev"
@@ -154,7 +156,11 @@
               Matchning {{ idx + 1 }}
             </span>
             
-            <h3>{{ program.name }}</h3>
+            <h3>
+              <router-link :to=" '/program/'+program.id" class="program-link">
+            {{ program.name }}
+              </router-link>
+            </h3>
             <p class="program-match">
               {{ program.matchPercent }}% matchning
             </p>
@@ -853,6 +859,18 @@ export default {
   color: var(--text-light);
 }
 
+.program-link {
+  display: inline-block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.program-link:hover {
+  text-decoration: underline;
+  transform: scale(1.04);
+}
 /* Vänster sida – rankade matchningar */
 .results-left {
   padding: 8px 20px;

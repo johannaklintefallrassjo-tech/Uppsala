@@ -8,6 +8,7 @@ import programImages from '../../server/data/program_images.json'
 import { ref } from 'vue'
 import translations from '@/data/translations.json'
 import ResponsiveNav from '@/components/ResponsiveNav.vue'
+import programDescriptions from '../../server/data/program_descriptions.json'
 
 const route = useRoute()
 
@@ -53,6 +54,14 @@ const searchResults = computed(() => {
     )
 })
 
+const programTypes = {
+    '2Y': 'Civilingenjör - 300hp',
+    '1Y': 'Högskoleingenjör - 180hp',
+    '1K': 'Kandidat - 180hp',
+    '2M': 'Master - 120hp',
+    '2N': 'Magister - 60hp'
+}
+
 </script>
 
 <style scoped>
@@ -64,17 +73,62 @@ const searchResults = computed(() => {
     font-size: 16px;
 }
 
+.program-type {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #9DB4A0;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 20px;
+    margin-bottom: 0px;
+}
+
 .program-image {
     width: 100%;
-    height: 66vh;
+    height: 55vh;
     object-fit: cover;
+    border-radius: 18px;
+    display: block;
+}
+
+.program-description {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #D1DCD2;
+    margin-top: 12px;
 }
 
 .program-page {
-    background-color: #161b20;
-    color: #F3F3F3;
+    background-color: #1E3A33;
+    color: #F3F3EB;
     min-height: 100vh;
     width: 100%;
+    display: flex;
+    align-items: flex-start;
+
+.leftview {
+    width: 50%;
+    padding: 30px;
+    box-sizing: border-box;
+    text-align: left;
+    font-family: "Times New Roman", serif;
+}
+
+.leftview h1 {
+    margin-top: 10px;
+    font-size: 38px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #F3F3EB;
+}
+
+.rightview {
+    width: 50%;
+    padding: 30px;
+    box-sizing: border-box;
+    text-align: left;
+}
 
 .nav-tools {
     display: flex;
@@ -134,20 +188,26 @@ const searchResults = computed(() => {
         </div>
     </ResponsiveNav>
     </header>
-    
+
     <div class="program-page">
         <div class="leftview">
             <img class="program-image":src="programImages[route.params.id]">
+
+            <p class="program-type">{{ programTypes[route.params.id.split('_')[0].slice(-2)]}}</p>
+
             <h1>{{ programNames[route.params.id]?.[0] }}</h1>
+
+            <p class="program-description">{{ programDescriptions[route.params.id]}}</p>
         </div>
+        
+        <div class="rightview">
+            <h2>Programkod: {{ route.params.id }}</h2>
 
-        <h2>Programkod: {{ route.params.id }}</h2>
-    
-        <h2>Ämesfördelning:</h2>
+            <h2>Ämesfördelning:</h2>
 
-        <div v-for="(count, subject) in subjectCounts" :key="subject">
-            <p>{{subject}}: {{count}} kurser</p>
+            <div v-for="(count, subject) in subjectCounts" :key="subject">
+                <p>{{subject}}: {{count}} kurser</p>
+            </div>
         </div>
     </div>
-
 </template>

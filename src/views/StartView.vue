@@ -54,7 +54,7 @@
 
             <router-link to="/jamfor" class="game-link">
             <h2>{{t.jamfor}}</h2>
-            <img src="/img/scale.png" style="width:200px;height:200px">
+            <img src="/img/vag.webp" style="width:200px;height:200px">
             <p>{{t.jamfor_description}}</p>
             </router-link>
         </div>
