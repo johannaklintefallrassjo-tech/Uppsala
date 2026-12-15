@@ -1,4 +1,5 @@
 <template>
+<div>
   <header>
     <div v-bind:class="['hamburger', {'close': !hideNav}]" 
          v-on:click="toggleNav">
@@ -37,7 +38,7 @@
 
 
 
-<p class="intro-text"; style=padding:150px>{{ t.welcomeText }}</p>
+<p class="intro-text" style=padding:150px>{{ t.welcomeText }}</p>
 
 
 <section id="games">
@@ -45,7 +46,9 @@
 
             <router-link to="/Valkompass" class="game-link">
             <h2>{{t.valkompass}}</h2>
-            <img src="/img/kompass.png" style="width:200px;height:200px">
+            <div class="figure-compass">
+            <div class="compass-needle"></div>
+            </div>  
             <p>{{t.valkompass_description}}</p>
             </router-link>
 
@@ -145,7 +148,9 @@
                         </div>
          </footer>
 
+</div>
 </template>
+
 
 <script>
 
@@ -297,8 +302,8 @@ computed: {
   }
   .logo {
     background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.71), rgba(255, 255, 255, 0.65)),
-    url("/img/uppsala.jpg");
+    linear-gradient(rgba(252, 254, 253, 0.55), rgb(253, 253, 253, 0.55)),
+    url("/img/Ångan.webp");
     background-size: cover;
   background-position: center;
   padding: 180px 200px;
@@ -325,7 +330,6 @@ computed: {
     display: none;
     color:#1B2A4A;
     width:1em;
-    display: flex;
     align-items: center;
     justify-content: left;
     padding:0.5rem;
@@ -421,7 +425,7 @@ gap: 30px;
   width: 300px;              /* Exakt samma storlek på alla 4 bildrutor */
   height: 300px;
   object-fit: contain;       /* Håller proportionerna utan att klippa bort delar av ikonerna */
-  margin: 15px 0;            /* Lika mycket luft över och under varje bild */
+  margin: 20px 0 35px 0;;            /* Lika mycket luft över och under varje bild */
 }
 
 .wrapper h2, .wrapper p {
@@ -446,6 +450,8 @@ gap: 30px;
   display: flex;
   align-items: center;
   padding: 0.3em 1em;
+  min-height: 150px;   
+  gap: 20px;
 }
 
 .search {
@@ -531,6 +537,44 @@ margin-left: auto;
 }
 .footer button:hover {
   text-decoration: underline;
+}
+
+.figure-compass {
+  position: relative;           /* Håller den inre cirkeln (::before) på plats */
+  aspect-ratio: 1 / 1;          /* Gör så att den blir rund och inte platt */
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  background-color: #1F3A33;
+  border-radius: 50%;
+  border: 5px solid #4E6558;
+  box-sizing: border-box;
+  width: clamp(100px, 13vw, 170px);
+  --rotation: 38deg;
+  animation-delay: 0s;
+  margin: 20px 0 35px 0;
+}
+
+/* Kompassens inre cirkel */
+.figure-compass::before {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border: 1.5px solid #799072;
+  border-radius: 50%;
+}
+
+/* Kompassnål */
+.compass-needle {
+  width: 24%;
+  height: 65%;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); /* Gör nålen spetsig/romboid */
+    transform: rotate(var(--rotation));
+  background: linear-gradient(
+    to bottom,
+    #F7F3EB 50%,
+    #799072 50%
+  );
 }
 
 </style>
