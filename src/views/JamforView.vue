@@ -1,4 +1,7 @@
 <template>
+  <div class="logo">
+    <h1>Jämför program</h1>
+  </div>
   <div class="jamfor-container">
     <h1>Jämför program</h1>
     <router-link to="/">← Tillbaka till start</router-link>
@@ -478,6 +481,33 @@ export default {
 </script>
 
 <style scoped>
+.logo {
+  background-image:
+    linear-gradient(rgba(252, 254, 253, 0.55), rgba(253, 253, 253, 0.55)),
+    url("https://ergo.nu/sites/default/files/styles/article_big_image/public/2021-12/hus%2010.jpg?itok=tT9pNXko");
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  padding: 140px 24px;
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  text-transform: uppercase;
+  font-family: 'Libre Caslon Display', serif;
+  letter-spacing: 0.25em;
+  font-size: 2.5rem;
+  color: #1F3A33;
+}
+
+.logo h1 {
+  margin: 0;
+  font-size: inherit;
+}
+
 .jamfor-container {
   max-width: 1200px;
   margin: 0 auto;
