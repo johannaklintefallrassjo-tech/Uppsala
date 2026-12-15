@@ -37,7 +37,7 @@
 
 
 
-<p style=padding:150px>{{ t.welcomeText }}</p>
+<p class="intro-text"; style=padding:150px>{{ t.welcomeText }}</p>
 
 
 <section id="games">
@@ -285,13 +285,13 @@ computed: {
 
 <style>
 .body, #app {
-  background-color: #DFD3C3; 
+  background-color: #1F3A33; 
 }
 </style>
 
 <style scoped>
   header {
-    background-color: #DFD3C3;
+    background-color: #1F3A33;
     width: 100%;
 
   }
@@ -312,7 +312,7 @@ computed: {
     text-transform: uppercase;
     letter-spacing: 0.25em;
     font-size: 2.5rem;
-    color: #1B2A4A;
+    color: #1F3A33;
   }
 
   
@@ -370,21 +370,22 @@ grid-template-columns: repeat(3, 1fr);
 .table-column {
   flex: 1;
   text-align: left;        /* Vänsterställer texten snyggt i varje kolumn */
-  border: 3px solid ;     
   padding: 30px;              /* Luft mellan ramen och texten */
-  background-color: #DFD3C3;  /* Svag bakgrundsfärg så rutan lyfts fram */
+  background-color: #9AB099;  /* Svag bakgrundsfärg så rutan lyfts fram */
     padding: 30px;
+    border-radius: 30px
 
 }
 
 h1, h3, th, td {
-  color: #990000;
+  color: #1F3A33;
     padding: 10px;
 
 }
 
 .intro-text {
   padding: 100px;
+  color: #9AB099
   
 }
 
@@ -410,7 +411,7 @@ gap: 30px;
   text-align: center;
   padding: 20px;           /* Luft på sidorna inuti varje fjärdedel så texten inte krockar */
   box-sizing: border-box;
-  background-color: #1B2A4A;
+  background-color: #799072;
   aspect-ratio: 1 / 1;
   border-radius: 70px;
 
@@ -425,7 +426,7 @@ gap: 30px;
 
 .wrapper h2, .wrapper p {
   margin: 0;
-  color: #DFD3C3;
+  color: #1F3A33;
 }
 
 .game-link {
@@ -452,7 +453,7 @@ margin-left: auto;
   display: flex;
   align-items: center;
   gap: 0.4em;
-  color: #DFD3C3;
+  color: #1F3A33;
   }
 
   .search-box {
@@ -469,7 +470,7 @@ margin-left: auto;
   top: 100%;
   right: 0;
   width: 300px;
-  background: #DFD3C3;
+  background: #9AB099;
   list-style: none;
   padding: 0;
   margin: 4px 0 0 0;
@@ -479,7 +480,7 @@ margin-left: auto;
 .dropdown li a {
   display: block;
   padding: 8px;
-  color: #1B2A4A;
+  color: #1F3A33;
   text-decoration: none;
 }
 
@@ -490,6 +491,7 @@ margin-left: auto;
 .clickable-header {
   cursor: pointer;
   user-select: none;
+  color: #1F3A33;
 }
 
 .table-column td a {
@@ -506,9 +508,9 @@ margin-left: auto;
      display: grid;
      grid-gap: 10px;
      grid-template-columns: 33% 33% 33%;
-     background-color: #1B2A4A;
+     background-color: #799072;
      padding: 50px;
-     color:#DFD3C3
+     color:#1F3A33
 
  }
 
@@ -522,7 +524,7 @@ margin-left: auto;
  .footer button {
   background: none;
   border: none;
-  color: #DFD3C3;
+  color: #1F3A33;
   padding: 0;       
   font-size: 16px;    
   cursor: pointer;    
