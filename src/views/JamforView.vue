@@ -1,153 +1,173 @@
+Här är hela **`src/views/JamforView.vue`** uppdaterad med samma gröna färgpalett (`--green-1` till `--green-9`), typsnitt (`DM Sans` + `Libre Caslon Display`) och knappar som i `ValkompassView.vue`:
+
+* **Tillbaka-knapp uppe till vänster (`.btn-back-home`):** Fast positionerad i övre vänstra hörnet med `border-radius: 10px` och mörkgrön bakgrund precis som i valkompassen.
+* **Primärknapp (`Lägg till program`):** Samma stil som `.btn-next` / `.btn-start` (`--green-9` bakgrund, mörkgrön text `--green-1`, rundade hörn `10px`, lyft vid hover).
+* **Sekundärknappar (`Ta bort ✕` och `Mer info ▼`):** Samma stil som `.btn-prev` / `.btn-important` (`--green-2` bakgrund, kantlinje `--green-6`, ljus text `--text-light`, `border-radius: 10px`).
+* **Bannern (`.logo`):** Ligger korrekt placerad högst upp över hela skärmbredden med `rgba` och responsiv padding.
+
+### Komplett kod för `src/views/JamforView.vue`
+
+```vue
 <template>
-  <div class="logo">
-    <h1>Jämför program</h1>
-  </div>
-  <div class="jamfor-container">
-    <h1>Jämför program</h1>
-    <router-link to="/">← Tillbaka till start</router-link>
-    <hr />
+  <div class="jamfor-page">
+    <!-- Diskret tillbaka-knapp (samma som i ValkompassView) -->
+    <router-link to="/" class="btn-back-home">
+      ← Tillbaka
+    </router-link>
 
-    <!-- Sökfält + separat Lägg till-knapp -->
-    <div class="selector-box">
-      <label for="program-search">Sök och lägg till program att jämföra:</label>
-      <div class="search-row">
-        <div class="search-box">
-          <img src="/img/search.webp" alt="Sök" style="width: 20px; height: 20px" />
-          <input
-            id="program-search"
-            type="text"
-            v-model="searchQuery"
-            @input="onSearchInput"
-            @keyup.enter="addProgram"
-            placeholder="Sök programnamn eller programkod (t.ex. TST2Y)..."
-          />
-          <button v-if="searchQuery !== ''" class="clear-search" @click="clearSelection">✕</button>
-
-          <ul v-if="showDropdown && searchQuery.trim() !== ''" class="dropdown">
-            <li
-              v-for="item in filteredPrograms"
-              :key="item.code"
-              @click="selectProgram(item)"
-              :class="{ disabled: comparedCodes.includes(item.code) }"
-            >
-              <span>{{ item.name }} ({{ item.code }})</span>
-              <span v-if="comparedCodes.includes(item.code)" class="added-tag">✓ Vald</span>
-            </li>
-            <li v-if="filteredPrograms.length === 0" class="no-results">
-              Inga program matchade "{{ searchQuery }}"
-            </li>
-          </ul>
-        </div>
-
-        <button
-          class="add-btn"
-          @click="addProgram"
-          :disabled="!selectedCode || comparedCodes.includes(selectedCode)"
-        >
-          Lägg till program
-        </button>
-      </div>
+    <!-- Toppbanner med bakgrundsbild -->
+    <div class="logo">
+      <h1>Jämför program</h1>
     </div>
 
-    <!-- Jämförelsekort sida vid sida -->
-    <div v-if="comparedCodes.length > 0" class="compare-grid">
-      <div v-for="code in comparedCodes" :key="code" class="program-card">
-        <div class="card-header">
-          <h2>{{ programNamesSv[code]?.[0] }}</h2>
-          <button class="remove-btn" @click="removeProgram(code)">Ta bort ✕</button>
-        </div>
-        <p><strong>Programkod:</strong> {{ code }}</p>
-        <p><strong>Obligatoriska kurser:</strong> {{ getProgramData(code).mandatoryCourseCount }} st</p>
+    <div class="jamfor-container">
+      <!-- Sökfält + separat Lägg till-knapp -->
+      <div class="selector-box">
+        <label for="program-search">Sök och lägg till program att jämföra:</label>
+        <div class="search-row">
+          <div class="search-box">
+            <img src="/img/search.webp" alt="Sök" style="width: 20px; height: 20px" />
+            <input
+              id="program-search"
+              type="text"
+              v-model="searchQuery"
+              @input="onSearchInput"
+              @keyup.enter="addProgram"
+              placeholder="Sök programnamn eller programkod (t.ex. TST2Y)..."
+            />
+            <button v-if="searchQuery !== ''" class="clear-search" @click="clearSelection">✕</button>
 
-        <h3>Ämnesfördelning (100 % av programmet):</h3>
-        <div v-if="getProgramData(code).summaryItems.length > 0" class="stacked-chart-wrapper">
-          <!-- En enda vertikal staplad pelare för hela programmet -->
-          <div class="vertical-bar">
-            <div
-              v-for="item in getProgramData(code).summaryItems"
-              :key="item.subject"
-              class="bar-segment"
-              :style="{
-                height: item.percent + '%',
-                backgroundColor: item.color
-              }"
-              :title="`${item.subject}: ${item.percent} %`"
-            ></div>
+            <ul v-if="showDropdown && searchQuery.trim() !== ''" class="dropdown">
+              <li
+                v-for="item in filteredPrograms"
+                :key="item.code"
+                @click="selectProgram(item)"
+                :class="{ disabled: comparedCodes.includes(item.code) }"
+              >
+                <span>{{ item.name }} ({{ item.code }})</span>
+                <span v-if="comparedCodes.includes(item.code)" class="added-tag">✓ Vald</span>
+              </li>
+              <li v-if="filteredPrograms.length === 0" class="no-results">
+                Inga program matchade "{{ searchQuery }}"
+              </li>
+            </ul>
           </div>
 
-          <!-- Teckenförklaring bredvid färgerna -->
-          <ul class="legend-list">
-            <li
-              v-for="item in getProgramData(code).summaryItems"
-              :key="item.subject"
-              class="legend-item"
-            >
-              <span
-                class="color-swatch"
-                :style="{ backgroundColor: item.color }"
-              ></span>
-              <span :class="['subject-name', { 'special-text': item.isSpecial }]">
-                {{ item.subject }}
-              </span>
-              <strong class="subject-percent">{{ item.percent }} %</strong>
-            </li>
-          </ul>
-        </div>
-        <p v-else>Inga kurser hittades för denna programkod.</p>
-
-        <!-- Knapp för årskursfördjupning -->
-        <div class="more-info-actions">
-          <button class="more-info-btn" @click="toggleDetails(code)">
-            {{ expandedCodes[code] ? 'Dölj info ▲' : 'Mer info ▼' }}
+          <button
+            class="btn-next"
+            @click="addProgram"
+            :disabled="!selectedCode || comparedCodes.includes(selectedCode)"
+          >
+            Lägg till program
           </button>
         </div>
+      </div>
 
-        <!-- Fördjupning: Stapeldiagram per årskurs -->
-        <div v-if="expandedCodes[code]" class="year-breakdown-section">
-          <h4>Fördelning per årskurs:</h4>
-          <div class="years-chart-row">
-            <div
-              v-for="yearData in getProgramData(code).years"
-              :key="yearData.year"
-              class="year-column"
-            >
-              <div class="vertical-bar year-bar">
-                <div
-                  v-for="seg in yearData.items"
-                  :key="seg.subject"
-                  class="bar-segment"
-                  :style="{
-                    height: seg.percent + '%',
-                    backgroundColor: seg.color
-                  }"
-                  :title="`Åk ${yearData.year} – ${seg.subject}: ${seg.percent} %`"
-                ></div>
-              </div>
-              <span class="year-label">Åk {{ yearData.year }}</span>
+      <!-- Jämförelsekort sida vid sida -->
+      <div v-if="comparedCodes.length > 0" class="compare-grid">
+        <div v-for="code in comparedCodes" :key="code" class="program-card">
+          <div class="card-header">
+            <h2>{{ programNamesSv[code]?.[0] }}</h2>
+            <button class="btn-prev btn-remove" @click="removeProgram(code)">Ta bort ✕</button>
+          </div>
+          <p><strong>Programkod:</strong> {{ code }}</p>
+          <p><strong>Obligatoriska kurser:</strong> {{ getProgramData(code).mandatoryCourseCount }} st</p>
+
+          <h3>Ämnesfördelning (100 % av programmet):</h3>
+          <div v-if="getProgramData(code).summaryItems.length > 0" class="stacked-chart-wrapper">
+            <!-- En enda vertikal staplad pelare för hela programmet -->
+            <div class="vertical-bar">
+              <div
+                v-for="item in getProgramData(code).summaryItems"
+                :key="item.subject"
+                class="bar-segment"
+                :style="{
+                  height: item.percent + '%',
+                  backgroundColor: item.color
+                }"
+                :title="`${item.subject}: ${item.percent} %`"
+              ></div>
             </div>
+
+            <!-- Teckenförklaring bredvid färgerna -->
+            <ul class="legend-list">
+              <li
+                v-for="item in getProgramData(code).summaryItems"
+                :key="item.subject"
+                class="legend-item"
+              >
+                <span
+                  class="color-swatch"
+                  :style="{ backgroundColor: item.color }"
+                ></span>
+                <span :class="['subject-name', { 'special-text': item.isSpecial }]">
+                  {{ item.subject }}
+                </span>
+                <strong class="subject-percent">{{ item.percent }} %</strong>
+              </li>
+            </ul>
+          </div>
+          <p v-else>Inga kurser hittades för denna programkod.</p>
+
+          <!-- Knapp för årskursfördjupning -->
+          <div class="more-info-actions">
+            <button
+              :class="['btn-prev', 'btn-more-info', { active: expandedCodes[code] }]"
+              @click="toggleDetails(code)"
+            >
+              {{ expandedCodes[code] ? 'Dölj info ▲' : 'Mer info ▼' }}
+            </button>
           </div>
 
-          <!-- Teckenförklaring för samtliga ämnen i årskurserna -->
-          <ul class="legend-list year-legend">
-            <li
-              v-for="subj in getProgramData(code).allLegendSubjects"
-              :key="subj.subject"
-              class="legend-item"
-            >
-              <span
-                class="color-swatch"
-                :style="{ backgroundColor: subj.color }"
-              ></span>
-              <span :class="['subject-name', { 'special-text': subj.isSpecial }]">
-                {{ subj.subject }}
-              </span>
-            </li>
-          </ul>
+          <!-- Fördjupning: Stapeldiagram per årskurs -->
+          <div v-if="expandedCodes[code]" class="year-breakdown-section">
+            <h4>Fördelning per årskurs:</h4>
+            <div class="years-chart-row">
+              <div
+                v-for="yearData in getProgramData(code).years"
+                :key="yearData.year"
+                class="year-column"
+              >
+                <div class="vertical-bar year-bar">
+                  <div
+                    v-for="seg in yearData.items"
+                    :key="seg.subject"
+                    class="bar-segment"
+                    :style="{
+                      height: seg.percent + '%',
+                      backgroundColor: seg.color
+                    }"
+                    :title="`Åk ${yearData.year} – ${seg.subject}: ${seg.percent} %`"
+                  ></div>
+                </div>
+                <span class="year-label">Åk {{ yearData.year }}</span>
+              </div>
+            </div>
+
+            <!-- Teckenförklaring för samtliga ämnen i årskurserna -->
+            <ul class="legend-list year-legend">
+              <li
+                v-for="subj in getProgramData(code).allLegendSubjects"
+                :key="subj.subject"
+                class="legend-item"
+              >
+                <span
+                  class="color-swatch"
+                  :style="{ backgroundColor: subj.color }"
+                ></span>
+                <span :class="['subject-name', { 'special-text': subj.isSpecial }]">
+                  {{ subj.subject }}
+                </span>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
-    </div>
 
-    <p v-else>Sök efter ett program ovan och klicka på "Lägg till program" för att börja jämföra.</p>
+      <p v-else class="empty-hint">
+        Sök efter ett program ovan och klicka på "Lägg till program" för att börja jämföra.
+      </p>
+    </div>
   </div>
 </template>
 
@@ -163,23 +183,33 @@ const SUBJECT_PALETTE = [
   '#00838f', // Petrol / turkos
   '#c2185b', // Cerise
   '#4e342e', // Mörkbrun
-  '#5c6bc0', // Indigo
-  '#7cb342', // Olivgrön
+  '#3949ab', // Indigo
+  '#689f38', // Olivgrön
   '#ef6c00', // Brandorange
   '#00695c', // Mörk teal
-  '#8d6e63'  // Varm mullvad
+  '#ad1457', // Vinröd / magenta
+  '#1565c0', // Klarblå
+  '#558b2f', // Mossgrön
+  '#8e24aa', // Ametist
+  '#0097a7', // Cyanblå
+  '#d84315', // Terrakotta
+  '#283593', // Midnattsblå
+  '#37474f', // Skiffergrå
+  '#9e9d24', // Senapsgrön
+  '#4527a0', // Djuplila
+  '#0277bd', // Havsblå
+  '#2e4053', // Mörk skiffer
+  '#a93226'  // Tegelröd
 ]
 
 const PROFILE_COLOR = '#e0a800'  // Gyllengul för Profilering
 const ELECTIVE_COLOR = '#b0b5bc' // Ljusgrå för Valbart
 
-// För program där JSON-datan saknar "profile"-taggar på kurserna kan andelen
-// Profilering av det icke-obligatoriska utrymmet per årskurs anges här (0.0 – 1.0)
 const PROGRAM_PROFILE_RATIO_OVERRIDES = {
   TST2Y: {
-    3: 0.65, // Åk 3: kandidat-/profileringsval + valbara kurser
-    4: 0.75, // Åk 4: inriktningsprofilering + valbart
-    5: 0.50  // Åk 5: masterprofilering + valbart (exjobb 30 hp är obligatoriskt)
+    3: 0.65,
+    4: 0.75,
+    5: 0.50
   }
 }
 
@@ -193,7 +223,8 @@ export default {
       selectedCode: '',
       showDropdown: false,
       comparedCodes: [],
-      expandedCodes: {}
+      expandedCodes: {},
+      subjectColorMap: {}
     }
   },
   computed: {
@@ -242,16 +273,28 @@ export default {
     toggleDetails(code) {
       this.expandedCodes[code] = !this.expandedCodes[code]
     },
-    getSubjectColor(subjectName, index = 0) {
+    getSubjectColor(subjectName) {
       if (subjectName === 'Profilering') return PROFILE_COLOR
       if (subjectName === 'Valbart') return ELECTIVE_COLOR
 
-      let hash = 0
-      for (let i = 0; i < subjectName.length; i++) {
-        hash = subjectName.charCodeAt(i) + ((hash << 5) - hash)
+      // Återanvänd redan tilldelad färg om ämnet redan sett tidigare
+      if (this.subjectColorMap[subjectName]) {
+        return this.subjectColorMap[subjectName]
       }
-      const paletteIndex = Math.abs(hash) % SUBJECT_PALETTE.length
-      return SUBJECT_PALETTE[paletteIndex] || SUBJECT_PALETTE[index % SUBJECT_PALETTE.length]
+
+      const usedCount = Object.keys(this.subjectColorMap).length
+      let color
+
+      if (usedCount < SUBJECT_PALETTE.length) {
+        color = SUBJECT_PALETTE[usedCount]
+      } else {
+        // Fallback med gyllene vinkeln om fler än 24 unika ämnen visas samtidigt
+        const hue = Math.round((usedCount * 137.508) % 360)
+        color = `hsl(${hue}, 65%, 38%)`
+      }
+
+      this.subjectColorMap[subjectName] = color
+      return color
     },
     normalizeSubject(rawField) {
       if (!rawField) return 'Övrigt'
@@ -344,7 +387,6 @@ export default {
             })
           }
         } else {
-          // Icke-obligatorisk kurs: kolla efter profile, specialization, recommended eller underprogramkod
           const hasProfile = allPeriods.some(
             p =>
               Boolean(p.profile) ||
@@ -481,6 +523,60 @@ export default {
 </script>
 
 <style scoped>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Display&display=swap');
+
+.jamfor-page {
+  --green-1: #1F3A33;
+  --green-2: #394C45;
+  --green-3: #475849;
+  --green-4: #4E6558;
+  --green-5: #697058;
+  --green-6: #76886B;
+  --green-7: #799072;
+  --green-8: #6E886B;
+  --green-9: #9AB099;
+
+  --text-light: #F7F3EB;
+  --text-muted: #DCE5D8;
+  --text-dark: #101B16;
+
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-dark);
+}
+
+/* Diskret tillbaka-knapp – identisk med ValkompassView */
+.btn-back-home {
+  position: fixed;
+  top: 24px;
+  left: 30px;
+  z-index: 110;
+
+  display: inline-flex;
+  align-items: center;
+
+  padding: 8px 16px;
+  border: 1px solid var(--green-6);
+  border-radius: 10px;
+
+  background-color: var(--green-2);
+  color: var(--text-light);
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition: all 0.2s ease;
+}
+
+.btn-back-home:hover {
+  background-color: var(--green-4);
+  border-color: var(--green-9);
+  text-decoration: none;
+}
+
+/* Toppbanner */
 .logo {
   background-image:
     linear-gradient(rgba(252, 254, 253, 0.55), rgba(253, 253, 253, 0.55)),
@@ -499,19 +595,20 @@ export default {
   text-transform: uppercase;
   font-family: 'Libre Caslon Display', serif;
   letter-spacing: 0.25em;
-  font-size: 2.5rem;
-  color: #1F3A33;
+  font-size: 3rem;
+  color: var(--green-1);
 }
 
 .logo h1 {
   margin: 0;
   font-size: inherit;
+  font-weight: 700;
 }
 
 .jamfor-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 24px 20px 48px;
 }
 
 .selector-box {
@@ -520,15 +617,16 @@ export default {
 
 .selector-box > label {
   display: block;
-  font-weight: bold;
+  font-weight: 600;
   margin-bottom: 8px;
+  color: var(--green-1);
 }
 
 .search-row {
   display: flex;
   align-items: stretch;
-  gap: 10px;
-  max-width: 660px;
+  gap: 12px;
+  max-width: 680px;
 }
 
 .search-box {
@@ -537,37 +635,87 @@ export default {
   align-items: center;
   gap: 8px;
   flex: 1;
-  border: 2px solid #990000;
-  padding: 8px 12px;
+  border: 1.5px solid var(--green-6);
+  border-radius: 10px;
+  padding: 8px 14px;
   background: white;
+}
+
+.search-box:focus-within {
+  border-color: var(--green-1);
 }
 
 .search-box input {
   border: none;
   outline: none;
   width: 100%;
-  font-size: 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
 }
 
-.add-btn {
-  background-color: #990000;
-  color: white;
-  border: 2px solid #990000;
-  padding: 0 18px;
-  font-size: 1rem;
-  font-weight: bold;
+/* Primärknapp (Lägg till program) – identisk stil med .btn-next i ValkompassView */
+.btn-next {
+  padding: 12px 26px;
+  background-color: var(--green-9);
+  border: none;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--green-1);
   cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.btn-next:hover:not(:disabled) {
+  background-color: var(--green-7);
+  color: var(--text-dark);
+  transform: translateY(-2px);
+}
+
+.btn-next:disabled {
+  background-color: var(--green-2);
+  color: var(--green-9);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Sekundärknappar (Ta bort & Mer info) – identisk stil med .btn-prev i ValkompassView */
+.btn-prev {
+  padding: 10px 18px;
+  background-color: var(--green-2);
+  border: 1.5px solid var(--green-6);
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-prev:hover:not(:disabled) {
+  background-color: var(--green-4);
+  border-color: var(--green-9);
+}
+
+.btn-remove {
+  padding: 7px 14px;
+  font-size: 0.8rem;
   white-space: nowrap;
 }
 
-.add-btn:hover:not(:disabled) {
-  background-color: #7a0000;
+.btn-more-info {
+  width: 100%;
+  padding: 12px 22px;
+  font-size: 0.95rem;
 }
 
-.add-btn:disabled {
-  background-color: #ccc;
-  border-color: #ccc;
-  cursor: not-allowed;
+.btn-more-info.active {
+  background-color: var(--green-9);
+  border-color: var(--green-6);
+  color: var(--green-1);
 }
 
 .clear-search {
@@ -580,33 +728,38 @@ export default {
 
 .dropdown {
   position: absolute;
-  top: 100%;
-  left: -2px;
-  right: -2px;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
   max-height: 280px;
   overflow-y: auto;
   background: white;
-  border: 2px solid #990000;
-  border-top: none;
+  border: 1.5px solid var(--green-6);
+  border-radius: 10px;
   list-style: none;
   padding: 0;
   margin: 0;
   z-index: 100;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
 .dropdown li {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 12px;
-  color: black;
+  padding: 10px 14px;
+  color: var(--text-dark);
   cursor: pointer;
   border-bottom: 1px solid #eee;
 }
 
+.dropdown li:last-child {
+  border-bottom: none;
+}
+
 .dropdown li:hover:not(.disabled):not(.no-results) {
-  background-color: #f9ecec;
-  color: #990000;
+  background-color: #eef3ee;
+  color: var(--green-1);
 }
 
 .dropdown li.disabled {
@@ -622,21 +775,22 @@ export default {
 
 .added-tag {
   font-size: 0.85rem;
-  color: #990000;
-  font-weight: bold;
+  color: var(--green-1);
+  font-weight: 700;
 }
 
 .compare-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
   gap: 20px;
-  margin-top: 20px;
+  margin-top: 24px;
   align-items: start;
 }
 
 .program-card {
-  border: 2px solid #990000;
-  padding: 20px;
+  border: 1.5px solid var(--green-6);
+  border-radius: 16px;
+  padding: 22px;
   background-color: white;
 }
 
@@ -648,14 +802,11 @@ export default {
 }
 
 .card-header h2 {
-  color: #990000;
+  font-family: 'Libre Caslon Display', serif;
+  font-weight: 400;
+  color: var(--green-1);
   margin-top: 0;
-  font-size: 1.3rem;
-}
-
-.remove-btn {
-  cursor: pointer;
-  white-space: nowrap;
+  font-size: 1.45rem;
 }
 
 /* Vertikal staplad pelare + teckenförklaring */
@@ -734,23 +885,6 @@ export default {
   border-top: 1px solid #eee;
 }
 
-.more-info-btn {
-  width: 100%;
-  background-color: white;
-  color: #990000;
-  border: 2px solid #990000;
-  padding: 8px 14px;
-  font-size: 0.95rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-.more-info-btn:hover {
-  background-color: #990000;
-  color: white;
-}
-
 .year-breakdown-section {
   margin-top: 16px;
   padding-top: 12px;
@@ -759,7 +893,7 @@ export default {
 
 .year-breakdown-section h4 {
   margin: 0 0 12px 0;
-  color: #333;
+  color: var(--green-1);
 }
 
 .years-chart-row {
@@ -767,9 +901,9 @@ export default {
   justify-content: space-around;
   align-items: flex-end;
   gap: 12px;
-  padding: 10px 4px;
-  background-color: #fafafa;
-  border-radius: 6px;
+  padding: 12px 4px;
+  background-color: #f6f8f6;
+  border-radius: 10px;
 }
 
 .year-column {
@@ -785,9 +919,9 @@ export default {
 }
 
 .year-label {
-  font-weight: bold;
+  font-weight: 700;
   font-size: 0.85rem;
-  color: #333;
+  color: var(--green-1);
 }
 
 .year-legend {
@@ -795,5 +929,10 @@ export default {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 6px 12px;
+}
+
+.empty-hint {
+  color: var(--green-9);
+  margin-top: 24px;
 }
 </style>
