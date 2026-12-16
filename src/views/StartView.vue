@@ -63,7 +63,7 @@
           </section>
 
 
-    <p class="intro-text" style="font-family: 'Libre Caslon Display', serif;">Nedan kan du se alla program</p>
+    <p class="intro-text" style="font-family: 'Libre Caslon Display', serif;">{{t.alla_program}}</p>
 
           <div class="tables-container">
     <div class="table-column">

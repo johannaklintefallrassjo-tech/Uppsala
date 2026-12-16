@@ -45,7 +45,8 @@
     "Dölj": "Dölj info",
     "Mer": "Mer info",
     "go_to": "Gå till programsidan",
-    "Fördelning": "Fördelning per årskurs"
+    "Fördelning": "Fördelning per årskurs",
+    "alla_program": "Nedan kan du se alla program som finns vid Teknisk-Naturvetenskapliga Fakulteten."
 
 
   },
@@ -95,7 +96,7 @@
     "Dölj": "Hide info",
     "Mer": "More info",
     "go_to":"Go to programme site",
-    "Fördelning": "Disputation per year"
-
+    "Fördelning": "Disputation per year",
+    "alla_program": "Below you can see all programs that are available at the Faculty of Science and Technology."
   }
 }
