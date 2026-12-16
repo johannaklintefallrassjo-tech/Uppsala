@@ -12,18 +12,18 @@ Här är hela **`src/views/JamforView.vue`** uppdaterad med samma gröna färgpa
   <div class="jamfor-page">
     <!-- Diskret tillbaka-knapp (samma som i ValkompassView) -->
     <router-link to="/" class="btn-back-home">
-      ← Tillbaka
+      ← {{t.Tillbaka}}
     </router-link>
 
     <!-- Toppbanner med bakgrundsbild -->
     <div class="logo">
-      <h1>Jämför program</h1>
+      <h1>{{t.jamfor}}</h1>
     </div>
 
     <div class="jamfor-container">
       <!-- Sökfält + separat Lägg till-knapp -->
       <div class="selector-box">
-        <label for="program-search">Sök och lägg till program att jämföra:</label>
+        <label for="program-search">{{t.sok_och_lagg_till}}</label>
         <div class="search-row">
           <div class="search-box">
             <img src="/img/search.webp" alt="Sök" style="width: 20px; height: 20px" />
@@ -33,7 +33,7 @@ Här är hela **`src/views/JamforView.vue`** uppdaterad med samma gröna färgpa
               v-model="searchQuery"
               @input="onSearchInput"
               @keyup.enter="addProgram"
-              placeholder="Sök programnamn eller programkod (t.ex. TST2Y)..."
+              :placeholder="t.sok_programnamn"
             />
             <button v-if="searchQuery !== ''" class="clear-search" @click="clearSelection">✕</button>
 
@@ -58,7 +58,7 @@ Här är hela **`src/views/JamforView.vue`** uppdaterad med samma gröna färgpa
             @click="addProgram"
             :disabled="!selectedCode || comparedCodes.includes(selectedCode)"
           >
-            Lägg till program
+            {{t.add_program}}
           </button>
         </div>
       </div>
@@ -67,13 +67,13 @@ Här är hela **`src/views/JamforView.vue`** uppdaterad med samma gröna färgpa
       <div v-if="comparedCodes.length > 0" class="compare-grid">
         <div v-for="code in comparedCodes" :key="code" class="program-card">
           <div class="card-header">
-            <h2>{{ programNamesSv[code]?.[0] }}</h2>
-            <button class="btn-prev btn-remove" @click="removeProgram(code)">Ta bort ✕</button>
+<h2>{{ language === 'en' ? programNamesEn[code]?.[0] : programNamesSv[code]?.[0] }}</h2>
+ <button class="btn-prev btn-remove" @click="removeProgram(code)">{{t.Ta_bort}} ✕</button>
           </div>
-          <p><strong>Programkod:</strong> {{ code }}</p>
-          <p><strong>Obligatoriska kurser:</strong> {{ getProgramData(code).mandatoryCourseCount }} st</p>
+          <p><strong>{{t.Programkod}}</strong> {{ code }}</p>
+          <p><strong>{{t.Obligatoriska_kurser}}</strong> {{ getProgramData(code).mandatoryCourseCount }} st</p>
 
-          <h3>Ämnesfördelning (100 % av programmet):</h3>
+          <h3>{{t.Ämnesfördelning}}</h3>
           <div v-if="getProgramData(code).summaryItems.length > 0" class="stacked-chart-wrapper">
             <!-- En enda vertikal staplad pelare för hela programmet -->
             <div class="vertical-bar">
@@ -85,7 +85,6 @@ Här är hela **`src/views/JamforView.vue`** uppdaterad med samma gröna färgpa
                   height: item.percent + '%',
                   backgroundColor: item.color
                 }"
-                :title="`${item.subject}: ${item.percent} %`"
               ></div>
             </div>
 
@@ -101,7 +100,7 @@ Här är hela **`src/views/JamforView.vue`** uppdaterad med samma gröna färgpa
                   :style="{ backgroundColor: item.color }"
                 ></span>
                 <span :class="['subject-name', { 'special-text': item.isSpecial }]">
-                  {{ item.subject }}
+{{ t.subjects?.[item.subject] || item.subject }}
                 </span>
                 <strong class="subject-percent">{{ item.percent }} %</strong>
               </li>
@@ -115,17 +114,17 @@ Här är hela **`src/views/JamforView.vue`** uppdaterad med samma gröna färgpa
               :class="['btn-prev', 'btn-more-info', { active: expandedCodes[code] }]"
               @click="toggleDetails(code)"
             >
-              {{ expandedCodes[code] ? 'Dölj info ▲' : 'Mer info ▼' }}
+              {{ expandedCodes[code] ? t.Dölj + '▲' : t.Mer +'▼' }}
             </button>
 
             <router-link :to="'/program/' + code" class="btn-next btn-program-link">
-            Gå till programsidan ➜
+            {{t.go_to}} ➜
           </router-link>
           </div>
 
           <!-- Fördjupning: Stapeldiagram per årskurs -->
           <div v-if="expandedCodes[code]" class="year-breakdown-section">
-            <h4>Fördelning per årskurs:</h4>
+            <h4>{{t.Fördelning}}:</h4>
             <div class="years-chart-row">
               <div
                 v-for="yearData in getProgramData(code).years"
@@ -172,12 +171,22 @@ Här är hela **`src/views/JamforView.vue`** uppdaterad med samma gröna färgpa
         Sök efter ett program ovan och klicka på "Lägg till program" för att börja jämföra.
       </p>
     </div>
+
+  <img
+  @click="toggleLanguage"
+  :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
+  :alt="t.flagAlt"
+  class="language_flag"
+/>
   </div>
 </template>
 
 <script>
 import allStudieplaner from '../../server/data/all_studieplaner.json'
 import programNamesSv from '../../server/data/program_names_sv.json'
+import programNamesEn from '../../server/data/program_names_en.json'
+import translations from '@/data/translations.json'
+
 
 const SUBJECT_PALETTE = [
   '#990000', // UU-röd
@@ -221,7 +230,9 @@ export default {
   name: 'JamforView',
   data() {
     return {
-      programNamesSv,
+      language: localStorage.getItem('language') || 'sv',      programNamesSv,
+       programNamesSv,
+      programNamesEn,
       allStudieplaner,
       searchQuery: '',
       selectedCode: '',
@@ -232,12 +243,15 @@ export default {
     }
   },
   computed: {
+     t() {
+      return translations[this.language] || {}
+       },
     filteredPrograms() {
       const sokord = this.searchQuery.toLowerCase().trim()
       if (!sokord) return []
 
-      return Object.entries(this.programNamesSv)
-        .map(([code, names]) => ({
+      const sourceNames = this.language === 'en' ? this.programNamesEn : this.programNamesSv
+      return Object.entries(sourceNames)        .map(([code, names]) => ({
           code,
           name: names[0]
         }))
@@ -249,6 +263,10 @@ export default {
     }
   },
   methods: {
+     toggleLanguage() {
+      this.language = this.language === 'sv' ? 'en' : 'sv'
+      localStorage.setItem('language', this.language)
+    },
     onSearchInput() {
       this.selectedCode = ''
       this.showDropdown = true
@@ -953,4 +971,22 @@ export default {
   color: var(--green-9);
   margin-top: 24px;
 }
+
+.language_flag {
+  position: fixed;
+  bottom: 24px;
+  left: 30px;
+  z-index: 9999;
+  width: 80px;
+  height: 60px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.language_flag:hover {
+  transform: scale(1.05);
+}
+
+
 </style>

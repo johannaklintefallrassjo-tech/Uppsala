@@ -1,9 +1,6 @@
 <template>
 <div class="start-page">
   <header>
-    <div v-bind:class="['hamburger', {'close': !hideNav}]" 
-         v-on:click="toggleNav">
-    </div>
     <div class="logo">
       <img src="/img/Uppsala_logo.png">
       {{ t.university }}
@@ -66,7 +63,7 @@
           </section>
 
 
-    <p class="intro-text" style="font-family: 'Libre Caslon Display', serif;">Nedan kan du se alla program</p>
+    <p class="intro-text" style="font-family: 'Libre Caslon Display', serif;">{{t.alla_program}}</p>
 
           <div class="tables-container">
     <div class="table-column">
@@ -362,19 +359,6 @@ computed: {
     margin-right: 0.5rem; 
     flex-shrink: 0;
   }
-  .hamburger {
-    display: none;
-    color:#1B2A4A;
-    width:1em;
-    align-items: center;
-    justify-content: left;
-    padding:0.5rem;
-    top:0;
-    left:0;
-    height: 2rem;
-    cursor: pointer;
-    font-size: 1.5rem;
-  }
 
 @media screen and (max-width:50em) {
   .logo {
@@ -382,8 +366,6 @@ computed: {
     align-items: center;
     justify-content: center;
   }
-  .hamburger::before {
-    content: "☰";
   }
   .close::before {
     content: "✕";
@@ -391,8 +373,6 @@ computed: {
   .hide {
     left:-12em;
   }
-}
-
 
 .tables-container {
   display: flex;

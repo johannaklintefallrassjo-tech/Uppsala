@@ -9,6 +9,8 @@ import { ref } from 'vue'
 import translations from '@/data/translations.json'
 import ResponsiveNav from '@/components/ResponsiveNav.vue'
 import programDescriptions from '../../server/data/program_descriptions.json'
+import JamforView from './JamforView.vue'
+import courseNames from '../../server/data/course_names_sv.json'
 
 const route = useRoute()
 
@@ -25,6 +27,16 @@ const subjectCounts = computed (() => {
     }
 
     return counts
+})
+
+const jamfor = {
+    ...JamforView.methods,
+    allStudieplaner,
+    programNamesSv: programNames
+}
+
+const programData = computed(() => {
+    return jamfor.getProgramData(route.params.id)
 })
 
 const language = ref('sv')
@@ -62,6 +74,32 @@ const programTypes = {
     '2N': 'Magister - 60hp'
 }
 
+const studyPlan = computed(() => {
+    const semesters = {}
+
+    for (const [code, course] of Object.entries(allStudieplaner)) {
+        for (const program of course.in_programs) {
+            if (program.program == route.params.id) {
+                for (const period of program['semester-period']) {
+                    const semester = period.semester
+
+                    if (!semesters[semester]) {
+                        semesters[semester] = [] 
+                    }
+
+                    semesters[semester].push({
+                        code: code,
+                        credits: course.credits,
+                        period: period.period
+                    })
+                }
+            }
+        }
+    }
+
+    return semesters
+})
+
 </script>
 
 <style scoped>
@@ -69,8 +107,8 @@ const programTypes = {
     width: 50%;
     text-align: left;
     margin-left: 20px;
-    margin-top: 30px;
     font-size: 16px;
+    margin: 0;
 }
 
 .program-type {
@@ -79,15 +117,14 @@ const programTypes = {
     color: #9DB4A0;
     letter-spacing: 2px;
     text-transform: uppercase;
-    margin-top: 20px;
-    margin-bottom: 0px;
+    margin: 0;
 }
 
 .program-image {
     width: 100%;
     height: 55vh;
     object-fit: cover;
-    border-radius: 18px;
+    border-radius: 10px;
     display: block;
 }
 
@@ -96,7 +133,7 @@ const programTypes = {
     font-size: 16px;
     line-height: 1.6;
     color: #D1DCD2;
-    margin-top: 12px;
+    margin: 0;
 }
 
 .program-page {
@@ -113,10 +150,14 @@ const programTypes = {
     box-sizing: border-box;
     text-align: left;
     font-family: "Times New Roman", serif;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
 .leftview h1 {
-    margin-top: 10px;
+    margin: 0;
     font-size: 38px;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -128,6 +169,14 @@ const programTypes = {
     padding: 30px;
     box-sizing: border-box;
     text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rightview h2 {
+    margin: 0;
+    margin-top: 0;
 }
 
 .nav-tools {
@@ -150,6 +199,63 @@ const programTypes = {
     width: 20px;
     height: 20px;
     margin: 0;
+}
+
+.stacked-chart-wrapper {
+    display: flex;
+    gap: 25px;
+    background-color: #394C46;
+    border: 1px solid #7B9075;
+    border-radius: 10px;
+    padding: 25px;
+    align-items: stretch;
+}
+
+.vertical-bar {
+    width: 70px;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.bar-segment {
+    width: 100%;
+}
+
+.legend-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.color-swatch {
+    width: 15px;
+    height: 15px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.legend-item strong {
+    margin-left: auto;
+}
+
+.rightview h2 {
+    font-family: "Arial", sans-serifserif;
+    font-size: 13px;
+    font-weight: normal;
+    color: #9DB4A0;
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
 }
 
@@ -201,13 +307,42 @@ const programTypes = {
         </div>
         
         <div class="rightview">
-            <h2>Programkod: {{ route.params.id }}</h2>
 
-            <h2>Ämesfördelning:</h2>
+            <h2>Ämnesfördelning</h2>
 
-            <div v-for="(count, subject) in subjectCounts" :key="subject">
-                <p>{{subject}}: {{count}} kurser</p>
-            </div>
+            <div class="stacked-chart-wrapper">
+
+                <div class="vertical-bar">
+                    <div
+                        v-for="item in programData.summaryItems"
+                        :key="item.subject"
+                        class="bar-segment"
+                        :style="{
+                            height: item.percent + '%',
+                            backgroundColor: item.color
+                        }"
+                    ></div>
+                </div>
+
+                <ul class="legend-list">
+                    <li
+                        v-for="item in programData.summaryItems"
+                        :key="item.subject"
+                        class="legend-item"
+                    >
+                        <span
+                            class="color-swatch"
+                            :style="{ backgroundColor: item.color }"
+                        ></span>
+
+                        <span>{{ item.subject }}</span>
+
+                        <strong>{{ item.percent }} %</strong>
+                    </li>
+                </ul>
+    
         </div>
+
     </div>
+</div>
 </template>
