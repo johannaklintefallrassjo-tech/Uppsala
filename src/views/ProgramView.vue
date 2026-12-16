@@ -30,9 +30,8 @@ const subjectCounts = computed (() => {
 })
 
 const jamfor = {
-    ...JamforView.methods,
-    allStudieplaner,
-    programNamesSv: programNames
+    ...JamforView.data(),
+    ...JamforView.methods
 }
 
 const programData = computed(() => {
@@ -81,12 +80,12 @@ const studyPlan = computed(() => {
         for (const program of course.in_programs) {
             if (program.program == route.params.id) {
                 for (const period of program['semester-period']) {
-                    const semester = period.semester
+                    const semester = Math.ceil(period.semester / 2)
 
                     if (!semesters[semester]) {
                         semesters[semester] = [] 
                     }
-
+                if (!semesters[semester].some(c => c.code === code)) {    
                     semesters[semester].push({
                         code: code,
                         credits: course.credits,
@@ -96,7 +95,7 @@ const studyPlan = computed(() => {
             }
         }
     }
-
+}
     return semesters
 })
 
@@ -143,6 +142,7 @@ const studyPlan = computed(() => {
     width: 100%;
     display: flex;
     align-items: flex-start;
+}
 
 .leftview {
     width: 50%;
@@ -162,6 +162,7 @@ const studyPlan = computed(() => {
     letter-spacing: 2px;
     text-transform: uppercase;
     color: #F3F3EB;
+    overflow-wrap: break-word;
 }
 
 .rightview {
@@ -257,6 +258,25 @@ const studyPlan = computed(() => {
     letter-spacing: 2px;
     text-transform: uppercase;
 }
+
+.rightview h2.studyplan-heading {
+    margin-top: 8px;
+}
+
+.studyplan-card {
+    background-color: #394C46;
+    border: 1px solid #7B9075;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.studyplan-card details {
+    padding: 15px 0;
+    border-bottom: 1px solid #7B9075;
+}
+
+.studyplan-card summary {
+    cursor: pointer;
 }
 
 </style>
@@ -340,9 +360,17 @@ const studyPlan = computed(() => {
                         <strong>{{ item.percent }} %</strong>
                     </li>
                 </ul>
-    
-        </div>
+            </div>
+            <h2 class="studyplan-heading"> Studieplan </h2>
 
+            <div class="studyplan-card">
+                <details v-for="(courses, semester) in studyPlan" :key="semester">
+                    <summary>Läsår {{ semester }}</summary>
+                    <p v-for="(course, index) in courses" :key="index">
+                        {{ courseNames[course.code]?.[0] || course.code }} - {{ course.credits}} hp
+                    </p>  
+                </details>
+            </div>
     </div>
 </div>
 </template>
