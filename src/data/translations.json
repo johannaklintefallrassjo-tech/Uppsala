@@ -46,6 +46,7 @@
     "Mer": "Mer info",
     "go_to": "Gå till programsidan",
     "Fördelning": "Fördelning per årskurs",
+<<<<<<< HEAD
     "top_fem": "Här är dina topp 5 matchningar",
     "Om_utbildningarna": "Om utbildningarna",
     "Gör_om": "Gör om programkompassen",
@@ -63,6 +64,18 @@
     "Teknik": "Teknik"
     
     
+=======
+    "alla_program": "Nedan kan du se alla program som finns vid Teknisk-Naturvetenskapliga Fakulteten.",
+    "viktig_fråga": "Markera som viktig fråga",
+    "viktig_fråga_vald": "Viktig fråga (vald)",
+    "fråga": "Fråga",
+    "av": "av",
+    "Valkompass_Resultat": "Valkompass Resultat",
+    "topp_fem_resultat":"Här är dina topp 5 matchningar",
+    "program_matchning": "Matchning",
+    "om_utbildningarna": "Om utbildningarna",
+    "gör_om_kompass":"Gör om programmkompassen"
+>>>>>>> 8c7d5bdd7312205a1ab685e33813a7f79e4f2947
 
 
   },
@@ -113,6 +126,7 @@
     "Mer": "More info",
     "go_to":"Go to programme site",
     "Fördelning": "Disputation per year",
+<<<<<<< HEAD
     "top_fem": "Here are your top 5 matches",
     "Om_utbildningarna": "About the programs",
     "Gör_om": "Do the program compass again",
@@ -128,5 +142,17 @@
     "Materialteknik": "Materials Engineering",
     "Miljövetenskap": "Environmental Science",
     "Teknik": "Technology"
+=======
+    "alla_program": "Below you can see all programs that are available at the Faculty of Science and Technology.",
+    "viktig_fråga": "Mark as important question",
+    "viktig_fråga_vald": "Important question (selected)",
+    "fråga": "Question",
+    "av": "of",
+    "Valkompass_Resultat": "Election compass results",
+    "topp_fem_resultat":"Here are your top 5 matches",
+    "program_matchning": "Match",
+    "om_utbildningarna": "About the programs",
+    "gör_om_kompass":"Restart the election compass"
+>>>>>>> 8c7d5bdd7312205a1ab685e33813a7f79e4f2947
   }
 }

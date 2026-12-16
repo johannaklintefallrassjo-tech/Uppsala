@@ -15,7 +15,7 @@
       />
 
       <button
-          v-if="hasStarted"
+          v-if="hasStarted && !isFinished"
           @click="restartKompass"
           class="btn-restart-top"
         >
@@ -23,7 +23,7 @@
       </button>
 
       <!--Header enbart på resultatsidan-->
-      <h1 v-if="isFinished">Valkompass Resultat</h1>
+      <h1 v-if="isFinished">{{t.Valkompass_Resultat}}</h1>
       <hr v-if="isFinished" />
 
       <!--Valkompassens välkomstsida-->
@@ -68,7 +68,7 @@
             'current-question' : index === currentIndex
           }"
         > 
-          <p>Fråga {{ index + 1 }} av {{ questions.length }}</p>
+          <p>{{ t.fråga }} {{ index + 1 }} {{ t.av }} {{ questions.length }}</p>
           <h2>{{ language === 'en' ? (question.question_en || question.question) : question.question }}</h2>
 
           <div class="options-grid"
@@ -103,8 +103,8 @@
                 ]"
           >
             {{  answers[question.id]?.important 
-            ? '★ Viktig fråga (vald)'
-            : '☆ Markera som viktig fråga' }}
+            ? '★ '+ t.viktig_fråga_vald
+            : '☆ '+ t.viktig_fråga }}    
             </button>
           </div>
 
@@ -138,7 +138,11 @@
 
       <!-- Vänster Sida -->
       <div class="results-left">
+<<<<<<< HEAD
         <h2>{{t.top_fem}}</h2>
+=======
+        <h2>{{ t.topp_fem_resultat }}</h2>
+>>>>>>> 8c7d5bdd7312205a1ab685e33813a7f79e4f2947
         <div 
           v-for= "(program, idx) in topFivePrograms" 
           :key="program.id"
@@ -149,19 +153,27 @@
             {{ idx + 1 }}. {{ program.name }}
           </router-link>
         </h3>
-        <p>Matchning: {{ program.matchPercent }}% </p>
+        <p>{{ t.program_matchning }} {{ program.matchPercent }}% </p>
       </div>
 
         <button 
           class="btn-prev"
           @click="restartKompass">
+<<<<<<< HEAD
           {{t.Gör_om}}
+=======
+          {{ t.gör_om_kompass }}
+>>>>>>> 8c7d5bdd7312205a1ab685e33813a7f79e4f2947
         </button>
       </div>
 
       <!-- Höger Sida -->
       <div class="results-right">
+<<<<<<< HEAD
         <h2>{{t.Om_utbildningarna}}</h2>
+=======
+        <h2>{{ t.om_utbildningarna }}</h2>
+>>>>>>> 8c7d5bdd7312205a1ab685e33813a7f79e4f2947
         <div class="program-info-scroll">
           <div 
             v-for= "(program, idx) in topFivePrograms" 
