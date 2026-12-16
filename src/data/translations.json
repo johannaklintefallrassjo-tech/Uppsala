@@ -46,7 +46,16 @@
     "Mer": "Mer info",
     "go_to": "Gå till programsidan",
     "Fördelning": "Fördelning per årskurs",
-    "alla_program": "Nedan kan du se alla program som finns vid Teknisk-Naturvetenskapliga Fakulteten."
+    "alla_program": "Nedan kan du se alla program som finns vid Teknisk-Naturvetenskapliga Fakulteten.",
+    "viktig_fråga": "Markera som viktig fråga",
+    "viktig_fråga_vald": "Viktig fråga (vald)",
+    "fråga": "Fråga",
+    "av": "av",
+    "Valkompass_Resultat": "Valkompass Resultat",
+    "topp_fem_resultat":"Här är dina topp 5 matchningar",
+    "program_matchning": "Matchning",
+    "om_utbildningarna": "Om utbildningarna",
+    "gör_om_kompass":"Gör om programmkompassen"
 
 
   },
@@ -97,6 +106,15 @@
     "Mer": "More info",
     "go_to":"Go to programme site",
     "Fördelning": "Disputation per year",
-    "alla_program": "Below you can see all programs that are available at the Faculty of Science and Technology."
+    "alla_program": "Below you can see all programs that are available at the Faculty of Science and Technology.",
+    "viktig_fråga": "Mark as important question",
+    "viktig_fråga_vald": "Important question (selected)",
+    "fråga": "Question",
+    "av": "of",
+    "Valkompass_Resultat": "Election compass results",
+    "topp_fem_resultat":"Here are your top 5 matches",
+    "program_matchning": "Match",
+    "om_utbildningarna": "About the programs",
+    "gör_om_kompass":"Restart the election compass"
   }
 }
