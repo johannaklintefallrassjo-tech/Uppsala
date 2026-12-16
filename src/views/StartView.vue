@@ -2,12 +2,12 @@
 <div class="start-page">
   <header>
     <div class="logo">
-      <img src="/img/Uppsala_logo.png" style="width:250px;height:250px">
+      <img src="/img/Uppsala_logo.png">
       {{ t.university }}
       {{ t.faculty }}
     </div>
   </header>
-  <ResponsiveNav v-bind:hideNav="hideNav">
+  <div class="toolbar">
 
 
 
@@ -15,7 +15,7 @@
 @click="toggleLanguage"
       :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
       :alt="t.flagAlt"
-       style="cursor: pointer; height:63px;width:90px; padding: 10px"
+       class="language-flag"
 
       />
      
@@ -31,7 +31,7 @@
   </ul>
 </div>
 
-</ResponsiveNav>
+</div>
 
 <div class="main-content">
 
@@ -39,7 +39,7 @@
 
 
 
-    <p class="intro-text" style="padding:150px">{{ t.welcomeText }}</p>
+    <p class="intro-text welcome-text">{{ t.welcomeText }}</p>
 
 
     <section id="games">
@@ -55,7 +55,7 @@
 
               <router-link to="/jamfor" class="game-link">
               <h2>{{t.jamfor}}</h2>
-              <img src="/img/vag.webp" style="width:200px;height:200px">
+              <img src="/img/vag.webp">
               <p>{{t.jamfor_description}}</p>
               </router-link>
           </div>
@@ -157,7 +157,6 @@
 
 import { ref, computed } from 'vue'
 import translations from '@/data/translations.json'
-import ResponsiveNav from '@/components/ResponsiveNav.vue';
 
 import io from 'socket.io-client';
 const socket = io("localhost:3000");
@@ -165,9 +164,6 @@ const socket = io("localhost:3000");
 
 export default {
   name: 'StartView',
-  components: {
-    ResponsiveNav
-  },
   data: function () {
     return {
       language: 'sv',
@@ -338,8 +334,7 @@ computed: {
     background-attachment: fixed;
     background-size: cover;
     background-position: center;
-    padding: 180px 200px;
-    padding: 180px 200px;
+    padding: clamp(40px, 12vw, 180px) clamp(15px, 13vw, 200px);
     margin: 0;
     width: 100%;
     box-sizing: border-box;
@@ -347,25 +342,26 @@ computed: {
     justify-content: center;
     align-items: center;
     text-align: center;
-      text-transform: uppercase;
-      font-family: 'Libre Caslon Display', serif;
-      rem: 2px;
-      letter-spacing: 0.25em;
-      font-size: 3rem;
-      font-weight:bold;
-      color: #1F3A33;
+    text-transform: uppercase;
+    font-family: 'Libre Caslon Display', serif;
+    rem: 2px;
+    letter-spacing: 0.15em;
+    font-size: clamp(18px, 3.2vw, 48px);
+    font-weight:bold;
+    color: #1F3A33;
   }
 
   
   .logo img {
-    height:2.5rem;
+    width: clamp(80px, 17vw, 250px);
+    height: auto;
     vertical-align: bottom;
     margin-right: 0.5rem; 
+    flex-shrink: 0;
   }
 
 @media screen and (max-width:50em) {
   .logo {
-    font-size: 5vw;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -380,13 +376,12 @@ computed: {
 
 .tables-container {
   display: flex;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;                      /* Luft mellan tabellerna */
-  max-width: 1000px;              /* Så de inte blir för utspridda */
+  gap: clamp(5px, 1vw,10px);                      /* Luft mellan tabellerna */
+  width: 80%;              /* Så de inte blir för utspridda */
   margin: 30px auto;              /* Centrerar hela paketet på sidan */
   text-align: left;
-  max-width: 80%;
-  padding: 30px;
+  padding: clamp(10px, 2vw, 30px);
+  box-sizing: border-box;
 
 }
 
@@ -396,11 +391,11 @@ computed: {
   flex: 1;
   font-family: 'DM Sans', sans-serif;
   text-align: left;        /* Vänsterställer texten snyggt i varje kolumn */
-  padding: 30px;              /* Luft mellan ramen och texten */
   background-color: #9AB099;  /* Svag bakgrundsfärg så rutan lyfts fram */
-  padding: 8px 16px;
-    border-radius: 10px;
-  
+  padding: clamp(5px, 0.6vw, 8px)
+           clamp(8px, 1vw, 16px);
+  border-radius: 10px;
+  font-size: clamp(12px, 1.1vw, 16px);
 }
 
 h1, h3, th, td {
@@ -411,10 +406,13 @@ h1, h3, th, td {
 
 .intro-text {
   font-family: 'Libre Caslon Display', serif;
-  font-size: 1.7rem;
-  padding: 80px;
+  font-size: clamp(18px, 1.8vw, 27px);
+  padding: clamp(25px, 5vw, 80px);
   color: #9AB099
-  
+}
+
+.welcome-text {
+  padding: clamp(35px, 10vw, 150px);
 }
 
 
@@ -427,8 +425,8 @@ h1, h3, th, td {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 500px));
   justify-content: center;
-  gap: 30px;
-  padding: 0 30px;
+  gap: clamp(10px, 2vw, 30px);
+  padding: 0 clamp(10px, 2vw, 30px);
   box-sizing: border-box;
 }
 
@@ -438,24 +436,34 @@ h1, h3, th, td {
   align-items: center;       /* Centrerar rubrik, bild och text i varje kolumn */
   justify-content: center;
   text-align: center;
-  padding: 20px;           /* Luft på sidorna inuti varje fjärdedel så texten inte krockar */
+  padding: clamp(10px, 1.5vw, 20px);           /* Luft på sidorna inuti varje fjärdedel så texten inte krockar */
   box-sizing: border-box;
   background-color: #799072;
   aspect-ratio: 1 / 1;
-  border-radius: 70px;
+  border-radius: clamp(20px, 5vw, 70px);
+  min-width: 0;
 
 }
 
 .wrapper img {
-  width: 300px;              /* Exakt samma storlek på alla 4 bildrutor */
-  height: 300px;
-  object-fit: contain;       /* Håller proportionerna utan att klippa bort delar av ikonerna */
-  margin: 20px 0 35px 0;;            /* Lika mycket luft över och under varje bild */
+  width: clamp(70px, 14vw, 200px);            /* Exakt samma storlek på alla 4 bildrutor */
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;                        /* Håller proportionerna utan att klippa bort delar av ikonerna */
+  margin: clamp(10px, 2vw, 20px) 0;           /* Lika mycket luft över och under varje bild */
 }
 
 .wrapper h2, .wrapper p {
   margin: 0;
   color: #1F3A33;
+}
+
+.wrapper h2 {
+  font-size: clamp(16px, 2vw, 28px);
+}
+
+.wrapper p{
+  font-size: clamp(16px, 2vw, 28px);
 }
 
 .game-link {
@@ -473,20 +481,33 @@ h1, h3, th, td {
 }
 
 
-:deep(nav) {
+.toolbar {
   display: flex;
+  flex-direction: row;
   align-items: center;
-  padding: 0.3em 1em;
-  min-height: 150px;   
-  gap: 20px;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+
+  padding: clamp(5px, 1vw, 15px);
+  min-height: clamp(60px, 10vw, 150px);
+  gap: clamp(5px, 1.3vw, 20px);
 
   background-color: #394c45;
   width: 100%;
   box-sizing: border-box;
 }
 
+.language-flag {
+  width: clamp(40px, 6vw, 90px);
+  height: auto;
+  padding: clamp(4px, 0.7vw, 10px);
+  cursor: pointer;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
 .search {
-margin-left: auto;
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 0.4em;
@@ -498,15 +519,26 @@ margin-left: auto;
   display: flex;
   align-items: center;
   align-self: center;
-  gap: 8px;
+  gap: clamp(4px, 0.6vw, 8px);
 
+  width: 30%;
+  max-width: 300px;
+  flex: 0 1 300px;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-left: auto;
+  
   border: 1.5px solid #9AB099;
   border-radius: 10px;
-  padding: 10px 20px;
+  padding: clamp(5px, 1vw ,10px)
+           clamp(8px, 1.3vw, 20px);
 
 }
 
 .search-box input{
+  width: 100%;
+  min-width: 0;
+  font-size: clamp(12px, 1.2vw, 16px);
   background-color: transparent;
   border: none;
   outline: none;
@@ -525,7 +557,7 @@ margin-left: auto;
   position: absolute;
   top: 100%;
   right: 0;
-  width: 300px;
+  width: 100%;
   background: #9AB099;
   list-style: none;
   padding: 0;
@@ -565,9 +597,9 @@ margin-left: auto;
      grid-gap: 10px;
      grid-template-columns: repeat(3, minmax(0, 1fr));
      background-color: #799072;
-     padding: 50px;
+     padding: clamp(15px, 3.5vw, 50px);
      color:#1F3A33;
-    font-family: 'Libre Caslon Display', serif;
+     font-family: 'Libre Caslon Display', serif;
 
 
  }
@@ -584,7 +616,8 @@ margin-left: auto;
   border: none;
   color: #1F3A33;
   padding: 0;       
-  font-size: 16px;    
+  font-size: clamp(12px, 1.1vw, 16px);
+  overflow-wrap: anywhere;    
   cursor: pointer;    
 }
 .footer button:hover {
@@ -601,10 +634,12 @@ margin-left: auto;
   border-radius: 50%;
   border: 5px solid #4E6558;
   box-sizing: border-box;
-  width: clamp(100px, 13vw, 170px);
+  width: clamp(60px, 13vw, 170px);
+  max-width: 100%;
+  border-width: clamp(2px, 0.4vw, 5px);
   --rotation: 38deg;
   animation-delay: 0s;
-  margin: 20px 0 35px 0;
+  margin: clamp(10px, 2vw, 20px) 0;
 }
 
 /* Kompassens inre cirkel */

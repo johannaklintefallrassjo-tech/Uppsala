@@ -138,7 +138,7 @@
 
       <!-- Vänster Sida -->
       <div class="results-left">
-        <h2>{{ t.topp_fem_resultat }}</h2>
+        <h2>{{t.top_fem}}</h2>
         <div 
           v-for= "(program, idx) in topFivePrograms" 
           :key="program.id"
@@ -155,13 +155,13 @@
         <button 
           class="btn-prev"
           @click="restartKompass">
-          {{ t.gör_om_kompass }}
+          {{t.Gör_om}}
         </button>
       </div>
 
       <!-- Höger Sida -->
       <div class="results-right">
-        <h2>{{ t.om_utbildningarna }}</h2>
+        <h2>{{t.Om_utbildningarna}}</h2>
         <div class="program-info-scroll">
           <div 
             v-for= "(program, idx) in topFivePrograms" 
