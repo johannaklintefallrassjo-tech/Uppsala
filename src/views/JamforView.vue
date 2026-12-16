@@ -67,8 +67,8 @@ Här är hela **`src/views/JamforView.vue`** uppdaterad med samma gröna färgpa
       <div v-if="comparedCodes.length > 0" class="compare-grid">
         <div v-for="code in comparedCodes" :key="code" class="program-card">
           <div class="card-header">
-            <h2>{{ programNamesSv[code]?.[0] }}</h2>
-            <button class="btn-prev btn-remove" @click="removeProgram(code)">Ta bort ✕</button>
+<h2>{{ language === 'en' ? programNamesEn[code]?.[0] : programNamesSv[code]?.[0] }}</h2>
+ <button class="btn-prev btn-remove" @click="removeProgram(code)">{{t.Ta_bort}} ✕</button>
           </div>
           <p><strong>{{t.Programkod}}</strong> {{ code }}</p>
           <p><strong>{{t.Obligatoriska_kurser}}</strong> {{ getProgramData(code).mandatoryCourseCount }} st</p>
@@ -85,7 +85,6 @@ Här är hela **`src/views/JamforView.vue`** uppdaterad med samma gröna färgpa
                   height: item.percent + '%',
                   backgroundColor: item.color
                 }"
-                :title="`${item.subject}: ${item.percent} %`"
               ></div>
             </div>
 
@@ -101,7 +100,7 @@ Här är hela **`src/views/JamforView.vue`** uppdaterad med samma gröna färgpa
                   :style="{ backgroundColor: item.color }"
                 ></span>
                 <span :class="['subject-name', { 'special-text': item.isSpecial }]">
-                  {{ item.subject }}
+{{ t.subjects?.[item.subject] || item.subject }}
                 </span>
                 <strong class="subject-percent">{{ item.percent }} %</strong>
               </li>
@@ -172,7 +171,6 @@ Här är hela **`src/views/JamforView.vue`** uppdaterad med samma gröna färgpa
         Sök efter ett program ovan och klicka på "Lägg till program" för att börja jämföra.
       </p>
     </div>
-  </div>
 
   <img
   @click="toggleLanguage"
@@ -180,11 +178,13 @@ Här är hela **`src/views/JamforView.vue`** uppdaterad med samma gröna färgpa
   :alt="t.flagAlt"
   class="language_flag"
 />
+  </div>
 </template>
 
 <script>
 import allStudieplaner from '../../server/data/all_studieplaner.json'
 import programNamesSv from '../../server/data/program_names_sv.json'
+import programNamesEn from '../../server/data/program_names_en.json'
 import translations from '@/data/translations.json'
 
 
@@ -231,6 +231,8 @@ export default {
   data() {
     return {
       language: localStorage.getItem('language') || 'sv',      programNamesSv,
+       programNamesSv,
+      programNamesEn,
       allStudieplaner,
       searchQuery: '',
       selectedCode: '',
@@ -248,8 +250,8 @@ export default {
       const sokord = this.searchQuery.toLowerCase().trim()
       if (!sokord) return []
 
-      return Object.entries(this.programNamesSv)
-        .map(([code, names]) => ({
+      const sourceNames = this.language === 'en' ? this.programNamesEn : this.programNamesSv
+      return Object.entries(sourceNames)        .map(([code, names]) => ({
           code,
           name: names[0]
         }))
@@ -263,6 +265,7 @@ export default {
   methods: {
      toggleLanguage() {
       this.language = this.language === 'sv' ? 'en' : 'sv'
+      localStorage.setItem('language', this.language)
     },
     onSearchInput() {
       this.selectedCode = ''
@@ -973,7 +976,7 @@ export default {
   position: fixed;
   bottom: 24px;
   left: 30px;
-  z-index: 110;
+  z-index: 9999;
   width: 80px;
   height: 60px;
   border-radius: 4px;
@@ -984,4 +987,6 @@ export default {
 .language_flag:hover {
   transform: scale(1.05);
 }
+
+
 </style>
