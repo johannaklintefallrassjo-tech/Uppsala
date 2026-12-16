@@ -60,7 +60,9 @@
     "Matematik": "Matematik",
     "Materialteknik": "Materialteknik",
     "Miljövetenskap": "Miljövetenskap",
-    "Teknik": "Teknik"
+    "Teknik": "Teknik",
+    "fråga": "Fråga",
+    "av": "av"
     
     
 
@@ -106,7 +108,7 @@
     "sok_och_lagg_till": "Search and add",
     "sok_programnamn": "Search programme name or code (e.g. TST2Y)...",
     "add_program": "Add program",
-    "Programkod":"Programkod",
+    "Programkod":"Program code",
     "Obligatoriska_kurser" : "Mandatory courses",
     "Ämnesfördelning": "Subject disputation (100% of the programme)",
     "Dölj": "Hide info",
@@ -127,6 +129,8 @@
     "Matematik": "Mathematics",
     "Materialteknik": "Materials Engineering",
     "Miljövetenskap": "Environmental Science",
-    "Teknik": "Technology"
+    "Teknik": "Technology",
+    "fråga": "Question",
+    "av": "of"
   }
 }

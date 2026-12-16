@@ -138,11 +138,7 @@
 
       <!-- Vänster Sida -->
       <div class="results-left">
-<<<<<<< HEAD
         <h2>{{t.top_fem}}</h2>
-=======
-        <h2>{{ t.topp_fem_resultat }}</h2>
->>>>>>> 8c7d5bdd7312205a1ab685e33813a7f79e4f2947
         <div 
           v-for= "(program, idx) in topFivePrograms" 
           :key="program.id"
@@ -159,21 +155,13 @@
         <button 
           class="btn-prev"
           @click="restartKompass">
-<<<<<<< HEAD
           {{t.Gör_om}}
-=======
-          {{ t.gör_om_kompass }}
->>>>>>> 8c7d5bdd7312205a1ab685e33813a7f79e4f2947
         </button>
       </div>
 
       <!-- Höger Sida -->
       <div class="results-right">
-<<<<<<< HEAD
         <h2>{{t.Om_utbildningarna}}</h2>
-=======
-        <h2>{{ t.om_utbildningarna }}</h2>
->>>>>>> 8c7d5bdd7312205a1ab685e33813a7f79e4f2947
         <div class="program-info-scroll">
           <div 
             v-for= "(program, idx) in topFivePrograms" 
