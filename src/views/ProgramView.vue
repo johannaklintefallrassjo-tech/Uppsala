@@ -1,3 +1,102 @@
+
+<template>
+    <router-link to="/" class="btn-back-home">
+        ← {{t.Tillbaka}}
+    </router-link>
+
+    <header class="header">
+        <ResponsiveNav :hideNav="false">
+
+            <div class="nav-tools">    
+                <img
+                    @click="toggleLanguage"
+                    :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
+                    :alt="t.flagAlt"
+                    style="cursor: pointer; height: 40px; width: 90px; padding: 10px"
+                >
+
+                <div class="search-box">
+
+                    <img src="/img/search.webp" style="width: 20px; height: 20px">
+
+                <input
+                    type="text"
+                    v-model="searchQuery"
+                    :placeholder="t.searchPlaceholder"
+                >
+
+                <ul v-if="searchQuery !== ''" class="dropdown">
+                    <li v-for="item in searchResults" :key="item.path">
+                        <router-link :to="item.path">
+                            {{ item.name }}
+                        </router-link>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </ResponsiveNav>
+    </header>
+
+    <div class="program-page">
+        <div class="leftview">
+            <img class="program-image":src="programImages[route.params.id]">
+
+            <p class="program-type">{{ programTypes[route.params.id.split('_')[0].slice(-2)]}}</p>
+
+            <h1>{{ programNames[route.params.id]?.[0] }}</h1>
+
+            <p class="program-description">{{ programDescriptions[route.params.id]}}</p>
+        </div>
+        
+        <div class="rightview">
+
+            <h2>Ämnesfördelning</h2>
+
+            <div class="stacked-chart-wrapper">
+
+                <div class="vertical-bar">
+                    <div
+                        v-for="item in programData.summaryItems"
+                        :key="item.subject"
+                        class="bar-segment"
+                        :style="{
+                            height: item.percent + '%',
+                            backgroundColor: item.color
+                        }"
+                    ></div>
+                </div>
+
+                <ul class="legend-list">
+                    <li
+                        v-for="item in programData.summaryItems"
+                        :key="item.subject"
+                        class="legend-item"
+                    >
+                        <span
+                            class="color-swatch"
+                            :style="{ backgroundColor: item.color }"
+                        ></span>
+
+                        <span>{{ item.subject }}</span>
+
+                        <strong>{{ item.percent }} %</strong>
+                    </li>
+                </ul>
+            </div>
+            <h2 class="studyplan-heading"> Studieplan </h2>
+
+            <div class="studyplan-card">
+                <details v-for="(courses, semester) in studyPlan" :key="semester">
+                    <summary>Läsår {{ semester }}</summary>
+                    <p v-for="(course, index) in courses" :key="index">
+                        {{ courseNames[course.code]?.[0] || course.code }} - {{ course.credits}} hp
+                    </p>  
+                </details>
+            </div>
+    </div>
+</div>
+</template>
+
 <script setup>
 import { useRoute } from 'vue-router'
 import allCourses from '../../server/data/all_courses.json'
@@ -279,98 +378,34 @@ const studyPlan = computed(() => {
     cursor: pointer;
 }
 
+.btn-back-home {
+  position: fixed;
+  top: 16px;
+  right: 24px;
+  z-index: 110;
+
+  display: inline-flex;
+  align-items: center;
+
+  padding: 8px 16px;
+  border: 1px solid #76886B;
+  border-radius: 10px;
+
+  background-color: #394C45;
+  color: #F7F3EB;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition: all 0.2s ease;
+}
+
+.btn-back-home:hover {
+  background-color: #4E6558;
+  border-color: #9AB099;
+  text-decoration: none;
+}
+
 </style>
-
-<template>
-    <header class="header">
-        <ResponsiveNav :hideNav="false">
-
-            <div class="nav-tools">    
-                <img
-                    @click="toggleLanguage"
-                    :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
-                    :alt="t.flagAlt"
-                    style="cursor: pointer; height: 40px; width: 90px; padding: 10px"
-                >
-
-                <div class="search-box">
-
-                    <img src="/img/search.webp" style="width: 20px; height: 20px">
-
-                <input
-                    type="text"
-                    v-model="searchQuery"
-                    :placeholder="t.searchPlaceholder"
-                >
-
-                <ul v-if="searchQuery !== ''" class="dropdown">
-                    <li v-for="item in searchResults" :key="item.path">
-                        <router-link :to="item.path">
-                            {{ item.name }}
-                        </router-link>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </ResponsiveNav>
-    </header>
-
-    <div class="program-page">
-        <div class="leftview">
-            <img class="program-image":src="programImages[route.params.id]">
-
-            <p class="program-type">{{ programTypes[route.params.id.split('_')[0].slice(-2)]}}</p>
-
-            <h1>{{ programNames[route.params.id]?.[0] }}</h1>
-
-            <p class="program-description">{{ programDescriptions[route.params.id]}}</p>
-        </div>
-        
-        <div class="rightview">
-
-            <h2>Ämnesfördelning</h2>
-
-            <div class="stacked-chart-wrapper">
-
-                <div class="vertical-bar">
-                    <div
-                        v-for="item in programData.summaryItems"
-                        :key="item.subject"
-                        class="bar-segment"
-                        :style="{
-                            height: item.percent + '%',
-                            backgroundColor: item.color
-                        }"
-                    ></div>
-                </div>
-
-                <ul class="legend-list">
-                    <li
-                        v-for="item in programData.summaryItems"
-                        :key="item.subject"
-                        class="legend-item"
-                    >
-                        <span
-                            class="color-swatch"
-                            :style="{ backgroundColor: item.color }"
-                        ></span>
-
-                        <span>{{ item.subject }}</span>
-
-                        <strong>{{ item.percent }} %</strong>
-                    </li>
-                </ul>
-            </div>
-            <h2 class="studyplan-heading"> Studieplan </h2>
-
-            <div class="studyplan-card">
-                <details v-for="(courses, semester) in studyPlan" :key="semester">
-                    <summary>Läsår {{ semester }}</summary>
-                    <p v-for="(course, index) in courses" :key="index">
-                        {{ courseNames[course.code]?.[0] || course.code }} - {{ course.credits}} hp
-                    </p>  
-                </details>
-            </div>
-    </div>
-</div>
-</template>
