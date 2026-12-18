@@ -307,7 +307,7 @@ computed: {
   .start-page {
     background-image:
       linear-gradient(rgba(31, 58, 51, 0.5), rgba(31, 58, 51, 0.5)),
-      url("/img/Ångan.webp");
+      url("/img/Angan.webp");
 
     background-size: cover;
     background-position: center;

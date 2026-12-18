@@ -172,13 +172,22 @@ Här är hela **`src/views/JamforView.vue`** uppdaterad med samma gröna färgpa
       </p>
     </div>
 
+      <div class="video-section">
+  <video class="local-video" :src="'/intro.mov'" controls playsinline></video>
+</div>
+
+</div>
+
   <img
   @click="toggleLanguage"
   :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
   :alt="t.flagAlt"
   class="language_flag"
 />
-  </div>
+
+
+
+
 </template>
 
 <script>
