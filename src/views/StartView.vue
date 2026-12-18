@@ -43,24 +43,72 @@
 
 
     <section id="games">
-    <div class="wrapper">
+      <div class="games-layout">
 
-              <router-link to="/Valkompass" class="game-link">
-              <h2>{{t.valkompass}}</h2>
+        <div class="games-heading">
+          <span class="games-eyebrow">
+            {{ language === 'sv' ? 'DIN FRAMTID' : 'YOUR FUTURE' }}
+          </span>
+
+          <h2>
+            {{ language === 'sv' ? 'Hitta din egen väg.' : 'Find your own path' }}
+          </h2>
+        </div>
+
+        <div class="games-grid">
+          <!-- Valkompass -->
+           <div class="game-block left-block">
+            <router-link
+              to="/Valkompass"
+              :class="['game-link','compass-card', {'card-small': compareFocus, 'card-large': !compareFocus}
+
+              ]"
+            >
               <div class="figure-compass">
-              <div class="compass-needle"></div>
-              </div>  
-              <p>{{t.valkompass_description}}</p>
-              </router-link>
+                <div class="compass-needle"></div>
+              </div>
+              <h2>{{ t.valkompass }}</h2>
+              <span class="game-arrow">↗</span>                     
+            </router-link>
 
-              <router-link to="/jamfor" class="game-link">
-              <h2>{{t.jamfor}}</h2>
-              <img src="/img/vag.webp">
-              <p>{{t.jamfor_description}}</p>
-              </router-link>
-          </div>
+            <p class="game-info">
+              {{ t.valkompass_description }}
+            </p>
+           </div>
 
-          </section>
+           <!-- Jämför program -->
+           <div class="game-block right-block">
+            <div class="right-text">
+              <h3>
+                {{ language === 'sv' ? 'Redan några alternativ?' : 'Already have some options?' }}
+              </h3>
+              <p>
+                {{ language === 'sv'
+                  ? 'Jämför dem här.'
+                  : 'Compare them here.' }}
+              </p>
+            </div>
+
+            <router-link
+              to="/jamfor"
+              :class="[
+                'game-link',
+                'compare-card',
+                { 'card-large': compareFocus, 'card-small': !compareFocus }
+              ]"
+            >
+              <img src="/img/vag.webp" alt="Jämför program">
+              <h2>{{ t.jamfor }}</h2>
+              <span class="game-arrow">↗</span>
+            </router-link>
+           </div>
+        </div>
+
+      </div>
+      
+              
+
+    </section>
 
 
     <p class="intro-text" style="font-family: 'Libre Caslon Display', serif;">{{t.alla_program}}</p>
@@ -171,12 +219,11 @@ export default {
       newPollId: "",
       lang: localStorage.getItem( "lang") || "en",
       hideNav: true,
-
-  searchQuery: "",
-
-  showIngenjor: false,
-showKandidat: false,
-showMaster: false,
+      compareFocus: false,
+      searchQuery: "",
+      showIngenjor: false,
+      showKandidat: false,
+      showMaster: false,
 
      ingenjorsprogram: [
         { name: "Civilingenjörsprogrammet i elektroteknik", path: "/program/TEL2Y" },
@@ -260,10 +307,35 @@ computed: {
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.emit( "getUILabels", this.lang );
   },
+
+  mounted() {
+    window.addEventListener('scroll', this.handleScroll)
+    this.handleScroll()
+  },
+
+  beforeUnmount() {
+    window.removeEventListener('scroll', this.handleScroll)
+  },
   methods: {
+
+    handleScroll() {
+      const gamesSection = document.getElementById('games')
+
+      if (!gamesSection) return
+
+      const rect = gamesSection.getBoundingClientRect()
+
+      if (rect.top < 120) {
+        this.compareFocus = true
+      } else {
+        this.compareFocus = false
+      }
+    },
+
     toggleLanguage() {
       this.language = this.language === 'sv' ? 'en' : 'sv'
     },
+    
     switchLanguage: function() {
       if (this.lang === "en") {
         this.lang = "sv"
@@ -274,6 +346,7 @@ computed: {
       localStorage.setItem( "lang", this.lang );
       socket.emit( "getUILabels", this.lang );
     },
+    
     toggleNav: function () {
       this.hideNav = ! this.hideNav;
     }
@@ -342,13 +415,13 @@ computed: {
     justify-content: center;
     align-items: center;
     text-align: center;
-    text-transform: uppercase;
-    font-family: 'Libre Caslon Display', serif;
-    rem: 2px;
-    letter-spacing: 0.15em;
-    font-size: clamp(18px, 3.2vw, 48px);
-    font-weight:bold;
-    color: #1F3A33;
+      text-transform: uppercase;
+      font-family: 'Libre Caslon Display', serif;
+      rem: 2px;
+      letter-spacing: 0.15em;
+      font-size: clamp(18px, 3.2vw, 48px);
+      font-weight:bold;
+      color: #1F3A33;
   }
 
   
@@ -415,71 +488,193 @@ h1, h3, th, td {
   padding: clamp(35px, 10vw, 150px);
 }
 
-
 #games {
   background-color: transparent;
-  padding: 20px 0;        
+  padding: clamp(40px, 6vw, 90px) 0;
 }
 
-.wrapper {
+.games-layout {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+}
+
+/* Rubriken ovanför knapparna */
+.games-heading {
+  margin-bottom: clamp(25px, 4vw, 50px);
+}
+
+.games-heading h2 {
+  margin: 0;
+  font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(26px, 4vw, 52px);
+  font-weight: 400;
+  color: #F7F3EB;
+}
+
+.games-eyebrow {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  color: #9AB099;
+  margin-bottom: 10px;
+}
+
+/* Placering av de två knapparna */
+.games-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 500px));
-  justify-content: center;
-  gap: clamp(10px, 2vw, 30px);
-  padding: 0 clamp(10px, 2vw, 30px);
-  box-sizing: border-box;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 5vw, 80px);
+  align-items: start;
 }
 
-.wrapper > a {
+.game-block {
+  min-width: 0;
+}
+
+.left-block {
   display: flex;
   flex-direction: column;
-  align-items: center;       /* Centrerar rubrik, bild och text i varje kolumn */
+  align-items: flex-start;
+}
+
+.right-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: clamp(40px, 8vw, 100px);
+}
+
+/* Grundläggande utseende för båda knapparna */
+.game-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   justify-content: center;
-  text-align: center;
-  padding: clamp(10px, 1.5vw, 20px);           /* Luft på sidorna inuti varje fjärdedel så texten inte krockar */
-  box-sizing: border-box;
-  background-color: #799072;
-  aspect-ratio: 1 / 1;
-  border-radius: clamp(20px, 5vw, 70px);
-  min-width: 0;
+  align-items: flex-start;
 
-}
-
-.wrapper img {
-  width: clamp(70px, 14vw, 200px);            /* Exakt samma storlek på alla 4 bildrutor */
   max-width: 100%;
-  height: auto;
-  object-fit: contain;                        /* Håller proportionerna utan att klippa bort delar av ikonerna */
-  margin: clamp(10px, 2vw, 20px) 0;           /* Lika mycket luft över och under varje bild */
+  box-sizing: border-box;
+  text-decoration: none;
+  color: #1F3A33;
+  border-radius: 6px;
+  padding: clamp(18px, 2.3vw, 32px);
+
+  transition:
+    transform 0.45s ease,
+    width 0.45s ease,
+    min-height 0.45s ease,
+    box-shadow 0.45s ease;
 }
 
-.wrapper h2, .wrapper p {
-  margin: 0;
+/* Knapparnas färger */
+.compass-card {
+  background-color: #DFD3C3;
+}
+
+.compare-card {
+  background-color: #799072;
+}
+
+/* Den stora knappen */
+.card-large {
+  width: clamp(220px, 30vw, 420px);
+  min-height: clamp(170px, 23vw, 290px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+}
+
+/* Den lilla knappen */
+.card-small {
+  width: clamp(170px, 22vw, 300px);
+  min-height: clamp(120px, 16vw, 190px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Rubriker inuti knapparna */
+.game-link h2 {
+  margin: 16px 0 0;
+  font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(22px, 2.5vw, 38px);
+  font-weight: 400;
   color: #1F3A33;
 }
 
-.wrapper h2 {
-  font-size: clamp(16px, 2vw, 28px);
-}
-
-.wrapper p{
-  font-size: clamp(16px, 2vw, 28px);
-}
-
-.game-link {
-  box-sizing: border-box;
-  text-decoration: none; /* Tar bort understrykningen */
-  color: inherit;        /* Behåller din vanliga textfärg */
-  cursor: pointer;
+/* Informationstext under valkompassen */
+.game-info {
+  max-width: 380px;
+  margin-top: 18px;
   font-family: 'DM Sans', sans-serif;
+  font-size: clamp(14px, 1.15vw, 18px);
+  line-height: 1.6;
+  color: #F7F3EB;
+}
 
+/* Informationstext ovanför jämför program */
+.right-text h3 {
+  margin: 0 0 8px;
+  padding: 0;
+  font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 400;
+  color: #F7F3EB;
+}
+
+.right-text p {
+  margin: 0 0 18px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(14px, 1.2vw, 18px);
+  color: #9AB099;
+}
+
+/* Pilarna */
+.game-arrow {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  font-size: clamp(20px, 2vw, 28px);
+  color: #1F3A33;
+}
+
+/* Bilden för jämför program */
+.game-link img {
+  width: clamp(52px, 7vw, 95px);
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 .game-link:hover {
-  opacity: 0.75;         /* Liten visuell effekt när man håller musen över */
-
+  transform: translateY(-4px);
 }
 
+/* Mobilanpassning */
+@media screen and (max-width: 700px) {
+  .games-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .right-block {
+    padding-top: 0;
+  }
+
+  .card-large,
+  .card-small {
+    width: 100%;
+    min-height: 160px;
+  }
+
+  .game-info {
+    max-width: 100%;
+  }
+}
+
+/* Respektera användarens animationsinställningar */
+@media (prefers-reduced-motion: reduce) {
+  .game-link {
+    transition: none;
+  }
+}
 
 .toolbar {
   display: flex;
@@ -634,12 +829,13 @@ h1, h3, th, td {
   border-radius: 50%;
   border: 5px solid #4E6558;
   box-sizing: border-box;
-  width: clamp(60px, 13vw, 170px);
+  width: clamp(52px, 7vw, 95px);
+  margin: 0;
   max-width: 100%;
   border-width: clamp(2px, 0.4vw, 5px);
   --rotation: 38deg;
   animation-delay: 0s;
-  margin: clamp(10px, 2vw, 20px) 0;
+  
 }
 
 /* Kompassens inre cirkel */
