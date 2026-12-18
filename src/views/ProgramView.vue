@@ -82,7 +82,12 @@
                             :style="{ backgroundColor: item.color }"
                         ></span>
 
-<span>{{ t.subjects?.[item.subject] || item.subject }}</span>
+                        <span>
+  {{ language === 'en'
+    ? (classificationsEn.classifications?.[item.subject] || t.subjects?.[item.subject] || item.subject)
+    : item.subject }}
+</span>
+
 
                         <strong>{{ item.percent }} %</strong>
                     </li>
@@ -117,6 +122,8 @@ import programDescriptions from '../../server/data/program_descriptions.json'
 import JamforView from './JamforView.vue'
 import courseNamesSv from '../../server/data/course_names_sv.json'
 import courseNamesEn from '../../server/data/course_names_en.json'
+import classificationsEn from '../../server/data/classifications-profiles_en.json'
+
 
 const route = useRoute()
 
