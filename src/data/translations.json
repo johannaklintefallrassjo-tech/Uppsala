@@ -62,7 +62,15 @@
     "Miljövetenskap": "Miljövetenskap",
     "Teknik": "Teknik",
     "fråga": "Fråga",
-    "av": "av"
+    "av": "av",
+    "Läsår": "Läsår",
+    "Studieplan": "Studieplan",
+    "2Y": "Civilingenjör - 300hp",
+"1Y": "Högskoleingenjör - 180hp",
+"1K": "Kandidat - 180hp",
+"2M": "Master - 120hp",
+"2N": "Magister - 60hp"
+
     
     
 
@@ -131,6 +139,14 @@
     "Miljövetenskap": "Environmental Science",
     "Teknik": "Technology",
     "fråga": "Question",
-    "av": "of"
+    "av": "of",
+    "Läsår": "Year",
+    "Studieplan": "Course plan",
+    "2Y": "Master of Science in Engineering - 300 credits",
+"1Y": "Bachelor of Science in Engineering - 180 credits",
+"1K": "Bachelor's - 180 credits",
+"2M": "Master's (2-year) - 120 credits",
+"2N": "Master's (1-year) - 60 credits"
+
   }
 }

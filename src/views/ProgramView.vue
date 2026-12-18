@@ -3,19 +3,24 @@
     <router-link to="/" class="btn-back-home">
         ← {{t.Tillbaka}}
     </router-link>
-
-    <header class="header">
-        <ResponsiveNav :hideNav="false">
-
-            <div class="nav-tools">    
+    
                 <img
                     @click="toggleLanguage"
                     :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
                     :alt="t.flagAlt"
                     style="cursor: pointer; height: 40px; width: 90px; padding: 10px"
+                    class="language_flag"
+
                 >
 
-                <div class="search-box">
+               <!-- 
+               
+                   <header class="header">
+        <ResponsiveNav :hideNav="false">
+
+         <div class="nav-tools">
+        
+        <div class="search-box">
 
                     <img src="/img/search.webp" style="width: 20px; height: 20px">
 
@@ -32,10 +37,10 @@
                         </router-link>
                     </li>
                 </ul>
-            </div>
+            </div> 
         </div>
     </ResponsiveNav>
-    </header>
+    </header>-->
 
     <div class="program-page">
         <div class="leftview">
@@ -50,7 +55,7 @@
         
         <div class="rightview">
 
-            <h2>Ämnesfördelning</h2>
+            <h2>{{t.Ämnesfördelning}}</h2>
 
             <div class="stacked-chart-wrapper">
 
@@ -77,17 +82,17 @@
                             :style="{ backgroundColor: item.color }"
                         ></span>
 
-                        <span>{{ item.subject }}</span>
+<span>{{ t.subjects?.[item.subject] || item.subject }}</span>
 
                         <strong>{{ item.percent }} %</strong>
                     </li>
                 </ul>
             </div>
-            <h2 class="studyplan-heading"> Studieplan </h2>
+            <h2 class="studyplan-heading"> {{t.Studieplan}} </h2>
 
             <div class="studyplan-card">
                 <details v-for="(courses, semester) in studyPlan" :key="semester">
-                    <summary>Läsår {{ semester }}</summary>
+                    <summary>{{t.Läsår}} {{ semester }}</summary>
                     <p v-for="(course, index) in courses" :key="index">
                         {{ courseNames[course.code]?.[0] || course.code }} - {{ course.credits}} hp
                     </p>  
@@ -101,7 +106,8 @@
 import { useRoute } from 'vue-router'
 import allCourses from '../../server/data/all_courses.json'
 import allStudieplaner from '../../server/data/all_studieplaner.json'
-import programNames from '../../server/data/program_names_sv.json'
+import programNamesSv from '../../server/data/program_names_sv.json'
+import programNamesEn from '../../server/data/program_names_en.json'
 import { computed } from 'vue'
 import programImages from '../../server/data/program_images.json'
 import { ref } from 'vue'
@@ -109,9 +115,28 @@ import translations from '@/data/translations.json'
 import ResponsiveNav from '@/components/ResponsiveNav.vue'
 import programDescriptions from '../../server/data/program_descriptions.json'
 import JamforView from './JamforView.vue'
-import courseNames from '../../server/data/course_names_sv.json'
+import courseNamesSv from '../../server/data/course_names_sv.json'
+import courseNamesEn from '../../server/data/course_names_en.json'
 
 const route = useRoute()
+
+const language = ref(localStorage.getItem('language') || 'sv')
+
+const toggleLanguage = () => {
+  language.value = language.value === 'sv' ? 'en' : 'sv'
+  localStorage.setItem('language', language.value)
+}
+
+const courseNames = computed(() =>
+  language.value === 'en' ? courseNamesEn : courseNamesSv
+)
+
+const programNames = computed(() =>
+  language.value === 'en' ? programNamesEn : programNamesSv
+)
+
+
+const t = computed(() => translations[language.value] || {})
 
 const subjectCounts = computed (() => {
     const counts = {}
@@ -137,16 +162,7 @@ const programData = computed(() => {
     return jamfor.getProgramData(route.params.id)
 })
 
-const language = ref('sv')
 const searchQuery = ref('')
-
-const t = computed(() => {
-    return translations[language.value]
-})
-
-function toggleLanguage() {
-    language.value = language.value === 'sv' ? 'en' : 'sv'
-}
 
 const searchResults = computed(() => {
     const sokord = searchQuery.value.toLowerCase()
@@ -164,13 +180,14 @@ const searchResults = computed(() => {
     )
 })
 
-const programTypes = {
-    '2Y': 'Civilingenjör - 300hp',
-    '1Y': 'Högskoleingenjör - 180hp',
-    '1K': 'Kandidat - 180hp',
-    '2M': 'Master - 120hp',
-    '2N': 'Magister - 60hp'
-}
+const programTypes = computed(() => ({
+    '2Y': t.value['2Y'],
+    '1Y': t.value['1Y'],
+    '1K': t.value['1K'],
+    '2M': t.value['2M'],
+    '2N': t.value['2N']
+}))
+
 
 const studyPlan = computed(() => {
     const semesters = {}
@@ -224,6 +241,8 @@ const studyPlan = computed(() => {
     object-fit: cover;
     border-radius: 10px;
     display: block;
+    margin-top: 80px;
+    margin-bottom: 60px
 }
 
 .program-description {
@@ -380,8 +399,8 @@ const studyPlan = computed(() => {
 
 .btn-back-home {
   position: fixed;
-  top: 16px;
-  right: 24px;
+  top: 24px;
+  left: 30px;
   z-index: 110;
 
   display: inline-flex;
@@ -407,5 +426,22 @@ const studyPlan = computed(() => {
   border-color: #9AB099;
   text-decoration: none;
 }
+
+.language_flag {
+  position: fixed;
+  bottom: 24px;
+  left: 30px;
+  z-index: 110;
+  width: 52px;
+  height: 36px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.language_flag:hover {
+  transform: scale(1.05);
+}
+
 
 </style>
