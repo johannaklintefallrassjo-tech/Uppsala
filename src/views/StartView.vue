@@ -787,7 +787,7 @@ h1, h3, th, td {
   opacity: 0.75;
 }
 
- .footer {
+.footer {
      display: grid;
      grid-gap: 10px;
      grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -797,16 +797,16 @@ h1, h3, th, td {
      font-family: 'Libre Caslon Display', serif;
 
 
- }
+}
 
  .footer > div {
   display:flex;
   flex-direction:column;
   gap:10px
 
- }
+}
 
- .footer button {
+.footer button {
   background: none;
   border: none;
   color: #1F3A33;
