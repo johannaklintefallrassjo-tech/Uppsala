@@ -142,6 +142,115 @@
         <div v-else-if="activeTab === 'valkompass'">
           <h2>{{ t.valkompass }}</h2>
           <p>{{ t.program_valkompass }}</p>
+          <div>
+
+
+  <div class="tabs">
+    <button
+      type="button"
+      :class="['tab-btn', { active: valkompassView === 'questions' }]"
+      @click="valkompassView = 'questions'"
+    >
+      Frågor
+    </button>
+    <button
+  type="button"
+  :class="['tab-btn', { active: valkompassView === 'weights' }]"
+  @click="valkompassView = 'weights'; socket.emit('getKompassPrograms', language)"
+>
+  Programvikter
+</button>
+
+  </div>
+
+  <!-- Block 1: Frågor -->
+            <!-- Underflik 1: Frågor -->
+          <div v-if="valkompassView === 'questions'">
+            <div v-if="editQuestion" class="login-form">
+              <h3>Ändra fråga {{ editQuestion.id }}</h3>
+
+              <label>Fråga (svenska)</label>
+              <input v-model="editQuestion.question" type="text" />
+
+              <label>Fråga (engelska)</label>
+              <input v-model="editQuestion.question_en" type="text" />
+
+              <template v-if="editQuestion.customOptions && editQuestion.customOptions.length">
+                <h4>Svarsalternativ</h4>
+                <template v-for="(opt, i) in editQuestion.customOptions" :key="opt.value || i">
+                  <label>Alternativ {{ i + 1 }} (svenska)</label>
+                  <input v-model="opt.label" type="text" />
+
+                  <label>Alternativ {{ i + 1 }} (engelska)</label>
+                  <input v-model="opt.label_en" type="text" />
+                </template>
+              </template>
+
+              <p v-if="saveStatus">{{ saveStatus }}</p>
+
+              <button type="button" class="btn-primary" @click="saveQuestion">Spara</button>
+              <button type="button" class="btn-secondary" @click="editQuestion = null">Stäng</button>
+            </div>
+
+            <div class="tables-container">
+              <div class="table-column">
+                <table>
+                  <tr>
+                    <th>Frågor</th>
+                  </tr>
+                  <tbody>
+                    <tr v-for="q in questionsList" :key="q.id">
+                      <td>
+                        <a href="#" @click.prevent="openQuestion(q)">
+                          {{ language === 'en' ? (q.question_en || q.question) : q.question }}
+                        </a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Underflik 2: Programvikter -->
+          <div v-else>
+            <div v-if="editWeight" class="login-form">
+              <h3>Vikter: {{ editWeight.name }}</h3>
+
+              <template v-for="(value, category) in editWeight.weights" :key="category">
+                <label>{{ category }}</label>
+                <input v-model.number="editWeight.weights[category]" type="number" step="any" />
+              </template>
+
+              <p v-if="saveStatus">{{ saveStatus }}</p>
+
+              <button type="button" class="btn-primary" @click="saveWeight">Spara</button>
+              <button type="button" class="btn-secondary" @click="editWeight = null">Stäng</button>
+            </div>
+
+            <div class="tables-container">
+              <div class="table-column">
+                <table>
+                  <tr>
+                    <th>Programvikter</th>
+                  </tr>
+                  <tbody>
+                    <tr v-for="item in weightsList" :key="item.id">
+                      <td>
+                        <a href="#" @click.prevent="openWeight(item)">
+                          {{ item.name }}
+                        </a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+
+</div>
+
         </div>
 
         <div v-else-if="activeTab === 'translations'">
@@ -165,6 +274,10 @@ import translations from '@/data/translations.json'
 import programNamesSv from '../../server/data/program_names_sv.json'
 import programNamesEn from '../../server/data/program_names_en.json'
 import io from 'socket.io-client'
+import questionsJson from '@/data/questions.json'
+
+
+const socket = io('http://localhost:3000')
 
 
 const getProgramName = (program) => {
@@ -186,7 +299,16 @@ const t = computed(() => translations[language.value] || {})
 const toggleLanguage = () => {
   language.value = language.value === 'sv' ? 'en' : 'sv'
   localStorage.setItem('language', language.value)
+  socket.emit('getKompassPrograms', language.value)
 }
+
+
+socket.on('connect', () => {
+  socket.emit('getKompassPrograms', language.value)
+})
+
+socket.emit('getKompassPrograms', language.value)
+
 
 const isLoggedIn = ref(false)
 const password = ref('')
@@ -254,6 +376,61 @@ const masterprogram = [
   { name: "Magisterprogram i vindkraftsprojektering", path: "/program/TVP2N" }
 ]
 
+const valkompassView = ref('questions')
+
+// --- Ändra frågor i Valkompass ---
+const questionsList = ref(JSON.parse(JSON.stringify(questionsJson)))
+const editQuestion = ref(null)
+
+const openQuestion = (q) => {
+  editQuestion.value = JSON.parse(JSON.stringify(q))
+  saveStatus.value = ''
+}
+
+const saveQuestion = () => {
+  const updated = JSON.parse(JSON.stringify(editQuestion.value))
+  const index = questionsList.value.findIndex(q => q.id === updated.id)
+  if (index !== -1) {
+    questionsList.value[index] = updated
+  }
+  socket.emit('saveQuestion', updated)
+}
+
+
+// --- Ändra programvikter i Valkompass (hämtas via StaticData) ---
+const weightsList = ref([])
+const editWeight = ref(null)
+
+socket.on('kompassPrograms', (programs) => {
+  console.log('Fick programvikter:', programs)
+  weightsList.value = programs
+})
+
+socket.on('connect', () => {
+  socket.emit('getKompassPrograms', language.value)
+})
+
+// Hämta listan när adminsidan laddas
+socket.emit('getKompassPrograms', language.value)
+
+const openWeight = (item) => {
+  editWeight.value = JSON.parse(JSON.stringify(item))
+  saveStatus.value = ''
+}
+
+const saveWeight = () => {
+  const updated = JSON.parse(JSON.stringify(editWeight.value))
+  const index = weightsList.value.findIndex(w => w.id === updated.id)
+  if (index !== -1) {
+    weightsList.value[index] = updated
+  }
+  socket.emit('saveWeight', {
+    id: updated.id,
+    name: updated.name,
+    weights: updated.weights
+  })
+}
+
 
 const tabs = [
   { id: 'programs', label: 'Program' },
@@ -277,7 +454,6 @@ const logout = () => {
   isLoggedIn.value = false
 }
 
-const socket = io('localhost:3000')
 const saveStatus = ref('')
 
 socket.on('saved', (message) => {
