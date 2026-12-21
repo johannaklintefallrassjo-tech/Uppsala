@@ -6,7 +6,7 @@
       <video
         ref="pendulum"
         class="banner-video"
-        src="/img/Guldpendel.mp4"
+        src="/img/Guldpendel-transparent.webm"
         autoplay
         muted
         loop
@@ -45,6 +45,11 @@
 </div>
 
 <div class="main-content">
+  <img 
+    src="/img/ÅnganHål.png"
+    class="ÅnganHål"
+    alt=""
+  />
 
 
 
@@ -60,7 +65,6 @@
           <span class="games-eyebrow">
             {{ language === 'sv' ? 'DIN FRAMTID' : 'YOUR FUTURE' }}
           </span>
-
           <h2>
             {{ language === 'sv' ? 'Hitta din egen väg.' : 'Find your own path' }}
           </h2>
@@ -342,7 +346,7 @@ computed: {
         const update = (_, frame) => {
           const time = frame?.mediaTime ?? video.currentTime
 
-          const phase = 2 * Math.PI * time / (video.duration || 6)
+          const phase = 2 * Math.PI * time / (video.duration || 8)
           const swing = Math.cos(phase)
 
           const x = swing * (0.445 - 0.02 * swing * swing)
@@ -455,8 +459,8 @@ computed: {
     overflow: visible;
     position: relative;
     z-index: 1;
-    mix-blend-mode: screen;
-    padding-top: clamp(70px, 10vw, 150px);
+    
+    padding-top: clamp(10px, 10vw, 150px);
     padding-bottom: calc(var(--pendulum-gap) + 18% + var(--extra) * 0.225 + 12px);
 
   }
@@ -465,7 +469,7 @@ computed: {
     position: relative;
     overflow: visible;
     isolation: isolate;
-    background-color: #000;
+    background-color: transparent;
     padding: 0 clamp(15px, 13vw, 200px);
     margin: 0;
     width: 100%;
@@ -480,7 +484,7 @@ computed: {
       letter-spacing: 0.15em;
       font-size: clamp(30px, 3.2vw, 48px);
       font-weight:bold;
-      color: #8e1b1b;
+      color: #e1cece;
   }
 
   
@@ -498,16 +502,14 @@ computed: {
     top: calc(100% + var(--pendulum-gap));
     left: 50%;
 
-
-    
     width: calc(100% + var(--extra));
     max-width: none;
     height: auto;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 3;
 
     transform: translate(
       calc(-50% + var(--extra) * var(--pan-x, 0.425)),
-      calc(-32.6% - (4vw + var(--extra) * var(--pan-y, 0)))
+      calc(-49.45% - (4vw + var(--extra) * var(--pan-y, 0)))
     );
 
     pointer-events: none;
@@ -584,6 +586,7 @@ h1, h3, th, td {
 #games {
   background-color: transparent;
   padding: clamp(40px, 6vw, 90px) 0;
+  padding-top: clamp(20px, 3vw, 45px);
 }
 
 .games-layout {
@@ -963,7 +966,20 @@ h1, h3, th, td {
 .main-content {
   background: #000;
 }
-  
+
+.ÅnganHål {
+  position: absolute;
+  width: auto;
+  height: auto;
+
+  top: 15%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  pointer-events: none;
+  z-index: 0;
+}
 
 
 </style>
