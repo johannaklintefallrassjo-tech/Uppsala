@@ -1,5 +1,7 @@
 'use strict';
-import {readFileSync} from "fs";
+import { readFileSync, writeFileSync, existsSync } from "fs";
+
+const overridesURL = new URL("./data/weight_overrides.json", import.meta.url);
 
 const loadJSON = fileName =>
   JSON.parse(readFileSync(new URL(`./data/${fileName}`, import.meta.url), "utf8"));
@@ -17,6 +19,10 @@ function StaticData() {
     },
     classificationsProfiles_en: loadJSON("classifications-profiles_en.json")
   };
+
+  this.weightOverrides = existsSync(overridesURL)
+    ? JSON.parse(readFileSync(overridesURL, "utf8"))
+    : {};
 }
 
 StaticData.prototype.getUILabels = function (lang) {
@@ -93,7 +99,7 @@ StaticData.prototype.getRandomCourseQuestion = function (lang) {
 
 StaticData.prototype.getProgramsForKompass = function (lang) {
   if (!["en", "sv"].some(el => el === lang))
-    lang = "sv"; 
+    lang = "sv";
 
   const programNames = this.studyData.programNames[lang] || {};
   const courses = this.studyData.courses || {};
@@ -132,7 +138,7 @@ StaticData.prototype.getProgramsForKompass = function (lang) {
     });
   });
 
-  // hämtar alla programkoder från JSON och omvandlar till färdiga objekt för kompassen 
+  // hämtar alla programkoder från JSON och omvandlar till färdiga objekt för kompassen
   return Object.keys(programNames).map(programId => {
     const rawName = programNames[programId];
     const name = Array.isArray(rawName) ? rawName[0] : rawName;
@@ -147,10 +153,17 @@ StaticData.prototype.getProgramsForKompass = function (lang) {
     return {
       id: programId,
       name: name,
-      weights: weights
+      weights: {
+        ...weights,
+        ...(this.weightOverrides[programId] || {})
+      }
     };
   });
 };
 
-export { StaticData };
+StaticData.prototype.saveWeightOverride = function (programId, weights) {
+  this.weightOverrides[programId] = weights;
+  writeFileSync(overridesURL, JSON.stringify(this.weightOverrides, null, 2), "utf8");
+};
 
+export { StaticData };

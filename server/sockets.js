@@ -1,6 +1,11 @@
+import fs from 'fs'
+import path from 'path'
+import { fileURLToPath } from 'url'
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+
 const chatHistory = {};
-const fs = require('fs')
-const path = require('path')
 
 
 function sockets(io, socket, data, staticData) {
@@ -23,6 +28,11 @@ function sockets(io, socket, data, staticData) {
     fs.writeFileSync(enPath, JSON.stringify(enData, null, 2), 'utf-8')
 
     socket.emit('saved', `Sparade ${code}!`)
+  })
+  // Spara manuella vikter för ett program i Valkompass
+  socket.on('saveWeight', ({ id, name, weights }) => {
+    staticData.saveWeightOverride(id, weights)
+    socket.emit('saved', `Sparade vikter för ${name}!`)
   })
 
   // Spara en översättning (sv + en)
