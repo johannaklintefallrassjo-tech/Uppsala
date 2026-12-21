@@ -12,7 +12,7 @@
             class="language_flag"
         />
         
-        <div v-if="!isLoggedIn" class="login-box">
+        <div v-if="!isLoggedIn" class="chat-card login-box">
             <h1> {{t.livechatt}} </h1>
             <p class="subtitle">
                 {{t.chat_subtitle}}
@@ -36,7 +36,7 @@
                 </select>
             </div>
 
-            <button @click="joinChat" :disabled="!name.trim()">
+            <button class="btn-primary" @click="joinChat" :disabled="!name.trim()">
                 {{t.ga_in_chatt}} →
             </button>
         </div>
