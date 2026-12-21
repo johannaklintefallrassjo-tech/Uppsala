@@ -68,7 +68,6 @@
     "Läsår": "Läsår",
     "Studieplan": "Studieplan",
     "2Y": "Civilingenjör - 300hp",
-<<<<<<< HEAD
 "1Y": "Högskoleingenjör - 180hp",
 "1K": "Kandidat - 180hp",
 "2M": "Master - 120hp",
@@ -91,7 +90,6 @@
     
     
 
-=======
     "1Y": "Högskoleingenjör - 180hp",
     "1K": "Kandidat - 180hp",
     "2M": "Master - 120hp",
@@ -112,7 +110,6 @@
     "skicka": "Skicka",
     "blivande_student": "Blivande student",
     "anslot_chatten": "anslöt till chatten."
->>>>>>> 8fcdbb042b3e00fed5ffcdc2042bf52228e10dc3
 
   },
   "en": {
@@ -184,7 +181,6 @@
     "Läsår": "Year",
     "Studieplan": "Course plan",
     "2Y": "Master of Science in Engineering - 300 credits",
-<<<<<<< HEAD
 "1Y": "Bachelor of Science in Engineering - 180 credits",
 "1K": "Bachelor's - 180 credits",
 "2M": "Master's (2-year) - 120 credits",
@@ -203,7 +199,6 @@
 "program_valkompass": "Here you can edit program weights",
 "inlog": "Log in to adjust the content on the side"
 
-=======
     "1Y": "Bachelor of Science in Engineering - 180 credits",
     "1K": "Bachelor's - 180 credits",
     "2M": "Master's (2-year) - 120 credits",
@@ -224,6 +219,5 @@
     "skicka": "Send",
     "blivande_student":"Prospective student",
     "anslot_chatten": "joined the chat."
->>>>>>> 8fcdbb042b3e00fed5ffcdc2042bf52228e10dc3
   }
 }
