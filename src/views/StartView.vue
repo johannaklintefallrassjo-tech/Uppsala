@@ -346,7 +346,7 @@ computed: {
           const swing = Math.cos(phase)
 
           const x = swing * (0.445 - 0.02 * swing * swing)
-          const y = 1 - swing * swing
+          const y = 0.11 * (1 - swing * swing)
 
           video.style.setProperty('--pan-x', x)
           video.style.setProperty('--pan-y', y)
@@ -375,7 +375,7 @@ computed: {
 
       const rect = gamesSection.getBoundingClientRect()
 
-      if (rect.top < 120) {
+      if (rect.top < -150) {
         this.compareFocus = true
       } else {
         this.compareFocus = false
@@ -452,7 +452,10 @@ computed: {
     --pendulum-zoom: 1.15;
     --extra: clamp(0px, max(100vw, 1440px - 55vw) * var(--pendulum-zoom) - 100vw, 300vw);
 
-    overflow: hidden;
+    overflow: visible;
+    position: relative;
+    z-index: 1;
+    mix-blend-mode: screen;
     padding-top: clamp(70px, 10vw, 150px);
     padding-bottom: calc(var(--pendulum-gap) + 18% + var(--extra) * 0.225 + 12px);
 
@@ -473,7 +476,7 @@ computed: {
     text-align: center;
       text-transform: uppercase;
       font-family: 'Libre Caslon Display', serif;
-      gap: 2px;
+      rem: 2px;
       letter-spacing: 0.15em;
       font-size: clamp(30px, 3.2vw, 48px);
       font-weight:bold;
@@ -613,26 +616,28 @@ h1, h3, th, td {
 /* Placering av de två knapparna */
 .games-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: clamp(20px, 5vw, 80px);
   align-items: start;
 }
 
 .game-block {
   min-width: 0;
+  display: flex;
 }
 
 .left-block {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(20px, 4vw, 65px);
 }
 
 .right-block {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding-top: clamp(150px, 20vw, 270px);
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(20px, 4vw, 65px);
+  padding-top: clamp(50px, 8vw, 150px);
 }
 
 /* Grundläggande utseende för båda knapparna */
@@ -643,7 +648,8 @@ h1, h3, th, td {
   justify-content: center;
   align-items: flex-start;
 
-  max-width: 100%;
+  max-width: 48%;
+  flex-shrink: 0;
   box-sizing: border-box;
   text-decoration: none;
   color: #1F3A33;
@@ -651,9 +657,9 @@ h1, h3, th, td {
   padding: clamp(18px, 2.3vw, 32px);
 
   transition:
-    transform 0.45s ease,
+    transform 0.9s ease-in-out,
     width 0.45s ease,
-    min-height 0.45s ease,
+    min-height 0.9s ease-in-out,
     box-shadow 0.45s ease;
 }
 
@@ -742,10 +748,6 @@ h1, h3, th, td {
   .games-grid {
     grid-template-columns: 1fr;
     gap: 25px;
-  }
-
-  .right-block {
-    padding-top: 0;
   }
 
   .card-large,
