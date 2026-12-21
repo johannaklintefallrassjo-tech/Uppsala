@@ -162,6 +162,10 @@ export default {
       this.scrollToBottom()
     })
   },
+  beforeUnmount() {
+  socket.off('chatHistory')
+  socket.off('newChatMessage')
+},
   methods: {
     toggleLanguage() {
       this.language = this.language === 'sv' ? 'en' : 'sv'
