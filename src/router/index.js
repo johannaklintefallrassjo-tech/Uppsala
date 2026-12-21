@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import StartView from '../views/StartView.vue'
 import ValkompassView from '../views/ValkompassView.vue'
 
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -44,7 +45,12 @@ const router = createRouter({
       path: '/program/:id',
       name: 'ProgramView',
       component: () => import('../views/ProgramView.vue')
-    }    
+    },    
+    {
+  path: '/admin',
+  name: 'admin',
+  component: () => import('../views/AdminView.vue')
+}
   ]
 })
 
