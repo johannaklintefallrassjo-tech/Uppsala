@@ -417,7 +417,7 @@ computed: {
     text-align: center;
       text-transform: uppercase;
       font-family: 'Libre Caslon Display', serif;
-      rem: 2px;
+      gap: 2px;
       letter-spacing: 0.15em;
       font-size: clamp(18px, 3.2vw, 48px);
       font-weight:bold;
