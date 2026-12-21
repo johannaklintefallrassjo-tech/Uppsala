@@ -13,36 +13,26 @@
 
     <div v-if="!isLoggedIn" class="chat-landing">
       <div class="chat-info">
-        <div class="status-badge">
-          <span class="status-dot"></span>
-          {{ t.chat_online }}
-        </div>
+        <span class="chat-eyebrow">{{ t.livechatt }} • {{ t.chat_online }}</span>
 
-        <h1>
-          {{ t.chat_heading }}
-        </h1>
+        <h1>{{ t.chat_heading }}</h1>
 
         <p class="info-lead">
           {{ t.chat_subtitle }}
         </p>
 
-        <ul class="info-list">
-          <li>
+        <div class="info-blocks">
+          <div class="info-block">
             <strong>{{ t.chat_teachers_title }}</strong>
-            {{ t.chat_teachers_desc }}
-          </li>
-          <li>
-            <strong>{{t.chat_students_title}}</strong>
-            {{ t.chat_students_desc }}
-          </li>
-        </ul>
-
-        <div class="opening-hours">
-          <span>🕒</span>
-          <span>
-            {{t.chat_hours}}
-          </span>
+            <p>{{ t.chat_teachers_desc }}</p>
+          </div>
+          <div class="info-block">
+            <strong>{{ t.chat_students_title }}</strong>
+            <p>{{ t.chat_students_desc }}</p>
+          </div>
         </div>
+
+        <p class="opening-hours">{{ t.chat_hours }}</p>
       </div>
 
       <div class="chat-card login-box">
@@ -75,10 +65,7 @@
     <div v-else class="chat-card chat-box">
       <div class="chat-header">
         <div>
-          <div class="header-title-row">
-            <span class="status-dot"></span>
-            <h2>{{ t.rum }} {{ roomLabel }}</h2>
-          </div>
+          <h2>{{ t.rum }} {{ roomLabel }}</h2>
           <span class="user-info">
             {{ t.inloggad_som }} <strong>{{ name }}</strong> ({{ t.blivande_student }})
           </span>
@@ -219,7 +206,7 @@ export default {
 
 .chat-page {
   min-height: 100vh;
-  background: radial-gradient(circle at top right, #284940 0%, #1F3A33 65%);
+  background-color: #1F3A33;
   color: #F7F3EB;
   font-family: 'DM Sans', sans-serif;
   display: flex;
@@ -252,7 +239,7 @@ export default {
 
 .chat-landing {
   width: 100%;
-  max-width: 1020px;
+  max-width: 1000px;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   gap: 56px;
@@ -263,42 +250,20 @@ export default {
   text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
-.status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  align-self: flex-start;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background-color: rgba(154, 176, 153, 0.14);
-  border: 1px solid rgba(154, 176, 153, 0.35);
-  color: #DCE5D8;
-  font-size: 0.82rem;
+.chat-eyebrow {
+  font-size: 0.75rem;
   font-weight: 600;
-}
-
-.status-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background-color: #4ADE80;
-  box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
-  animation: pulse 2s infinite;
-  flex-shrink: 0;
-}
-
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
-  70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9AB099;
 }
 
 .chat-info h1 {
   font-family: 'Libre Caslon Display', serif;
-  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-size: clamp(2.2rem, 4vw, 3.1rem);
   font-weight: 400;
   line-height: 1.12;
   margin: 0;
@@ -308,60 +273,54 @@ export default {
 .info-lead {
   margin: 0;
   color: #DCE5D8;
-  font-size: 1.05rem;
+  font-size: 1rem;
   line-height: 1.6;
 }
 
-.info-list {
-  list-style: none;
-  padding: 0;
-  margin: 4px 0;
+.info-blocks {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  margin-top: 8px;
 }
 
-.info-list li {
-  position: relative;
-  padding-left: 20px;
+.info-block {
+  padding: 14px 0;
+  border-top: 1px solid #4E6558;
+}
+
+.info-block strong {
+  display: block;
+  color: #F7F3EB;
+  font-size: 0.92rem;
+  margin-bottom: 4px;
+}
+
+.info-block p {
+  margin: 0;
   color: #DCE5D8;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   line-height: 1.5;
 }
 
-.info-list li::before {
-  content: '•';
-  position: absolute;
-  left: 0;
-  color: #9AB099;
-  font-weight: 700;
-}
-
-.info-list strong {
-  color: #F7F3EB;
-}
-
 .opening-hours {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid #4E6558;
   color: #9AB099;
-  font-size: 0.88rem;
-  font-weight: 500;
-  margin-top: 4px;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
 }
 
 .chat-card {
   width: 100%;
   background-color: #394C45;
-  border: 1.5px solid #4E6558;
-  border-radius: 18px;
-  padding: 32px;
+  border: 1px solid #76886B;
+  border-radius: 10px;
+  padding: 30px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: 18px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
 }
 
 .login-box {
@@ -373,7 +332,7 @@ export default {
   font-family: 'Libre Caslon Display', serif;
   font-weight: 400;
   margin: 0;
-  font-size: 1.8rem;
+  font-size: 1.75rem;
 }
 
 .form-group {
@@ -383,7 +342,7 @@ export default {
 }
 
 .form-group label {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: #DCE5D8;
 }
@@ -391,8 +350,8 @@ export default {
 .form-group input,
 .form-group select {
   padding: 12px 14px;
-  border-radius: 10px;
-  border: 1.5px solid #76886B;
+  border-radius: 8px;
+  border: 1px solid #76886B;
   background-color: #1F3A33;
   color: #F7F3EB;
   font-family: 'DM Sans', sans-serif;
@@ -420,12 +379,6 @@ export default {
   text-align: left;
 }
 
-.header-title-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
 .user-info {
   font-size: 0.85rem;
   color: #DCE5D8;
@@ -450,7 +403,7 @@ export default {
   background-color: #475849;
   border: 1px solid #6E886B;
   padding: 12px 16px;
-  border-radius: 14px;
+  border-radius: 10px;
   max-width: 78%;
   align-self: flex-start;
   text-align: left;
@@ -495,7 +448,7 @@ export default {
   background-color: #1F3A33;
   color: #9AB099;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: 6px;
   font-size: 0.7rem;
 }
 
@@ -518,8 +471,8 @@ export default {
 .chat-input-bar input {
   flex: 1;
   padding: 12px 14px;
-  border-radius: 10px;
-  border: 1.5px solid #76886B;
+  border-radius: 8px;
+  border: 1px solid #76886B;
   background-color: #1F3A33;
   color: #F7F3EB;
   font-family: 'DM Sans', sans-serif;
@@ -532,8 +485,8 @@ export default {
 }
 
 .btn-primary {
-  padding: 13px 22px;
-  border-radius: 10px;
+  padding: 12px 22px;
+  border-radius: 8px;
   border: none;
   background-color: #9AB099;
   color: #1F3A33;
@@ -541,12 +494,11 @@ export default {
   font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 .btn-primary:hover:not(:disabled) {
   background-color: #F7F3EB;
-  transform: translateY(-1px);
 }
 
 .btn-primary:disabled {
@@ -586,4 +538,5 @@ export default {
 .language_flag:hover {
   transform: scale(1.05);
 }
+ 
 </style>
