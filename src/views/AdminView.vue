@@ -2,35 +2,44 @@
   <div class="admin-page">
     <router-link to="/" class="btn-back-home">← Tillbaka</router-link>
 
+    <img
+  @click="toggleLanguage"
+  :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
+  :alt="t.flagAlt"
+  class="language-flag"
+/>
+
+
+
     <!-- Läge 1: Inloggning -->
     <div v-if="!isLoggedIn" class="admin-card login-card">
       <h1>Admin</h1>
-      <p class="subtitle">Logga in för att hantera innehåll på sidan.</p>
+      <p class="subtitle">{{t.inlog}}</p>
 
       <form @submit.prevent="login" class="login-form">
-        <label for="admin-password">Lösenord</label>
+        <label for="admin-password">{{t.lösenord}}</label>
         <input
           id="admin-password"
           v-model="password"
           type="password"
-          placeholder="Skriv lösenord..."
+          :placeholder="t.lösenord"
           autocomplete="current-password"
         />
 
         <p v-if="error" class="error-text">{{ error }}</p>
 
-        <button type="submit" class="btn-primary">Logga in</button>
+        <button type="submit" class="btn-primary">{{t.Loggain}}</button>
       </form>
     </div>
 
-    <!-- Läge 2: Adminpanel -->
+    <!-- Läge 2: Väl inloggad -->
     <div v-else class="admin-panel">
       <div class="panel-header">
         <div>
-          <h1>Adminpanel</h1>
-          <p class="subtitle">Välj vad du vill redigera.</p>
+          <h1>{{t.Adminpanel}}</h1>
+          <p class="subtitle">{{t.redigera}}</p>
         </div>
-        <button @click="logout" class="btn-secondary">Logga ut</button>
+        <button @click="logout" class="btn-secondary">{{t.Loggaut}}</button>
       </div>
 
       <!-- Flikar -->
@@ -45,39 +54,212 @@
         </button>
       </div>
 
-      <!-- Innehåll för vald flik -->
+           <!-- Innehåll för vald flik -->
       <div class="admin-card">
         <div v-if="activeTab === 'programs'">
-          <h2>Program</h2>
-          <p>Här kan du lägga formulär för att ändra programnamn, beskrivningar och bilder.</p>
+          <h2>{{ t.Program }}</h2>
+          <p>{{ t.add }}</p>
+
+          <div v-if="selectedCode" class="login-form">
+  <h3>Ändra: {{ selectedCode }}</h3>
+
+  <label>Svenskt namn</label>
+  <input v-model="editSv" type="text" />
+
+  <label>Engelskt namn</label>
+  <input v-model="editEn" type="text" />
+
+  <p v-if="saveStatus">{{ saveStatus }}</p>
+
+  <button type="button" class="btn-primary" @click="saveProgram">Spara</button>
+  <button type="button" class="btn-secondary" @click="selectedCode = ''">Stäng</button>
+</div>
+
+
+          <div class="tables-container">
+            <div class="table-column">
+              <table>
+                <tr>
+                  <th v-on:click="showIngenjor = !showIngenjor" class="clickable-header">
+                    {{ t.ingenjörsprogram }} {{ showIngenjor ? '▲' : '▼' }}
+                  </th>
+                </tr>
+                <tbody v-if="showIngenjor">
+                  <tr v-for="program in ingenjorsprogram" :key="program.path">
+<td>
+  <a href="#" @click.prevent="openProgram(program)">
+    {{ getProgramName(program) }}
+  </a>
+</td>
+
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-column">
+              <table>
+                <tr>
+                  <th v-on:click="showKandidat = !showKandidat" class="clickable-header">
+                    {{ t.Kandidatprogram }} {{ showKandidat ? '▲' : '▼' }}
+                  </th>
+                </tr>
+                <tbody v-if="showKandidat">
+                  <tr v-for="program in kandidatprogram" :key="program.path">
+<td>
+  <a href="#" @click.prevent="openProgram(program)">
+    {{ getProgramName(program) }}
+  </a>
+</td>
+
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-column">
+              <table>
+                <tr>
+                  <th v-on:click="showMaster = !showMaster" class="clickable-header">
+                    {{ t.Masterprogram }} {{ showMaster ? '▲' : '▼' }}
+                  </th>
+                </tr>
+                <tbody v-if="showMaster">
+                  <tr v-for="program in masterprogram" :key="program.path">
+<td>
+  <a href="#" @click.prevent="openProgram(program)">
+    {{ getProgramName(program) }}
+  </a>
+</td>
+
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
 
         <div v-else-if="activeTab === 'valkompass'">
-          <h2>Valkompass</h2>
-          <p>Här kan du lägga redigering av frågor och programvikter.</p>
+          <h2>{{ t.valkompass }}</h2>
+          <p>{{ t.program_valkompass }}</p>
         </div>
 
         <div v-else-if="activeTab === 'translations'">
-          <h2>Översättningar</h2>
-          <p>Här kan du uppdatera svenska och engelska texter i translations.json.</p>
+          <h2>{{ t.Översättningar }}</h2>
+          <p>{{ t.transl }}</p>
+        </div>
+
+        <div v-else-if="activeTab === 'chatt'">
+          <h2>{{ t.chatt }}</h2>
+          <p>{{ t.chat_descr }}.</p>
         </div>
       </div>
     </div>
   </div>
 </template>
 
+
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import translations from '@/data/translations.json'
+import programNamesSv from '../../server/data/program_names_sv.json'
+import programNamesEn from '../../server/data/program_names_en.json'
+import io from 'socket.io-client'
+
+
+const getProgramName = (program) => {
+ const code = program.path.split('/').pop()
+const names = language.value === 'en' ? namesEn.value : namesSv.value
+const entry = names[code]
+
+  if (Array.isArray(entry)) {
+    return entry[0] || program.name
+  }
+
+  return entry || program.name
+}
+
+
+const language = ref(localStorage.getItem('language') || 'sv')
+const t = computed(() => translations[language.value] || {})
+
+const toggleLanguage = () => {
+  language.value = language.value === 'sv' ? 'en' : 'sv'
+  localStorage.setItem('language', language.value)
+}
 
 const isLoggedIn = ref(false)
 const password = ref('')
 const error = ref('')
 const activeTab = ref('programs')
 
+const showIngenjor = ref(false)
+const showKandidat = ref(false)
+const showMaster = ref(false)
+
+const ingenjorsprogram = [
+  { name: "Civilingenjörsprogrammet i elektroteknik", path: "/program/TEL2Y" },
+  { name: "Civilingenjörsprogrammet i energisystem", path: "/program/TES2Y" },
+  { name: "Civilingenjörsprogrammet i industriell ekonomi", path: "/program/TIE2Y" },
+  { name: "Civilingenjörsprogrammet i informationsteknologi", path: "/program/TIT2Y" },
+  { name: "Civilingenjörsprogrammet i kemiteknik", path: "/program/TKT2Y" },
+  { name: "Civilingenjörsprogrammet i miljö- och vattenteknik", path: "/program/TMV2Y" },
+  { name: "Civilingenjörsprogrammet i molekylär bioteknik", path: "/program/TMB2Y" },
+  { name: "Civilingenjörsprogrammet i system i teknik och samhälle", path: "/program/TST2Y" },
+  { name: "Civilingenjörsprogrammet i teknisk fysik", path: "/program/TTF2Y" },
+  { name: "Civilingenjörsprogrammet i teknisk fysik med materialvetenskap", path: "/program/TTM2Y" },
+  { name: "Civilingenjörsprogrammet i teknisk matematik", path: "/program/teknisk-matematik" },
+  { name: "Högskoleingenjörsprogrammet i byggteknik", path: "/program/TBY1Y" },
+  { name: "Högskoleingenjörsprogrammet i elektroteknik", path: "/program/TEL1Y" },
+  { name: "Högskoleingenjörsprogrammet i maskinteknik", path: "/program/TMA1Y" },
+  { name: "Högskoleingenjörsprogrammet i medicinsk teknik", path: "/program/TME1Y" },
+  { name: "Landskapsingenjörsprogrammet – Uppsala", path: "/program/landskapsingenjor" }
+]
+
+const kandidatprogram = [
+  { name: "Kandidatprogram i biologi/molekylärbiologi", path: "/program/TBM1K" },
+  { name: "Kandidatprogram i datavetenskap", path: "/program/TDV1K" },
+  { name: "Kandidatprogram i energiomställning", path: "/program/TEO1K" },
+  { name: "Kandidatprogram i fysik", path: "/program/TFY1K" },
+  { name: "Kandidatprogram i geovetenskap", path: "/program/TGE1K" },
+  { name: "Kandidatprogram i kemi", path: "/program/TKE1K" },
+  { name: "Kandidatprogram i ledarskap", path: "/program/TKV1K" },
+  { name: "Kandidatprogram i matematik", path: "/program/TMA1K" }
+]
+
+const masterprogram = [
+  { name: "Masterprogram i analytisk kemi", path: "/program/TAK2M" },
+  { name: "Masterprogram i batteriteknik och energilagring", path: "/program/TBT2M" },
+  { name: "Masterprogram i bildanalys och maskininlärning", path: "/program/TDA2M_BIMA" },
+  { name: "Masterprogram i bioinformatik", path: "/program/TBK2M" },
+  { name: "Masterprogram i biologi", path: "/program/TBI2M" },
+  { name: "Masterprogram i dataanalys", path: "/program/TDA2M" },
+  { name: "Masterprogram i datavetenskap", path: "/program/TDV2M" },
+  { name: "Masterprogram i elektriska framdrivningssystem", path: "/program/TEF2M" },
+  { name: "Masterprogram i evolutionsbiologi", path: "/program/TEB2M" },
+  { name: "Masterprogram i fysik", path: "/program/TFY2M" },
+  { name: "Masterprogram i förnybar elgenerering", path: "/program/TFE2M" },
+  { name: "Masterprogram i geovetenskap", path: "/program/TGV2M" },
+  { name: "Masterprogram i hållbar och innovativ hantering av naturresurser", path: "/program/THH2M" },
+  { name: "Masterprogram i hållbar utveckling", path: "/program/THU2M" },
+  { name: "Masterprogram i hållbar utveckling av kustområden", path: "/program/master-hallbar-utveckling-av-kustomraden" },
+  { name: "Masterprogram i inbyggda system", path: "/program/TIS2M" },
+  { name: "Masterprogram i industriell ledning och innovation", path: "/program/TIL2M" },
+  { name: "Masterprogram i kemi", path: "/program/TKE2M" },
+  { name: "Masterprogram i kvantteknologi", path: "/program/TKT2M" },
+  { name: "Masterprogram i matematik", path: "/program/TMA2M" },
+  { name: "Masterprogram i materialvetenskap", path: "/program/TMV2M" },
+  { name: "Masterprogram i paleobiologi", path: "/program/TPA2M" },
+  { name: "Masterprogram i tillämpad beräkningsvetenskap", path: "/program/master-tillampad-berakningsvetenskap" },
+  { name: "Magisterprogram i vindkraftsprojektering", path: "/program/TVP2N" }
+]
+
+
 const tabs = [
   { id: 'programs', label: 'Program' },
   { id: 'valkompass', label: 'Valkompass' },
-  { id: 'translations', label: 'Översättningar' }
+  { id: 'translations', label: 'Översättningar' },
+  { id: 'chatt', label: 'Chatt' }
 ]
 
 const login = () => {
@@ -94,6 +276,42 @@ const login = () => {
 const logout = () => {
   isLoggedIn.value = false
 }
+
+const socket = io('localhost:3000')
+const saveStatus = ref('')
+
+socket.on('saved', (message) => {
+  saveStatus.value = message
+})
+
+const namesSv = ref({ ...programNamesSv })
+const namesEn = ref({ ...programNamesEn })
+
+const selectedCode = ref('')
+const editSv = ref('')
+const editEn = ref('')
+
+const openProgram = (program) => {
+  const code = program.path.split('/').pop()
+  const sv = namesSv.value[code]
+  const en = namesEn.value[code]
+
+  selectedCode.value = code
+  editSv.value = Array.isArray(sv) ? (sv[0] || program.name) : (sv || program.name)
+  editEn.value = Array.isArray(en) ? (en[0] || program.name) : (en || program.name)
+  saveStatus.value = ''
+}
+
+const saveProgram = () => {
+  const code = selectedCode.value
+
+  namesSv.value[code] = Array.isArray(namesSv.value[code]) ? [editSv.value] : editSv.value
+  namesEn.value[code] = Array.isArray(namesEn.value[code]) ? [editEn.value] : editEn.value
+
+  socket.emit('saveProgram', { code, sv: editSv.value, en: editEn.value })
+}
+
+
 </script>
 
 <style scoped>
@@ -228,4 +446,57 @@ h1, h2 {
   color: #F7F3EB;
   cursor: pointer;
 }
+
+.language-flag {
+  position: fixed;
+  top: 24px;
+  right: 30px;
+  z-index: 110;
+  width: clamp(40px, 6vw, 90px);
+  height: auto;
+  padding: clamp(4px, 0.7vw, 10px);
+  cursor: pointer;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.tables-container {
+  display: flex;
+  gap: clamp(5px, 1vw,10px);                      /* Luft mellan tabellerna */
+  width: 80%;              /* Så de inte blir för utspridda */
+  margin: 30px auto;              /* Centrerar hela paketet på sidan */
+  text-align: left;
+  padding: clamp(10px, 2vw, 30px);
+  box-sizing: border-box;
+align-items: flex-start;
+
+
+}
+
+.table-column {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  flex: 1;
+  font-family: 'DM Sans', sans-serif;
+  text-align: left;        /* Vänsterställer texten snyggt i varje kolumn */
+  background-color: #9AB099;  /* Svag bakgrundsfärg så rutan lyfts fram */
+  padding: clamp(5px, 0.6vw, 8px)
+           clamp(8px, 1vw, 16px);
+  border-radius: 10px;
+  font-size: clamp(12px, 1.1vw, 16px);
+}
+
+
+.table-column td a {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.table-column td a:hover {
+  opacity: 0.75;
+}
+
+
+
 </style>
