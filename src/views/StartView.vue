@@ -2,7 +2,18 @@
 <div class="start-page">
   <header>
     <div class="logo">
-      <img src="/img/Uppsala_logo.png">
+
+      <video
+        ref="pendulum"
+        class="banner-video"
+        src="/img/Guldpendel.mp4"
+        autoplay
+        muted
+        loop
+        playsinline>
+      </video>
+      <img src="/img/Uppsala-logo.png">
+
       {{ t.university }}
       {{ t.faculty }}
     </div>
@@ -311,12 +322,51 @@ computed: {
   mounted() {
     window.addEventListener('scroll', this.handleScroll)
     this.handleScroll()
+    this.trackPendulum()
   },
 
   beforeUnmount() {
     window.removeEventListener('scroll', this.handleScroll)
+    this.stopTrackingPendulum()
   },
   methods: {
+
+    trackPendulum() {
+      const video = this.$refs.pendulum
+
+      const useVideoFrames = 
+        typeof video.requestVideoFrameCallback === 'function'
+      
+        let frameId
+
+        const update = (_, frame) => {
+          const time = frame?.mediaTime ?? video.currentTime
+
+          const phase = 2 * Math.PI * time / (video.duration || 6)
+          const swing = Math.cos(phase)
+
+          const x = swing * (0.445 - 0.02 * swing * swing)
+          const y = 1 - swing * swing
+
+          video.style.setProperty('--pan-x', x)
+          video.style.setProperty('--pan-y', y)
+
+          frameId = useVideoFrames
+            ? video.requestVideoFrameCallback(update)
+            : window.requestAnimationFrame(update)
+        }
+
+        update()
+
+        this.stopTrackingPendulum = () => {
+          if (useVideoFrames) {
+            video.cancelVideoFrameCallback(frameId)
+
+          } else {
+            window.cancelAnimationFrame(frameId)
+          }
+        }
+    }, 
 
     handleScroll() {
       const gamesSection = document.getElementById('games')
@@ -378,9 +428,10 @@ computed: {
   }
 
   .start-page {
+    position: relative;
     background-image:
       linear-gradient(rgba(31, 58, 51, 0.5), rgba(31, 58, 51, 0.5)),
-      url("/img/Angan.webp");
+      url("/img/Ångan.webp");
 
     background-size: cover;
     background-position: center;
@@ -393,21 +444,26 @@ computed: {
     overflow-x: clip;
   }
 
-  .header {
+  .start-page > header {
     background-color: transparent;
     width: 100%;
+
+    --pendulum-gap: 12px;
+    --pendulum-zoom: 1.15;
+    --extra: clamp(0px, max(100vw, 1440px - 55vw) * var(--pendulum-zoom) - 100vw, 300vw);
+
+    overflow: hidden;
+    padding-top: clamp(70px, 10vw, 150px);
+    padding-bottom: calc(var(--pendulum-gap) + 18% + var(--extra) * 0.225 + 12px);
 
   }
   .logo {
 
-    background-image:
-      linear-gradient(rgba(252, 254, 253, 0.55), rgba(253, 253, 253, 0.55)),
-      url("/img/Ångan.webp");
-
-    background-attachment: fixed;
-    background-size: cover;
-    background-position: center;
-    padding: clamp(40px, 12vw, 180px) clamp(15px, 13vw, 200px);
+    position: relative;
+    overflow: visible;
+    isolation: isolate;
+    background-color: #000;
+    padding: 0 clamp(15px, 13vw, 200px);
     margin: 0;
     width: 100%;
     box-sizing: border-box;
@@ -419,9 +475,9 @@ computed: {
       font-family: 'Libre Caslon Display', serif;
       rem: 2px;
       letter-spacing: 0.15em;
-      font-size: clamp(18px, 3.2vw, 48px);
+      font-size: clamp(30px, 3.2vw, 48px);
       font-weight:bold;
-      color: #1F3A33;
+      color: #8e1b1b;
   }
 
   
@@ -431,6 +487,37 @@ computed: {
     vertical-align: bottom;
     margin-right: 0.5rem; 
     flex-shrink: 0;
+  }
+
+  .banner-video {
+    position: absolute;
+    
+    top: calc(100% + var(--pendulum-gap));
+    left: 50%;
+
+
+    
+    width: calc(100% + var(--extra));
+    max-width: none;
+    height: auto;
+    aspect-ratio: 16 / 9;
+
+    transform: translate(
+      calc(-50% + var(--extra) * var(--pan-x, 0.425)),
+      calc(-32.6% - (4vw + var(--extra) * var(--pan-y, 0)))
+    );
+
+    pointer-events: none;
+    z-index: -2;
+
+  }
+
+  .logo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(253, 253, 253, 0);
+    z-index: -1;
   }
 
 @media screen and (max-width:50em) {
@@ -451,7 +538,7 @@ computed: {
   display: flex;
   gap: clamp(5px, 1vw,10px);                      /* Luft mellan tabellerna */
   width: 80%;              /* Så de inte blir för utspridda */
-  margin: 30px auto;              /* Centrerar hela paketet på sidan */
+  margin: 0 auto 20px;              /* Centrerar hela paketet på sidan */
   text-align: left;
   padding: clamp(10px, 2vw, 30px);
   box-sizing: border-box;
@@ -480,12 +567,15 @@ h1, h3, th, td {
 .intro-text {
   font-family: 'Libre Caslon Display', serif;
   font-size: clamp(18px, 1.8vw, 27px);
-  padding: clamp(25px, 5vw, 80px);
+  padding: clamp(15px, 2vw, 30px) clamp(25px, 5vw, 80px);
+  margin: 0;
   color: #9AB099
+  
 }
 
 .welcome-text {
   padding: clamp(35px, 10vw, 150px);
+  margin: 0;
 }
 
 #games {
@@ -500,7 +590,7 @@ h1, h3, th, td {
 
 /* Rubriken ovanför knapparna */
 .games-heading {
-  margin-bottom: clamp(25px, 4vw, 50px);
+  margin-bottom: clamp(15px, 2vw, 30px);
 }
 
 .games-heading h2 {
@@ -542,7 +632,7 @@ h1, h3, th, td {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding-top: clamp(40px, 8vw, 100px);
+  padding-top: clamp(150px, 20vw, 270px);
 }
 
 /* Grundläggande utseende för båda knapparna */
@@ -578,15 +668,15 @@ h1, h3, th, td {
 
 /* Den stora knappen */
 .card-large {
-  width: clamp(220px, 30vw, 420px);
-  min-height: clamp(170px, 23vw, 290px);
+  width: clamp(250px, 34vw, 480px);
+  min-height: clamp(195px, 26vw, 330px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
 }
 
 /* Den lilla knappen */
 .card-small {
-  width: clamp(170px, 22vw, 300px);
-  min-height: clamp(120px, 16vw, 190px);
+  width: clamp(195px, 25vw, 345px);
+  min-height: clamp(140px, 18vw, 220px);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
 }
 
@@ -651,7 +741,7 @@ h1, h3, th, td {
 @media screen and (max-width: 700px) {
   .games-grid {
     grid-template-columns: 1fr;
-    gap: 35px;
+    gap: 25px;
   }
 
   .right-block {
@@ -661,7 +751,7 @@ h1, h3, th, td {
   .card-large,
   .card-small {
     width: 100%;
-    min-height: 160px;
+    min-height: 185px;
   }
 
   .game-info {
@@ -677,6 +767,11 @@ h1, h3, th, td {
 }
 
 .toolbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -687,7 +782,7 @@ h1, h3, th, td {
   min-height: clamp(60px, 10vw, 150px);
   gap: clamp(5px, 1.3vw, 20px);
 
-  background-color: #394c45;
+  background-color: transparent;
   width: 100%;
   box-sizing: border-box;
 }
@@ -862,9 +957,11 @@ h1, h3, th, td {
 .start-page > p,
 .start-page > section,
 .tables-container,
-.start-page {
-  background-color: transparent !important;
+.start-page,
+.main-content {
+  background: #000;
 }
+  
 
 
 </style>
