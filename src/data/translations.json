@@ -85,15 +85,6 @@
 "chat_descr": "Här kan du chatta med nya elever och hjälpa de hitta rätt vägval",
 "program_valkompass": "Här kan du lägga redigering av frågor och programvikter.",
 "inlog": "Logga in för att hantera innehåll på sidan.",
-
-
-    
-    
-
-    "1Y": "Högskoleingenjör - 180hp",
-    "1K": "Kandidat - 180hp",
-    "2M": "Master - 120hp",
-    "2N": "Magister - 60hp",
     "livechatt": "Livechatt",
     "chat_subtitle": "Chatta i realtid med lärare eller student på fakulteten.",
     "ditt_namn": "Ditt namn",
@@ -109,8 +100,14 @@
     "skriv_meddelande": "Skriv ett meddelande...",
     "skicka": "Skicka",
     "blivande_student": "Blivande student",
-    "anslot_chatten": "anslöt till chatten."
-
+    "anslot_chatten": "anslöt till chatten.",
+    "chat_online": "Online just nu",
+    "chat_heading": "Har du frågor om våra utbildningar?",
+    "chat_teachers_title": "Lärare:",
+    "chat_teachers_desc": "Behörighet, studieplaner och karriärmöjligheter.",
+    "chat_students_title": "Nuvarande studenter:",
+    "chat_students_desc": "Studentliv, nationer och hur plugget faktiskt är i Uppsala.",
+    "chat_hours": "Öppet mån–fre 09:00–16:00"
   },
   "en": {
     "university": "UPPSALA UNIVERSITY",
@@ -198,11 +195,6 @@
 "chat_descr": "Here you can chat with new studnets and help them chose education",
 "program_valkompass": "Here you can edit program weights",
 "inlog": "Log in to adjust the content on the side",
-
-    "1Y": "Bachelor of Science in Engineering - 180 credits",
-    "1K": "Bachelor's - 180 credits",
-    "2M": "Master's (2-year) - 120 credits",
-    "2N": "Master's (1-year) - 60 credits",
     "livechatt": "Live Chat",
     "chat_subtitle": "Chat in real time with teachers or students at the faculty.",
     "ditt_namn": "Your name:",
@@ -218,6 +210,13 @@
     "skriv_meddelande": "Write a message...",
     "skicka": "Send",
     "blivande_student":"Prospective student",
-    "anslot_chatten": "joined the chat."
+    "anslot_chatten": "joined the chat.",
+    "chat_online": "Online right now",
+    "chat_heading": "Have questions about our programs?",
+    "chat_teachers_title": "Teachers:",
+    "chat_teachers_desc": "Eligibility, study plans and career paths.",
+    "chat_students_title": "Current students:",
+    "chat_students_desc": "Student life, nations and everyday studies in Uppsala.",
+    "chat_hours": "Mon–Fri 09:00–16:00 (CET)"
   }
 }
