@@ -85,11 +85,9 @@
     "byt_rum": "Byt rum",
     "inga_meddelanden": "Inga meddelanden än. Skriv din första fråga nedan!",
     "skriv_meddelande": "Skriv ett meddelande...",
-    "skicka": "Skicka"
-
-    
-    
-
+    "skicka": "Skicka",
+    "blivande_student": "Blivande student",
+    "anslot_chatten": "anslöt till chatten."
 
   },
   "en": {
@@ -178,6 +176,8 @@
     "byt_rum": "Change room",
     "inga_meddelanden": "No messages yet. Write your first question below!",
     "skriv_meddelande": "Write a message...",
-    "skicka": "Send"
+    "skicka": "Send",
+    "blivande_student":"Prospective student",
+    "anslot_chatten": "joined the chat."
   }
 }

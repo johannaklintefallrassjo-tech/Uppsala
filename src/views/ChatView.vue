@@ -1,54 +1,62 @@
 <template>
     <div class="chat-page">
         <router-link to="/" class="btn-back-home">
-            ← Tillbaka
+            ← {{t.Tillbaka}}
         </router-link>
+
+        <img
+           @click="toggleLanguage"
+            :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
+            :alt="t.flagAlt"
+            style="cursor: pointer; height: 63px; width: 90px; padding: 10px"
+            class="language_flag"
+        />
         
         <div v-if="!isLoggedIn" class="login-box">
-            <h1> Livechatt </h1>
+            <h1> {{t.livechatt}} </h1>
             <p class="subtitle">
-                Chatta i realtid med lärare eller student på fakulteten.
+                {{t.chat_subtitle}}
             </p>
 
             <div class="form-group">
-                <label>Ditt namn:</label>
+                <label>{{t.ditt_namn}}:</label>
                 <input 
                     v-model="name" 
                     type="text" 
-                    placeholder="Skriv ditt namn..." 
+                    :placeholder="t.skriv_namn"
                     @keyup.enter="joinChat"
                 />
             </div>
 
             <div class="form-group">
-                <label>Välj chattrum</label>
+                <label>{{t.valj_chattrum}}</label>
                 <select v-model="room">
-                    <option value="Lärare">Chatta med lärare</option>
-                    <option value="Studerande">Chatta med studenter</option>
+                    <option value="Lärare">{{t.chatta_larare}}</option>
+                    <option value="Studerande">{{t.chatta_studenter}}</option>
                 </select>
             </div>
 
             <button @click="joinChat" :disabled="!name.trim()">
-                Gå in i chatten →
+                {{t.ga_in_chatt}} →
             </button>
         </div>
 
         <div v-else class="chat-card chat-box">
             <div class="chat-header">
                 <div>
-                    <h2>Rum: {{ roomLabel }} </h2>
+                    <h2>{{t.rum}} {{ roomLabel }} </h2>
                     <span class="user-info">
-                        Inloggad som <strong> {{ name }}</strong> ({{ role }})
+                        {{t.inloggad_som}} <strong> {{ name }}</strong> ({{ t.blivande_student }})
                     </span>
                 </div>
                 <button class="btn-secondary" @click="isLoggedIn = false">
-                    Byt rum
+                    {{t.byt_rum}}
                 </button>
             </div>
         
             <div class="messages-list" ref="messagesBox">
                 <p v-if="messages.length === 0" class="empty-msg">
-                    Inga meddelanden än. Skriv din första fråga nedan!
+                    {{t.inga_meddelanden}}
                 </p>
 
                 <div 
@@ -62,7 +70,9 @@
                         }
                     ]"
                 >
-                    <em v-if="msg.system">{{ msg.text }}</em>
+                    <em v-if="msg.system">
+                        {{ msg.name }} ({{ msg.role === 'Blivande student' ? t.blivande_student : msg.role }}) {{ t.anslot_chatten }}
+                    </em>
                     <template v-else>
                         <div class="msg-meta">
                             <strong>{{ msg.name }}</strong>
@@ -78,10 +88,10 @@
                 <input 
                     v-model="newMessage" 
                     type="text" 
-                    placeholder="Skriv ett meddelande..."
+                    :placeholder= "t.skriv_meddelande"
                 />
                 <button type="submit" class="btn-primary" :disabled="!newMessage.trim()">
-                    Skicka
+                    {{t.skicka}}
                 </button>
             </form>
         </div>
@@ -90,12 +100,14 @@
 
 <script>
 import io from 'socket.io-client';
+import translations from '@/data/translations.json';
 const socket = io('localhost:3000'); 
 
 export default {
     name: 'ChatView',
     data() {
         return{
+            language: 'sv',
             isLoggedIn: false,
             name: '',
             role: 'Blivande student',
@@ -105,10 +117,13 @@ export default {
         }
     },
     computed: {
+        t(){
+            return translations[this.language] || {}
+        },
         roomLabel(){
             const labels = {
-                Lärare: 'Chatta med lärare',
-                Studerande: 'Chatta med studenter'
+                Lärare: this.t.chatta_larare,
+                Studerande: this.t.chatta_studenter
             }
         return labels[this.room] || this.room
         }
@@ -116,7 +131,7 @@ export default {
     created(){
         socket.on('chatHistory', (history) => {
             this.messages = history;
-            this.scrollToBottomI()
+            this.scrollToBottom()
         })
         socket.on('newChatMessage', (msg) => {
             this.messages.push(msg);
@@ -124,6 +139,9 @@ export default {
         })
     },
     methods:{
+        toggleLanguage(){
+            this.language = this.language === 'sv' ? 'en' : 'sv'
+        },
         joinChat(){
             if (!this.name.trim()) return;
             this.messages = [];
@@ -375,5 +393,21 @@ export default {
   background-color: #1F3A33;
   color: #F7F3EB;
   cursor: pointer;
+}
+
+.language_flag {
+  position: fixed;
+  bottom: 24px;
+  left: 30px;
+  z-index: 110;
+  width: 52px;
+  height: 36px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.language_flag:hover {
+  transform: scale(1.05);
 }
 </style>
