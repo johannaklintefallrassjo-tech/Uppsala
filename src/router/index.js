@@ -50,7 +50,8 @@ const router = createRouter({
   path: '/admin',
   name: 'admin',
   component: () => import('../views/AdminView.vue')
-}
+},
+{ path: '/chat', name: 'ChatView', component: () => import('../views/ChatView.vue') }
   ]
 })
 
