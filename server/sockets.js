@@ -53,7 +53,8 @@ function sockets(io, socket, data, staticData) {
   io.to(room).emit('newChatMessage', {
     id: Date.now(),
     system: true,
-    text: `${name} (${role}) anslöt till chatten.`
+    name,
+    role
   });
 });
 

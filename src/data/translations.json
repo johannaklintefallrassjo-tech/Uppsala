@@ -68,6 +68,7 @@
     "Läsår": "Läsår",
     "Studieplan": "Studieplan",
     "2Y": "Civilingenjör - 300hp",
+<<<<<<< HEAD
 "1Y": "Högskoleingenjör - 180hp",
 "1K": "Kandidat - 180hp",
 "2M": "Master - 120hp",
@@ -90,6 +91,28 @@
     
     
 
+=======
+    "1Y": "Högskoleingenjör - 180hp",
+    "1K": "Kandidat - 180hp",
+    "2M": "Master - 120hp",
+    "2N": "Magister - 60hp",
+    "livechatt": "Livechatt",
+    "chat_subtitle": "Chatta i realtid med lärare eller student på fakulteten.",
+    "ditt_namn": "Ditt namn:",
+    "skriv_namn": "Skriv ditt namn...",
+    "valj_chattrum": "Välj chattrum",
+    "chatta_larare": "Chatta med lärare",
+    "chatta_studenter": "Chatta med studenter",
+    "ga_in_chatt": "Gå in i chatten →",
+    "rum": "Rum:",
+    "inloggad_som": "Inloggad som",
+    "byt_rum": "Byt rum",
+    "inga_meddelanden": "Inga meddelanden än. Skriv din första fråga nedan!",
+    "skriv_meddelande": "Skriv ett meddelande...",
+    "skicka": "Skicka",
+    "blivande_student": "Blivande student",
+    "anslot_chatten": "anslöt till chatten."
+>>>>>>> 8fcdbb042b3e00fed5ffcdc2042bf52228e10dc3
 
   },
   "en": {
@@ -161,6 +184,7 @@
     "Läsår": "Year",
     "Studieplan": "Course plan",
     "2Y": "Master of Science in Engineering - 300 credits",
+<<<<<<< HEAD
 "1Y": "Bachelor of Science in Engineering - 180 credits",
 "1K": "Bachelor's - 180 credits",
 "2M": "Master's (2-year) - 120 credits",
@@ -179,5 +203,27 @@
 "program_valkompass": "Here you can edit program weights",
 "inlog": "Log in to adjust the content on the side"
 
+=======
+    "1Y": "Bachelor of Science in Engineering - 180 credits",
+    "1K": "Bachelor's - 180 credits",
+    "2M": "Master's (2-year) - 120 credits",
+    "2N": "Master's (1-year) - 60 credits",
+    "livechatt": "Live Chat",
+    "chat_subtitle": "Chat in real time with teachers or students at the faculty.",
+    "ditt_namn": "Your name:",
+    "skriv_namn": "Enter your name...",
+    "valj_chattrum": "Choose chat room",
+    "chatta_larare": "Chat with teachers",
+    "chatta_studenter": "Chat with students",
+    "ga_in_chatt": "Enter chat →",
+    "rum": "Room:",
+    "inloggad_som": "Logged in as",
+    "byt_rum": "Change room",
+    "inga_meddelanden": "No messages yet. Write your first question below!",
+    "skriv_meddelande": "Write a message...",
+    "skicka": "Send",
+    "blivande_student":"Prospective student",
+    "anslot_chatten": "joined the chat."
+>>>>>>> 8fcdbb042b3e00fed5ffcdc2042bf52228e10dc3
   }
 }
