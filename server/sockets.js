@@ -1,49 +1,81 @@
+const chatHistory = {};
+const fs = require('fs')
+const path = require('path')
+
+
 function sockets(io, socket, data, staticData) {
-  
+
   socket.on('getUILabels', function(lang) {
     socket.emit('uiLabels', staticData.getUILabels(lang));
   });
 
-  socket.on('getRandomCourseQuestion', function(lang) {
-    socket.emit('randomCourseQuestion', staticData.getRandomCourseQuestion(lang));
-  });
+  socket.on('saveProgram', ({ code, sv, en }) => {
+    const svPath = path.join(__dirname, 'data', 'program_names_sv.json')
+    const enPath = path.join(__dirname, 'data', 'program_names_en.json')
+
+    const svData = JSON.parse(fs.readFileSync(svPath, 'utf-8'))
+    const enData = JSON.parse(fs.readFileSync(enPath, 'utf-8'))
+
+    svData[code] = Array.isArray(svData[code]) ? [sv] : sv
+    enData[code] = Array.isArray(enData[code]) ? [en] : en
+
+    fs.writeFileSync(svPath, JSON.stringify(svData, null, 2), 'utf-8')
+    fs.writeFileSync(enPath, JSON.stringify(enData, null, 2), 'utf-8')
+
+    socket.emit('saved', `Sparade ${code}!`)
+  })
+
+  // Spara en översättning (sv + en)
+  socket.on('saveTranslation', ({ key, sv, en }) => {
+    const filePath = path.join(__dirname, '..', 'src', 'data', 'translations.json')
+    const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'))
+
+    data.sv[key] = sv
+    data.en[key] = en
+
+    fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8')
+    socket.emit('saved', `Sparade "${key}"!`)
+  })
+
+
   socket.on('getKompassPrograms', function(lang){
     socket.emit('kompassPrograms', staticData.getProgramsForKompass(lang));
-  })
-
-  socket.on('createPoll', function(d) {
-    data.createPoll(d.pollId, d.lang)
-    socket.emit('pollData', data.getPoll(d.pollId));
   });
-
-  socket.on('addQuestion', function(d) {
-    data.addQuestion(d.pollId, {q: d.q, a: d.a});
-    socket.emit('questionUpdate', data.activateQuestion(d.pollId));
+  
+  //realtidschat 
+  socket.on('joinChat',({room, name, role}) => {
+  socket.join(room);
+  if (!chatHistory[room]) {
+    chatHistory[room] = [];
+  }
+  socket.emit('chatHistory', chatHistory[room]);
+  
+  io.to(room).emit('newChatMessage', {
+    id: Date.now(),
+    system: true,
+    name,
+    role
   });
+});
 
-  socket.on('joinPoll', function(pollId) {
-    socket.join(pollId);
-    socket.emit('questionUpdate', data.activateQuestion(pollId))
-    socket.emit('submittedAnswersUpdate', data.getSubmittedAnswers(pollId));
-  });
+socket.on('sendChatMessage', ({room, name, role, text}) => {
+  const message = {
+    id: Date.now(),
+    name,
+    role,
+    text,
+    time: new Date().toLocaleTimeString('sv-SE', {
+      hour: '2-digit',
+      minute: '2-digit'
+    })
+  };
 
-  socket.on('participateInPoll', function(d) {
-    data.participateInPoll(d.pollId, d.name);
-    io.to(d.pollId).emit('participantsUpdate', data.getParticipants(d.pollId));
-  });
-  socket.on('startPoll', function(pollId) {
-    io.to(pollId).emit('startPoll');
-  })
-  socket.on('runQuestion', function(d) {
-    let question = data.activateQuestion(d.pollId, d.questionNumber);
-    io.to(d.pollId).emit('questionUpdate', question);
-    io.to(d.pollId).emit('submittedAnswersUpdate', data.getSubmittedAnswers(d.pollId));
-  });
-
-  socket.on('submitAnswer', function(d) {
-    data.submitAnswer(d.pollId, d.answer);
-    io.to(d.pollId).emit('submittedAnswersUpdate', data.getSubmittedAnswers(d.pollId));
-  }); 
+  if (!chatHistory[room]) {
+    chatHistory[room] = [];
+  }
+  chatHistory[room].push(message);
+  io.to(room).emit('newChatMessage', message);
+});
+  
 }
-
 export { sockets };
