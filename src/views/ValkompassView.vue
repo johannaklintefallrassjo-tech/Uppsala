@@ -6,10 +6,9 @@
       </router-link>
 
       <img
-@click="toggleLanguage"
+      @click="toggleLanguage"
       :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
       :alt="t.flagAlt"
-       style="cursor: pointer; height:63px;width:90px; padding: 10px" 
        class="language_flag"
 
       />
@@ -1077,9 +1076,11 @@ export default {
   position: fixed;
   bottom: 24px;
   left: 30px;
-  z-index: 110;
-  width: 52px;
-  height: 36px;
+  z-index: 9999;
+  width: 90px;
+  height: 63px;
+  padding: 10px;
+  box-sizing: content-box;
   border-radius: 4px;
   cursor: pointer;
   transition: transform 0.2s ease;

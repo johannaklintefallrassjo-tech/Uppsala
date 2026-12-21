@@ -8,7 +8,6 @@
                     @click="toggleLanguage"
                     :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
                     :alt="t.flagAlt"
-                    style="cursor: pointer; height: 40px; width: 90px; padding: 10px"
                     class="language_flag"
 
                 >
@@ -244,12 +243,12 @@ const studyPlan = computed(() => {
 
 .program-image {
     width: 100%;
-    height: 55vh;
+    height: 42vh;
     object-fit: cover;
     border-radius: 10px;
     display: block;
-    margin-top: 80px;
-    margin-bottom: 60px
+    margin-top: 70px;
+    margin-bottom: 24px
 }
 
 .program-description {
@@ -267,6 +266,8 @@ const studyPlan = computed(() => {
     width: 100%;
     display: flex;
     align-items: flex-start;
+    padding-bottom: 90px; 
+    box-sizing: border-box;
 }
 
 .leftview {
@@ -315,7 +316,7 @@ const studyPlan = computed(() => {
 
 .search-box {
     position: relative;
-    desiplay: flex;
+    display: flex;
     flex-direction: row;
     align-items: center;
     gap: 8px;
@@ -438,9 +439,11 @@ const studyPlan = computed(() => {
   position: fixed;
   bottom: 24px;
   left: 30px;
-  z-index: 110;
-  width: 52px;
-  height: 36px;
+  z-index: 9999;
+  width: 90px;
+  height: 63px;
+  padding: 10px;
+  box-sizing: content-box;
   border-radius: 4px;
   cursor: pointer;
   transition: transform 0.2s ease;

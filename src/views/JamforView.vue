@@ -986,8 +986,10 @@ export default {
   bottom: 24px;
   left: 30px;
   z-index: 9999;
-  width: 80px;
-  height: 60px;
+  width: 90px;
+  height: 63px;
+  padding: 10px;
+  box-sizing: content-box;
   border-radius: 4px;
   cursor: pointer;
   transition: transform 0.2s ease;
