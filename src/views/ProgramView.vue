@@ -316,7 +316,7 @@ const studyPlan = computed(() => {
 
 .search-box {
     position: relative;
-    desiplay: flex;
+    display: flex;
     flex-direction: row;
     align-items: center;
     gap: 8px;
