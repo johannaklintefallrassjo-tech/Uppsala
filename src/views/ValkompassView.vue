@@ -1,4 +1,15 @@
 <template> 
+    <header class="page-header">
+      <img
+        class="banner-bg"
+        src="/img/valkompass_header.webp"
+        alt=""
+      />
+      <div class="logo">
+        {{t.valkompass}}
+      </div>
+    </header>
+
     <div :class="['kompass-page', {'kompass-result-mode' : isFinished }]">
 
       <router-link to="/" class="btn-back-home">
@@ -224,6 +235,10 @@ export default {
         socket.on('kompassPrograms', (serverPrograms) => {
         this.programs = serverPrograms
         })
+  },
+
+  mounted() {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   },
 
   computed:{
@@ -1073,19 +1088,16 @@ export default {
 }
 
 .language_flag {
-  position: fixed;
-  top: 17px;
-  left: 130px;
+position: fixed;
+  bottom: 24px;
+  left: 30px;
   z-index: 9999;
-
-  width: clamp(46px, 5vw, 48px);
-  height: auto;
+  width: 90px;
+  height: 63px;
   padding: 10px;
   box-sizing: content-box;
-  border-radius: 15px;
+  border-radius: 4px;
   cursor: pointer;
-
-  opacity: 0.85;
   transition: transform 0.2s ease;
 
 }
@@ -1114,5 +1126,58 @@ export default {
   z-index: 100;
   pointer-events: none;
 }
+
+
+.page-header {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 60px clamp(15px, 13vw, 200px);
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+}
+
+.banner-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.logo {
+ text-transform: uppercase;
+      position: relative;
+    overflow: visible;
+    background-color: transparent;
+    padding: 0 clamp(15px, 13vw, 200px);
+    margin: 0;
+    width: 100%;
+    top: -5vh;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+      font-family: 'Libre Caslon Display', serif;
+      rem: 2px;
+      letter-spacing: 0.2em;
+      font-size: clamp(60px, 6vw, 100px);
+      font-weight:700;
+      text-decoration: none;
+      color: white;
+}
+
+
+
+
 
 </style>

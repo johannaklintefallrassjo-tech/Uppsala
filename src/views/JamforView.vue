@@ -249,6 +249,9 @@ export default {
       subjectColorMap: {}
     }
   },
+    mounted() {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  },
   computed: {
      t() {
       return translations[this.language] || {}
@@ -624,17 +627,24 @@ export default {
   text-align: center;
   text-transform: uppercase;
   font-family: 'Libre Caslon Display', serif;
-  font-size: clamp(22px, 2.5vw, 38px);
+  font-size: clamp(60px, 6vw, 100px);
   font-weight: 400;
-  letter-spacing: 0.25em;
+  letter-spacing: 0.2em;
   font-size: 3rem;
   color: var(--green-1);
 }
 
 .logo h1 {
-  margin: 0;
-  font-size: inherit;
-  font-weight: 700;
+  justify-content: center;
+    align-items: center;
+    text-align: center;
+      font-family: 'Libre Caslon Display', serif;
+      rem: 2px;
+      letter-spacing: 0.2em;
+      font-size: clamp(60px, 6vw, 100px);
+      font-weight:700;
+      text-decoration: none;
+      color: #1F3A33;
 }
 
 .jamfor-container {

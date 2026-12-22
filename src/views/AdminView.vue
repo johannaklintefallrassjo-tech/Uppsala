@@ -813,16 +813,17 @@ h1, h2 {
 }
 
 .language-flag {
-  position: fixed;
-  top: 24px;
-  right: 30px;
-  z-index: 110;
-  width: clamp(40px, 6vw, 90px);
-  height: auto;
-  padding: clamp(4px, 0.7vw, 10px);
+position: fixed;
+  bottom: 24px;
+  left: 30px;
+  z-index: 9999;
+  width: 90px;
+  height: 63px;
+  padding: 10px;
+  box-sizing: content-box;
+  border-radius: 4px;
   cursor: pointer;
-  flex-shrink: 0;
-  box-sizing: border-box;
+  transition: transform 0.2s ease;
 }
 
 .tables-container {
