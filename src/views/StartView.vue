@@ -668,7 +668,7 @@ h1, h3, th, td {
 
   transition:
     transform 0.9s ease-in-out,
-    width 0.45s ease,
+    width var(--width-transition, 0.45s ease),
     min-height 0.9s ease-in-out,
     box-shadow 0.45s ease;
 }
@@ -679,13 +679,23 @@ background-image: url("/img/robot.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+  scale: -1 1;
   }
 
+.compass-card h2, .compass-card .figure-compass {
+  scale: -1 1;
+  
+}
+
+
+
 .compare-card {
-   background-image: url("/img/gröna_thinker.png");
-   background-color: black;
-  background-size: cover;
-  background-position: center;
+  --width-transition: 0.9s ease-in-out;
+
+  background-image: url("/img/gröna_thinker.png");
+  background-color: black;
+  background-size: 60% auto;
+  background-position: 95% clamp(12px, 30%, 24px);
   background-repeat: no-repeat;
 }
 
@@ -762,6 +772,7 @@ background-image: url("/img/robot.webp");
   max-width: 100%;
   height: auto;
   object-fit: contain;
+  filter: brightness(2)
 }
 
 .game-link:hover {

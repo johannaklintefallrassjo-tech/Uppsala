@@ -1074,20 +1074,45 @@ export default {
 
 .language_flag {
   position: fixed;
-  bottom: 24px;
-  left: 30px;
+  top: 17px;
+  left: 130px;
   z-index: 9999;
-  width: 90px;
-  height: 63px;
+
+  width: clamp(46px, 5vw, 48px);
+  height: auto;
   padding: 10px;
   box-sizing: content-box;
-  border-radius: 4px;
+  border-radius: 15px;
   cursor: pointer;
+
+  opacity: 0.85;
   transition: transform 0.2s ease;
+
 }
 
 .language_flag:hover {
   transform: scale(1.05);
+}
+
+.kompass-page:has(.questions-container)::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(100px, 14vh, 150px);
+
+  background: linear-gradient(
+    to bottom,
+    var(--green-1) 0%,
+    var(--green-1) 40%,
+    rgba(31, 58, 51, 0.85) 55%,
+    rgba(31, 58, 51, 0.4) 75%,
+    transparent 100%
+  );
+
+  z-index: 100;
+  pointer-events: none;
 }
 
 </style>
