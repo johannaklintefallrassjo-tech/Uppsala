@@ -136,6 +136,7 @@ export default {
       name: '',
       role: 'Blivande student',
       room: 'Lärare',
+      activeRoomId: '',
       messages: [],
       newMessage: ''
     }
@@ -158,8 +159,9 @@ export default {
       this.scrollToBottom()
     })
     socket.on('newChatMessage', (msg) => {
-      this.messages.push(msg)
-      this.scrollToBottom()
+        if(msg.room && msg.room !== this.activeRoomId) return 
+        this.messages.push(msg)
+        this.scrollToBottom()
     })
   },
   beforeUnmount() {
@@ -173,11 +175,13 @@ export default {
     },
     joinChat() {
       if (!this.name.trim()) return
+      this.activeRoomId = `${this.room}_${this.name.trim()}_${Date.now()}`
       this.messages = []
       this.isLoggedIn = true
 
       socket.emit('joinChat', {
-        room: this.room,
+        room: this.activeRoomId,
+        category: this.room,
         name: this.name.trim(),
         role: this.role
       })
@@ -186,7 +190,7 @@ export default {
       if (!this.newMessage.trim()) return
 
       socket.emit('sendChatMessage', {
-        room: this.room,
+        room: this.activeRoomId,
         name: this.name.trim(),
         role: this.role,
         text: this.newMessage.trim()

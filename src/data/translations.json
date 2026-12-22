@@ -79,7 +79,7 @@
 "Loggaut": "Logga ut",
 "Program": "Program",
 "add": "Här kan du lägga formulär för att ändra programnamn, beskrivningar och bilder.",
-"Översättningar": "Översättningar",
+"översättning": "Översättningar",
 "transl": "Här kan du uppdatera svenska och engelska texter i translations.json.",
 "chatt": "chatt",
 "chat_descr": "Här kan du chatta med nya elever och hjälpa de hitta rätt vägval",
@@ -107,7 +107,8 @@
     "chat_teachers_desc": "Behörighet, studieplaner och karriärmöjligheter.",
     "chat_students_title": "Nuvarande studenter:",
     "chat_students_desc": "Studentliv, nationer och hur plugget faktiskt är i Uppsala.",
-    "chat_hours": "Öppet mån–fre 09:00–16:00"
+    "chat_hours": "Öppet mån–fre 09:00–16:00",
+    "admin": "Admin"
   },
   "en": {
     "university": "UPPSALA UNIVERSITY",
@@ -189,7 +190,7 @@
 "Loggaut": "Log out",
 "Program": "Programme",
 "add": "Add polls to change program names, descriptions and pictures",
-"Översättningar": "Translations",
+"översättning": "Translations",
 "transl":"Here you can update the swedish and english texts",
 "chatt": "Chat",
 "chat_descr": "Here you can chat with new studnets and help them chose education",
@@ -217,6 +218,7 @@
     "chat_teachers_desc": "Eligibility, study plans and career paths.",
     "chat_students_title": "Current students:",
     "chat_students_desc": "Student life, nations and everyday studies in Uppsala.",
-    "chat_hours": "Mon–Fri 09:00–16:00 (CET)"
+    "chat_hours": "Mon–Fri 09:00–16:00 (CET)",
+    "admin":"Admin"
   }
 }
