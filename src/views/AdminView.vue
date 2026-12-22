@@ -1,6 +1,6 @@
 <template>
   <div class="admin-page">
-    <router-link to="/" class="btn-back-home">← Tillbaka</router-link>
+    <router-link to="/" class="btn-back-home">← {{t.Tillbaka}}</router-link>
 
     <img
   @click="toggleLanguage"
@@ -9,11 +9,8 @@
   class="language-flag"
 />
 
-
-
-    <!-- Läge 1: Inloggning -->
     <div v-if="!isLoggedIn" class="admin-card login-card">
-      <h1>Admin</h1>
+      <h1>{{t.admin}}</h1>
       <p class="subtitle">{{t.inlog}}</p>
 
       <form @submit.prevent="login" class="login-form">
@@ -54,7 +51,6 @@
         </button>
       </div>
 
-           <!-- Innehåll för vald flik -->
       <div class="admin-card">
         <div v-if="activeTab === 'programs'">
           <h2>{{ t.Program }}</h2>
@@ -254,13 +250,82 @@
         </div>
 
         <div v-else-if="activeTab === 'translations'">
-          <h2>{{ t.Översättningar }}</h2>
+          <h2>{{ t.översättning }}</h2>
           <p>{{ t.transl }}</p>
         </div>
 
         <div v-else-if="activeTab === 'chatt'">
           <h2>{{ t.chatt }}</h2>
           <p>{{ t.chat_descr }}.</p>
+
+          <div class="admin-chat-profile">
+            <input v-model="adminName" type="text" placeholder="Ditt namn..."/>
+            <select v-model="adminRole">
+              <option value="Lärare">Lärare</option>
+              <option value="Studerande">Studerande</option>
+            </select>
+          </div>
+          <div class="admin-chat-layout">
+            <div class="chat-list">
+              <h3> Aktiva chattar ({{ activeChats.length }})</h3>
+              <p v-if="activeChats.length === 0" class="chat-empty">
+                Inga studenter i chatten just nu
+              </p>
+              <button
+                v-for="chat in activeChats"
+                :key="chat.room"
+                type="button"
+                :class="['chat-list-item', { active: selectedChat && selectedChat.room === chat.room }]"
+                @click="openStudentChat(chat)"
+                >
+                <strong>{{ chat.studentName }}</strong>
+                <span>{{ chat.category }}</span>
+              </button>
+            </div>
+
+            <div class="admin-chat-window">
+              <div v-if="!selectedChat" class="chat-empty">
+                Välj en student till vänster för att svara
+              </div>
+              <template v-else>
+                <div class="admin-chat-header">
+                  <strong> {{ selectedChat.studentName }}</strong>
+                  <span> ({{ selectedChat.category }})</span>
+                </div>
+
+                <div class="admin-messages">
+                  <div
+                  v-for="msg in chatMessages"
+                  :key="msg.id"
+                  :class="['admin-msg',
+                  {
+                    'system': msg.system,
+                    'own': !msg.system && msg.role === adminRole && msg.name === adminName
+                  }]"
+                  >
+                  <em v-if="msg.system">{{ msg.name }} ({{ msg.role }}) anslöt till chatten.</em>
+                    <template v-else>
+                      <div class="admin-msg-meta">
+                        <strong>{{ msg.name }}</strong> ({{ msg.role }}) • {{ msg.time }}
+                      </div>
+                      <p>{{ msg.text }}</p>
+                    </template>
+                  </div>
+                </div>
+
+                <form class="admin-chat-input" @submit.prevent="sendAdminMessage">
+                  <input
+                    v-model="adminMessage"
+                    type="text"
+                    placeholder="Skriv ett svar..."
+                  />
+                  <button type="submit" class="btn-primary" :disabled="!adminMessage.trim()">
+                    Skicka
+                  </button>
+                </form>
+              </template>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -486,8 +551,52 @@ const saveProgram = () => {
 
   socket.emit('saveProgram', { code, sv: editSv.value, en: editEn.value })
 }
+const adminName = ref('Admin')
+const adminRole = ref('Lärare')
+const activeChats = ref([])
+const selectedChat = ref(null)
+const chatMessages = ref([])
+const adminMessage = ref('')
 
+socket.on('activeChatsList', (chats) => {
+  console.log('Fick aktiva chattar:',chats)
+  activeChats.value = chats
+})
 
+socket.emit('getActiveChats')
+
+socket.on('chatHistory', (history) => {
+  chatMessages.value = history
+})
+
+socket.on('newChatMessage', (msg) => {
+  if (selectedChat.value && msg.room === selectedChat.value.room) {
+    chatMessages.value.push(msg)
+  }
+})
+
+socket.emit('getActiveChats')
+
+const openStudentChat = (chat) => {
+  selectedChat.value = chat
+  chatMessages.value = []
+  socket.emit('joinChat',{
+    room:chat.room, 
+    category: chat.category, 
+    name: adminName.value.trim() || 'Admin',
+    role: adminRole.value
+  })
+}
+const sendAdminMessage = () => {
+  if(!adminMessage.value.trim() || !selectedChat.value) return 
+  socket.emit('sendChatMessage', {
+    room: selectedChat.value.room, 
+    name: adminName.value.trim() || 'Admin',
+    role: adminRole.value,
+    text: adminMessage.value.trim()
+  })
+  adminMessage.value=''
+}
 </script>
 
 <style scoped>
@@ -673,6 +782,137 @@ align-items: flex-start;
   opacity: 0.75;
 }
 
+.admin-chat-profile{
+  display: flex;
+  gap: 10px;
+  margin: 16px 0,
+}
 
+.admin-chat-profile input,
+.admin-chat-profile select,
+.admin-chat-input input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #76886B;
+  background-color: #1F3A33;
+  color: #F7F3EB;
+  outline: none;
+}
+.admin-chat-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 16px;
+  height: 440px;
+}
+
+.chat-list {
+  background-color: #1F3A33;
+  border: 1px solid #76886B;
+  border-radius: 10px;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-list h3 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+}
+
+.chat-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #4E6558;
+  background-color: #394C45;
+  color: #F7F3EB;
+  cursor: pointer;
+  text-align: left;
+}
+
+.chat-list-item.active {
+  background-color: #9AB099;
+  color: #1F3A33;
+  border-color: #9AB099;
+}
+
+.admin-chat-window {
+  background-color: #1F3A33;
+  border: 1px solid #76886B;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.admin-chat-header {
+  border-bottom: 1px solid #4E6558;
+  padding-bottom: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.admin-messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-msg {
+  background-color: #394C45;
+  border: 1px solid #6E886B;
+  padding: 8px 12px;
+  border-radius: 8px;
+  max-width: 80%;
+  align-self: flex-start;
+}
+
+.admin-msg.own {
+  background-color: #4E6558;
+  border-color: #9AB099;
+  align-self: flex-end;
+}
+
+.admin-msg.system {
+  background: transparent;
+  border: none;
+  align-self: center;
+  color: #9AB099;
+  font-size: 0.8rem;
+}
+
+.admin-msg-meta {
+  font-size: 0.75rem;
+  color: #DCE5D8;
+  margin-bottom: 4px;
+}
+
+.admin-msg p {
+  margin: 0;
+}
+
+.admin-chat-input {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-chat-input input {
+  flex: 1;
+}
+
+.chat-empty {
+  color: #9AB099;
+  font-size: 0.9rem;
+  margin: auto;
+  text-align: center;
+}
 
 </style>

@@ -79,7 +79,7 @@
 "Loggaut": "Logga ut",
 "Program": "Program",
 "add": "Här kan du lägga formulär för att ändra programnamn, beskrivningar och bilder.",
-"Översättningar": "Översättningar",
+"översättning": "Översättningar",
 "transl": "Här kan du uppdatera svenska och engelska texter i translations.json.",
 "chatt": "chatt",
 "chat_descr": "Här kan du chatta med nya elever och hjälpa de hitta rätt vägval",
@@ -111,8 +111,9 @@
     "valkompass_h2": "Funderar du på vad du vill plugga?",
     "valkompass_p": "Gör ett quiz för att få reda på vad som passar dig bäst.",
     "jamfor_h2": "Har du redan funderat på några alternativ?",
-    "jamfor_p": "Jämför dem här."
+    "jamfor_p": "Jämför dem här.",
     
+    "admin": "Admin"
   },
   "en": {
     "university": "UPPSALA UNIVERSITY",
@@ -194,7 +195,7 @@
 "Loggaut": "Log out",
 "Program": "Programme",
 "add": "Add polls to change program names, descriptions and pictures",
-"Översättningar": "Translations",
+"översättning": "Translations",
 "transl":"Here you can update the swedish and english texts",
 "chatt": "Chat",
 "chat_descr": "Here you can chat with new studnets and help them chose education",
@@ -202,7 +203,7 @@
 "inlog": "Log in to adjust the content on the side",
     "livechatt": "Live Chat",
     "chat_subtitle": "Chat in real time with teachers or students at the faculty.",
-    "ditt_namn": "Your name:",
+    "ditt_namn": "Your name",
     "skriv_namn": "Enter your name...",
     "valj_chattrum": "Choose chat room",
     "chatta_larare": "Chat with teachers",
@@ -226,6 +227,7 @@
     "valkompass_h2": "What do you want to study?",
     "valkompass_p": "Take a quiz to find out what suits you the best.",
     "jamfor_h2": "Do you already have options?",
-    "jamfor_p": "Compare them here."
+    "jamfor_p": "Compare them here.",
+    "admin":"Admin"
   }
 }

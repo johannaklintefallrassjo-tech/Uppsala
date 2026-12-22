@@ -6,7 +6,7 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 const chatHistory = {};
-
+const activeChats = {};
 
 function sockets(io, socket, data, staticData) {
 
@@ -51,17 +51,30 @@ function sockets(io, socket, data, staticData) {
   socket.on('getKompassPrograms', function(lang){
     socket.emit('kompassPrograms', staticData.getProgramsForKompass(lang));
   });
-  
-  //realtidschat 
-  socket.on('joinChat',({room, name, role}) => {
+
+  socket.on('getActiveChats', () => {
+  socket.emit('activeChatsList', Object.values(activeChats));
+  });
+
+  socket.on('joinChat',({room, category, name, role}) => {
   socket.join(room);
   if (!chatHistory[room]) {
     chatHistory[room] = [];
+  }
+
+  if (role === 'Blivande student' && !activeChats[room]){
+    activeChats[room] = {
+      room, 
+      category: category || 'Lärare',
+      studentName: name
+    };
+    io.emit('activeChatsList', Object.values(activeChats));
   }
   socket.emit('chatHistory', chatHistory[room]);
   
   io.to(room).emit('newChatMessage', {
     id: Date.now(),
+    room,
     system: true,
     name,
     role
@@ -71,6 +84,7 @@ function sockets(io, socket, data, staticData) {
 socket.on('sendChatMessage', ({room, name, role, text}) => {
   const message = {
     id: Date.now(),
+    room,
     name,
     role,
     text,
