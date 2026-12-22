@@ -31,7 +31,6 @@
       />
      
 
-
 <div class="search-box">
   <img src="/img/search.webp" style="width:20px;height:20px">
   <input type="text" v-model="searchQuery" :placeholder="t.searchPlaceholder">
@@ -44,12 +43,6 @@
 
 </div>
 
-<div class="main-content">
-  <img 
-    src="/img/ÅnganHål.png"
-    class="ÅnganHål"
-    alt=""
-  />
 
 
 
@@ -222,7 +215,7 @@
                         </div>
          </footer>
 
-</div>
+
 </template>
 
 
@@ -466,24 +459,14 @@ computed: {
     overflow: hidden;
     position: relative;
     z-index: 1;
-<<<<<<< HEAD
     padding-top: clamp(70px, 10vw, 150px);
     padding-bottom: calc(var(--pendulum-gap) + 28% + var(--extra) * 0.225 + 12px);
-=======
-    
-    padding-top: clamp(10px, 10vw, 150px);
-    padding-bottom: calc(var(--pendulum-gap) + 18% + var(--extra) * 0.225 + 12px);
->>>>>>> 728c62d72b3784457995118dbbe77ebeaaa47342
 
   }
   .logo {
 
     position: relative;
     overflow: visible;
-<<<<<<< HEAD
-=======
-    isolation: isolate;
->>>>>>> 728c62d72b3784457995118dbbe77ebeaaa47342
     background-color: transparent;
     padding: 0 clamp(15px, 13vw, 200px);
     margin: 0;
@@ -501,11 +484,7 @@ computed: {
       letter-spacing: 0.15em;
       font-size: clamp(30px, 3.2vw, 48px);
       font-weight:bold;
-<<<<<<< HEAD
       color: white;
-=======
-      color: #e1cece;
->>>>>>> 728c62d72b3784457995118dbbe77ebeaaa47342
   }
 
   
@@ -520,7 +499,6 @@ computed: {
   .banner-video {
     position: absolute;
     
-<<<<<<< HEAD
     top: calc(100% + var(--pendulum-gap) + 30px);
     left: 8%;
 
@@ -534,20 +512,6 @@ transform-origin: center top;
       calc(-50% + var(--extra) * var(--pan-x, 0.425)),
       calc(-32.6% - (4vw + var(--extra) * var(--pan-y, 0)))
     ) scale(1);
-=======
-    top: calc(100% + var(--pendulum-gap));
-    left: 50%;
-
-    width: calc(100% + var(--extra));
-    max-width: none;
-    height: auto;
-    aspect-ratio: 4 / 3;
-
-    transform: translate(
-      calc(-50% + var(--extra) * var(--pan-x, 0.425)),
-      calc(-49.45% - (4vw + var(--extra) * var(--pan-y, 0)))
-    );
->>>>>>> 728c62d72b3784457995118dbbe77ebeaaa47342
 
     pointer-events: none;
     z-index: -2;
@@ -1024,7 +988,6 @@ h1, h3, th, td {
   background: #1F3A33;
 }
 
-<<<<<<< HEAD
 .video_down {
     
  display: block;
@@ -1035,21 +998,6 @@ h1, h3, th, td {
   padding-bottom: 100px;
   }
   
-=======
-.ÅnganHål {
-  position: absolute;
-  width: auto;
-  height: auto;
-
-  top: 15%;
-  left: 50%;
-
-  transform: translate(-50%, -50%);
-
-  pointer-events: none;
-  z-index: 0;
-}
->>>>>>> 728c62d72b3784457995118dbbe77ebeaaa47342
 
 
 </style>
