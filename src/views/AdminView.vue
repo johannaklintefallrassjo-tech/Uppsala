@@ -57,18 +57,18 @@
           <p>{{ t.add }}</p>
 
           <div v-if="selectedCode" class="login-form">
-  <h3>Ändra: {{ selectedCode }}</h3>
+  <h3>{{t.ändra}} {{ selectedCode }}</h3>
 
-  <label>Svenskt namn</label>
+  <label>{{t.svenskt_namn}}</label>
   <input v-model="editSv" type="text" />
 
-  <label>Engelskt namn</label>
+  <label>{{t.engelskt_namn}}</label>
   <input v-model="editEn" type="text" />
 
   <p v-if="saveStatus">{{ saveStatus }}</p>
 
-  <button type="button" class="btn-primary" @click="saveProgram">Spara</button>
-  <button type="button" class="btn-secondary" @click="selectedCode = ''">Stäng</button>
+  <button type="button" class="btn-primary" @click="saveProgram">{{t.spara}}</button>
+  <button type="button" class="btn-secondary" @click="selectedCode = ''">{{t.stäng}}</button>
 </div>
 
 
@@ -135,7 +135,7 @@
           </div>
         </div>
 
-        <div v-else-if="activeTab === 'valkompass'">
+        <div v-else-if="activeTab === 'programkompass'">
           <h2>{{ t.valkompass }}</h2>
           <p>{{ t.program_valkompass }}</p>
           <div>
@@ -147,52 +147,50 @@
       :class="['tab-btn', { active: valkompassView === 'questions' }]"
       @click="valkompassView = 'questions'"
     >
-      Frågor
+      {{t.frågor}}
     </button>
     <button
   type="button"
   :class="['tab-btn', { active: valkompassView === 'weights' }]"
   @click="valkompassView = 'weights'; socket.emit('getKompassPrograms', language)"
 >
-  Programvikter
+  {{t.programvikter}}
 </button>
 
   </div>
 
-  <!-- Block 1: Frågor -->
-            <!-- Underflik 1: Frågor -->
           <div v-if="valkompassView === 'questions'">
             <div v-if="editQuestion" class="login-form">
-              <h3>Ändra fråga {{ editQuestion.id }}</h3>
+              <h3>{{t.ändra_fråga}} {{ editQuestion.id +1}}</h3>
 
-              <label>Fråga (svenska)</label>
+              <label>{{t.fråga_svenska}}</label>
               <input v-model="editQuestion.question" type="text" />
 
-              <label>Fråga (engelska)</label>
+              <label>{{t.fråga_engelska}}</label>
               <input v-model="editQuestion.question_en" type="text" />
 
               <template v-if="editQuestion.customOptions && editQuestion.customOptions.length">
-                <h4>Svarsalternativ</h4>
+                <h4>{{t.svarsalternativ}}</h4>
                 <template v-for="(opt, i) in editQuestion.customOptions" :key="opt.value || i">
-                  <label>Alternativ {{ i + 1 }} (svenska)</label>
+                  <label>{{t.alternativ}} {{ i + 1 }} {{ t.svenska }}</label>
                   <input v-model="opt.label" type="text" />
 
-                  <label>Alternativ {{ i + 1 }} (engelska)</label>
+                  <label>{{t.alternativ}} {{ i + 1 }} {{ t.engelska }}</label>
                   <input v-model="opt.label_en" type="text" />
                 </template>
               </template>
 
               <p v-if="saveStatus">{{ saveStatus }}</p>
 
-              <button type="button" class="btn-primary" @click="saveQuestion">Spara</button>
-              <button type="button" class="btn-secondary" @click="editQuestion = null">Stäng</button>
+              <button type="button" class="btn-primary" @click="saveQuestion">{{t.spara}}</button>
+              <button type="button" class="btn-secondary" @click="editQuestion = null">{{ t.stäng }}</button>
             </div>
 
             <div class="tables-container">
               <div class="table-column">
                 <table>
                   <tr>
-                    <th>Frågor</th>
+                    <th>{{t.frågor}}</th>
                   </tr>
                   <tbody>
                     <tr v-for="q in questionsList" :key="q.id">
@@ -208,10 +206,9 @@
             </div>
           </div>
 
-          <!-- Underflik 2: Programvikter -->
           <div v-else>
             <div v-if="editWeight" class="login-form">
-              <h3>Vikter: {{ editWeight.name }}</h3>
+              <h3>{{t.vikter}}: {{ editWeight.name }}</h3>
 
               <template v-for="(value, category) in editWeight.weights" :key="category">
                 <label>{{ category }}</label>
@@ -228,7 +225,7 @@
               <div class="table-column">
                 <table>
                   <tr>
-                    <th>Programvikter</th>
+                    <th>{{t.programvikter}}</th>
                   </tr>
                   <tbody>
                     <tr v-for="item in weightsList" :key="item.id">
@@ -250,9 +247,54 @@
         </div>
 
         <div v-else-if="activeTab === 'translations'">
-          <h2>{{ t.översättning }}</h2>
-          <p>{{ t.transl }}</p>
-        </div>
+  <h2>{{ t.översättning }}</h2>
+  <p>{{ t.transl }}</p>
+
+  <button type="button" class="btn-primary" @click="openNewTranslation">
+    + {{ language === 'en' ? 'New translation' : 'Ny översättning' }}
+  </button>
+
+  <div v-if="editTransKey || isNewTranslation" class="login-form">
+    <h3>
+      {{ isNewTranslation ? (language === 'en' ? 'New translation' : 'Ny översättning') : `${t.ändra} ${editTransKey}` }}
+    </h3>
+
+    <label v-if="isNewTranslation">{{ language === 'en' ? 'Key (e.g. my_button)' : 'Nyckel (t.ex. min_knapp)' }}</label>
+    <input v-if="isNewTranslation" v-model="editTransKey" type="text" placeholder="t.ex. welcome_text" />
+
+    <label>{{ t.svenskt_namn }}</label>
+    <input v-model="editTransSv" type="text" />
+
+    <label>{{ t.engelskt_namn }}</label>
+    <input v-model="editTransEn" type="text" />
+
+    <p v-if="saveStatus">{{ saveStatus }}</p>
+
+    <button type="button" class="btn-primary" @click="saveTranslation">{{ t.spara }}</button>
+    <button type="button" class="btn-secondary" @click="editTransKey = ''; isNewTranslation = false">
+      {{ t.stäng }}
+    </button>
+  </div>
+
+  <div class="tables-container">
+    <div class="table-column">
+      <table>
+        <tr>
+          <th>{{ language === 'en' ? 'Keys' : 'Nycklar' }}</th>
+        </tr>
+        <tbody>
+          <tr v-for="key in translationKeys" :key="key">
+            <td>
+              <a href="#" @click.prevent="openTranslation(key)">
+                <strong>{{ key }}</strong> — {{ language === 'en' ? translationsData.en[key] : translationsData.sv[key] }}
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
 
         <div v-else-if="activeTab === 'chatt'">
           <h2>{{ t.chatt }}</h2>
@@ -261,15 +303,15 @@
           <div class="admin-chat-profile">
             <input v-model="adminName" type="text" placeholder="Ditt namn..."/>
             <select v-model="adminRole">
-              <option value="Lärare">Lärare</option>
-              <option value="Studerande">Studerande</option>
+              <option value="Lärare">{{t.chat_teachers_title}}</option>
+              <option value="Studerande">{{t.studerande}}</option>
             </select>
           </div>
           <div class="admin-chat-layout">
             <div class="chat-list">
-              <h3> Aktiva chattar ({{ activeChats.length }})</h3>
+              <h3> {{t.akt_chats}} ({{ activeChats.length }})</h3>
               <p v-if="activeChats.length === 0" class="chat-empty">
-                Inga studenter i chatten just nu
+                {{t.inga_studenter}}
               </p>
               <button
                 v-for="chat in activeChats"
@@ -285,7 +327,7 @@
 
             <div class="admin-chat-window">
               <div v-if="!selectedChat" class="chat-empty">
-                Välj en student till vänster för att svara
+                {{t.välj_student}}
               </div>
               <template v-else>
                 <div class="admin-chat-header">
@@ -320,7 +362,7 @@
                     placeholder="Skriv ett svar..."
                   />
                   <button type="submit" class="btn-primary" :disabled="!adminMessage.trim()">
-                    Skicka
+                    {{t.skicka}}
                   </button>
                 </form>
               </template>
@@ -461,8 +503,6 @@ const saveQuestion = () => {
   socket.emit('saveQuestion', updated)
 }
 
-
-// --- Ändra programvikter i Valkompass (hämtas via StaticData) ---
 const weightsList = ref([])
 const editWeight = ref(null)
 
@@ -475,7 +515,6 @@ socket.on('connect', () => {
   socket.emit('getKompassPrograms', language.value)
 })
 
-// Hämta listan när adminsidan laddas
 socket.emit('getKompassPrograms', language.value)
 
 const openWeight = (item) => {
@@ -497,12 +536,12 @@ const saveWeight = () => {
 }
 
 
-const tabs = [
-  { id: 'programs', label: 'Program' },
-  { id: 'valkompass', label: 'Valkompass' },
-  { id: 'translations', label: 'Översättningar' },
-  { id: 'chatt', label: 'Chatt' }
-]
+const tabs = computed(() => [
+  { id: 'programs', label: t.value.Program || 'Program' },
+  { id: 'programkompass', label: t.value.valkompass || 'Programkompass' },
+  { id: 'translations', label: t.value.översättning || 'Översättningar' },
+  { id: 'chatt', label: t.value.chatt || 'Chatt' }
+])
 
 const login = () => {
   // OBS: Tillfällig testkontroll – flytta kollen till backend för riktigt skydd
@@ -596,6 +635,47 @@ const sendAdminMessage = () => {
     text: adminMessage.value.trim()
   })
   adminMessage.value=''
+  }
+  const translationsData = ref({
+    sv: { ... (translations.sv || {})},
+    en: { ... (translations.en || {})}
+  })
+  
+  const translationKeys = computed(() =>
+Object.keys({...translationsData.value.sv, ...translationsData.value.en}).sort())
+
+const editTransKey = ref('')
+const editTransSv = ref('')
+const editTransEn = ref('')
+const isNewTranslation = ref(false)
+
+const openTranslation = (key) => {
+  isNewTranslation.value = false
+  editTransKey.value = key
+  editTransSv.value = translationsData.value.sv[key] || ''
+  editTransEn.value = translationsData.value.en[key] || ''
+  saveStatus.value = ''
+}
+const openNewTranslation = () => {
+  isNewTranslation.value = true
+  editTransKey.value = ''
+  editTransSv.value = ''
+  editTransEn.value =  ''
+  saveStatus.value = ''
+}
+const saveTranslation = () => {
+  const key = editTransKey.value.trim()
+  if(!key) return 
+
+  translationsData.value.sv[key] = editTransSv.value
+  translationsData.value.en[key] = editTransEn.value
+
+  socket.emit('saveTranslation',{
+    key, 
+    sv: editTransSv.value,
+    en: editTransEn.value
+  })
+  isNewTranslation.value = false
 }
 </script>
 
