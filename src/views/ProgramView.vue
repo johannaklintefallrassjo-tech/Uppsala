@@ -233,7 +233,9 @@ const studyPlan = computed(() => {
 }
 
 .program-type {
-    font-family: Arial, sans-serif;
+    font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(22px, 2.5vw, 38px);
+  font-weight: 400;
     font-size: 13px;
     color: #9DB4A0;
     letter-spacing: 2px;
@@ -252,8 +254,9 @@ const studyPlan = computed(() => {
 }
 
 .program-description {
-    font-family: Arial, sans-serif;
-    font-size: 16px;
+    font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(10px, 1.5vw, 22px);
+  font-weight: 400;
     line-height: 1.6;
     color: #D1DCD2;
     margin: 0;
@@ -275,7 +278,9 @@ const studyPlan = computed(() => {
     padding: 30px;
     box-sizing: border-box;
     text-align: left;
-    font-family: "Times New Roman", serif;
+    font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(22px, 2.5vw, 38px);
+  font-weight: 400;
 
     display: flex;
     flex-direction: column;
@@ -377,23 +382,24 @@ const studyPlan = computed(() => {
 }
 
 .rightview h2 {
-    font-family: "Arial", sans-serifserif;
-    font-size: 13px;
-    font-weight: normal;
+    font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(18px, 2.0vw, 32px);
+  font-weight: 400;
     color: #9DB4A0;
     letter-spacing: 2px;
     text-transform: uppercase;
+    padding: 25px;
 }
 
 .rightview h2.studyplan-heading {
-    margin-top: 8px;
+    margin-top: 25px;
 }
 
 .studyplan-card {
     background-color: #394C46;
     border: 1px solid #7B9075;
     border-radius: 10px;
-    padding: 25px;
+    padding: 40px;
 }
 
 .studyplan-card details {

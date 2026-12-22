@@ -609,8 +609,9 @@ export default {
 .logo {
   background-image:
     linear-gradient(rgba(252, 254, 253, 0.55), rgba(253, 253, 253, 0.55)),
-    url("https://ergo.nu/sites/default/files/styles/article_big_image/public/2021-12/hus%2010.jpg?itok=tT9pNXko");
-  background-attachment: fixed;
+    url("/img/header_jamfor.webp");
+  min-height: 100vh;
+  background-attachment: relative;
   background-size: cover;
   background-position: center;
   padding: 140px 24px;
@@ -623,6 +624,8 @@ export default {
   text-align: center;
   text-transform: uppercase;
   font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(22px, 2.5vw, 38px);
+  font-weight: 400;
   letter-spacing: 0.25em;
   font-size: 3rem;
   color: var(--green-1);
@@ -662,12 +665,13 @@ export default {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex: 1;
-  border: 1.5px solid var(--green-6);
+  gap: clamp(4px, 0.6vw, 8px);
+  flex: 0 1 300px;
+  
+  border: 1.5px solid #9AB099;
   border-radius: 10px;
-  padding: 8px 14px;
-  background: white;
+  padding: clamp(5px, 1vw ,10px)
+           clamp(8px, 1.3vw, 20px);
 }
 
 .search-box:focus-within {
@@ -678,8 +682,11 @@ export default {
   border: none;
   outline: none;
   width: 100%;
-  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(12px, 1.2vw, 16px);
+  background-color: transparent;
+  font-weight: 400;
   font-size: 0.95rem;
+  
 }
 
 /* Primärknapp (Lägg till program) – identisk stil med .btn-next i ValkompassView */
@@ -688,7 +695,9 @@ export default {
   background-color: var(--green-9);
   border: none;
   border-radius: 10px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(22px, 2.5vw, 38px);
+  font-weight: 400;
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--green-1);
@@ -716,9 +725,9 @@ export default {
   background-color: var(--green-2);
   border: 1.5px solid var(--green-6);
   border-radius: 10px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(22px, 2.5vw, 38px);
+  font-weight: 400;
   color: var(--text-light);
   cursor: pointer;
   transition: all 0.2s ease;
@@ -832,10 +841,10 @@ export default {
 
 .card-header h2 {
   font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(22px, 2.5vw, 38px);
   font-weight: 400;
   color: var(--green-1);
   margin-top: 0;
-  font-size: 1.45rem;
 }
 
 /* Vertikal staplad pelare + teckenförklaring */
