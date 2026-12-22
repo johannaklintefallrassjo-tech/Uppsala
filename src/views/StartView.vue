@@ -31,7 +31,6 @@
       />
      
 
-
 <div class="search-box">
   <img src="/img/search.webp" style="width:20px;height:20px">
   <input type="text" v-model="searchQuery" :placeholder="t.searchPlaceholder">
@@ -44,12 +43,6 @@
 
 </div>
 
-<div class="main-content">
-  <img 
-    src="/img/ÅnganHål.png"
-    class="ÅnganHål"
-    alt=""
-  />
 
 
 
@@ -86,21 +79,24 @@
               <span class="game-arrow">↗</span>                     
             </router-link>
 
-            <p class="game-info">
-              {{ t.valkompass_description }}
+            <div class="game-info">
+               <h3>
+                {{t.valkompass_h2}}
+              </h3>
+              <p>
+                {{t.valkompass_p}}
             </p>
+            </div>
            </div>
 
            <!-- Jämför program -->
            <div class="game-block right-block">
             <div class="right-text">
               <h3>
-                {{ language === 'sv' ? 'Redan några alternativ?' : 'Already have some options?' }}
+                {{t.jamfor_h2}}
               </h3>
               <p>
-                {{ language === 'sv'
-                  ? 'Jämför dem här.'
-                  : 'Compare them here.' }}
+                {{t.jamfor_p}}
               </p>
             </div>
 
@@ -180,6 +176,13 @@
   </div>
 
 </div>
+
+ <video
+        class="video_down"
+        src="/img/video.mov"
+        controls
+        playsinline>
+      </video>
 <footer>
 <div class="footer">
 
@@ -212,7 +215,7 @@
                         </div>
          </footer>
 
-</div>
+
 </template>
 
 
@@ -421,25 +424,15 @@ computed: {
 <style scoped>
 
   .main-content {
-    background-image: 
-      linear-gradient(rgba(31, 58, 51, 0.65)),
-      url("https://ergo.nu/sites/default/files/inline-images/taket.jpg");
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
+    background-attachment: scroll;
     background-repeat: no-repeat;
     display: flow-root;
   }
 
   .start-page {
     position: relative;
-    background-image:
-      linear-gradient(rgba(31, 58, 51, 0.5), rgba(31, 58, 51, 0.5)),
-      url("/img/Ångan.webp");
-
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
     background-repeat: no-repeat;
     min-height: 100vh;
     width: 100%;
@@ -451,27 +444,34 @@ computed: {
   .start-page > header {
     background-color: transparent;
     width: 100%;
+       background-image:
+      url("/img/angstrom-2-morkgron-v2.webp");
+
+    background-size: cover;
+    background-position: center;
+        background-attachment: scroll;
+
 
     --pendulum-gap: 12px;
     --pendulum-zoom: 1.15;
     --extra: clamp(0px, max(100vw, 1440px - 55vw) * var(--pendulum-zoom) - 100vw, 300vw);
 
-    overflow: visible;
+    overflow: hidden;
     position: relative;
     z-index: 1;
-    
-    padding-top: clamp(10px, 10vw, 150px);
-    padding-bottom: calc(var(--pendulum-gap) + 18% + var(--extra) * 0.225 + 12px);
+    padding-top: clamp(70px, 10vw, 150px);
+    padding-bottom: calc(var(--pendulum-gap) + 28% + var(--extra) * 0.225 + 12px);
 
   }
   .logo {
 
     position: relative;
     overflow: visible;
-    isolation: isolate;
     background-color: transparent;
     padding: 0 clamp(15px, 13vw, 200px);
     margin: 0;
+    top: 0px;
+    top: 20px;
     width: 100%;
     box-sizing: border-box;
     display: flex;
@@ -484,7 +484,7 @@ computed: {
       letter-spacing: 0.15em;
       font-size: clamp(30px, 3.2vw, 48px);
       font-weight:bold;
-      color: #e1cece;
+      color: white;
   }
 
   
@@ -499,21 +499,25 @@ computed: {
   .banner-video {
     position: absolute;
     
-    top: calc(100% + var(--pendulum-gap));
-    left: 50%;
+    top: calc(100% + var(--pendulum-gap) + 30px);
+    left: 8%;
 
+    
     width: calc(100% + var(--extra));
     max-width: none;
     height: auto;
-    aspect-ratio: 4 / 3;
-
+    aspect-ratio: 16 / 9;
+transform-origin: center top;
     transform: translate(
       calc(-50% + var(--extra) * var(--pan-x, 0.425)),
-      calc(-49.45% - (4vw + var(--extra) * var(--pan-y, 0)))
-    );
+      calc(-32.6% - (4vw + var(--extra) * var(--pan-y, 0)))
+    ) scale(1);
 
     pointer-events: none;
     z-index: -2;
+
+    mix-blend-mode: screen;
+      filter: contrast(1.3) brightness(1.25) saturate(1.8);
 
   }
 
@@ -546,6 +550,7 @@ computed: {
   margin: 0 auto 20px;              /* Centrerar hela paketet på sidan */
   text-align: left;
   padding: clamp(10px, 2vw, 30px);
+  padding-bottom: 200px;
   box-sizing: border-box;
 
 }
@@ -580,6 +585,7 @@ h1, h3, th, td {
 
 .welcome-text {
   padding: clamp(35px, 10vw, 150px);
+  padding-top: 0px;
   margin: 0;
 }
 
@@ -597,6 +603,7 @@ h1, h3, th, td {
 /* Rubriken ovanför knapparna */
 .games-heading {
   margin-bottom: clamp(15px, 2vw, 30px);
+  color: #9AB099;
 }
 
 .games-heading h2 {
@@ -604,7 +611,7 @@ h1, h3, th, td {
   font-family: 'Libre Caslon Display', serif;
   font-size: clamp(26px, 4vw, 52px);
   font-weight: 400;
-  color: #F7F3EB;
+  color: #9AB099;
 }
 
 .games-eyebrow {
@@ -668,24 +675,31 @@ h1, h3, th, td {
 
 /* Knapparnas färger */
 .compass-card {
-  background-color: #DFD3C3;
-}
+background-image: url("/img/robot.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  }
 
 .compare-card {
-  background-color: #799072;
+   background-image: url("/img/gröna_thinker.png");
+   background-color: black;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 /* Den stora knappen */
 .card-large {
-  width: clamp(250px, 34vw, 480px);
-  min-height: clamp(195px, 26vw, 330px);
+  width: clamp(300px, 42vw, 600px);
+  min-height: clamp(230px, 32vw, 420px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
 }
 
 /* Den lilla knappen */
 .card-small {
-  width: clamp(195px, 25vw, 345px);
-  min-height: clamp(140px, 18vw, 220px);
+  width: clamp(240px, 32vw, 440px);
+  min-height: clamp(180px, 24vw, 300px);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
 }
 
@@ -699,13 +713,21 @@ h1, h3, th, td {
 }
 
 /* Informationstext under valkompassen */
-.game-info {
-  max-width: 380px;
-  margin-top: 18px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: clamp(14px, 1.15vw, 18px);
+.game-info h3 {
+  margin: 0 0 8px;
+  padding: 0;
+  font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 400;
   line-height: 1.6;
   color: #F7F3EB;
+}
+
+.game-info p {
+  margin: 0 0 18px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(14px, 1.2vw, 18px);
+  color: #9AB099;
 }
 
 /* Informationstext ovanför jämför program */
@@ -761,6 +783,7 @@ h1, h3, th, td {
 
   .game-info {
     max-width: 100%;
+    color: #9AB099;
   }
 }
 
@@ -793,12 +816,17 @@ h1, h3, th, td {
 }
 
 .language-flag {
-  width: clamp(40px, 6vw, 90px);
-  height: auto;
-  padding: clamp(4px, 0.7vw, 10px);
+   position: relative;
+  top: 24px;
+  left: 30px;
+  z-index: 9999;
+  width: 90px;
+  height: 63px;
+  padding: 10px;
+  box-sizing: content-box;
+  border-radius: 4px;
   cursor: pointer;
-  flex-shrink: 0;
-  box-sizing: border-box;
+  transition: transform 0.2s ease;
 }
 
 .search {
@@ -959,27 +987,24 @@ h1, h3, th, td {
     #799072 50%
   );
 }
-.start-page > p,
+
 .start-page > section,
 .tables-container,
-.start-page,
-.main-content {
-  background: #000;
+.start-page
+ {
+  background: #1F3A33;
 }
 
-.ÅnganHål {
-  position: absolute;
-  width: auto;
-  height: auto;
-
-  top: 15%;
-  left: 50%;
-
-  transform: translate(-50%, -50%);
-
-  pointer-events: none;
-  z-index: 0;
-}
+.video_down {
+    
+ display: block;
+  width: 80%;           /* Samma bredd som dina programtabeller (ändra till t.ex. 100% för full bredd) */
+  max-width: 900px;     /* Hindrar att videon blir jättestor på breda skärmar */
+  height: auto;         /* Behåller rätt proportioner */
+  margin: 0 auto 30px;
+  padding-bottom: 100px;
+  }
+  
 
 
 </style>

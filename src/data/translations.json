@@ -3,7 +3,7 @@
     "university": "UPPSALA UNIVERSITET",
     "faculty": "TEKNISK-NATURVETENSKAPLIGA FAKULTETEN",
     "searchPlaceholder": "Sök...",
-    "welcomeText": "Välkommen till Teknisk-Naturvetenskapliga Fakulteten vid Uppsala Universitet! Inom teknisk-Naturvetenskapliga Fakulteten inkluderas alla ingenjörer och tekniska kandidat- och masterprogram. Vill du veta vad du ska studera? Testa vårt programkompass nedan där du kan besvara olika frågor för att hitta ditt optimala program.",
+    "welcomeText": "Välkommen till Teknisk-Naturvetenskapliga Fakulteten vid Uppsala Universitet!  Teknisk-Naturvetenskapliga Fakulteten inkluderar alla ingenjörer och tekniska kandidat- och masterprogram vid Uppsala Universitet. På den här sida kan du hitta alla olika program och lära dig mer om vad det innebär att plugga vid Tex-nat. Du kan lokalisera dig genom sökknappen ovan eller längst ner på sidan där alla program finns listade. Vill du veta vilket program som passar dig bäst? Testa vårt programkompass nedan där du kan besvara olika frågor för att hitta det optimala programmet för dig. Du kan även prova vår funktion jämför program där du kan läsa om de olika programmen parallellt för att få en bättre uppfattning om likheter och skillnader mellan programmen. Har du frågor om de olika programmen och om vad det innebär att studera inom Tex-nat? Prova vår funktion chatta med en student eller lärare, där du kan ställa vilka frågor som helst, för att komma ett steg närmare din framtida karriär inom tekniken.",
     "flagAlt": "Switch to English",
     "valkompass": "Programkompass",
     "jamfor": "Jämför program",
@@ -108,7 +108,6 @@
     "chat_students_title": "Nuvarande studenter",
     "chat_students_desc": "Studentliv, nationer och hur plugget faktiskt är i Uppsala.",
     "chat_hours": "Öppet mån–fre 09:00–16:00",
-    "admin": "Admin",
     "ändra":"Ändra",
     "svenskt_namn": "Svenskt namn",
     "engelskt_namn": "Engelskt namn",
@@ -124,13 +123,18 @@
     "välj_student": "Välj en student till vänster för att svara",
     "spara":"Spara",
     "stäng":"Stäng",
-    "studerande":"Studerande"
+    "studerande":"Studerande",
+    "valkompass_h2": "Funderar du på vad du vill plugga?",
+    "valkompass_p": "Gör ett quiz för att få reda på vad som passar dig bäst.",
+    "jamfor_h2": "Har du redan funderat på några alternativ?",
+    "jamfor_p": "Jämför dem här.",
+    "admin": "Admin"
   },
   "en": {
     "university": "UPPSALA UNIVERSITY",
     "faculty": "FACULTY OF SCIENCE AND TECHNOLOGY",
     "searchPlaceholder": "Search...",
-    "welcomeText": "Welcome to the Faculty of Science and Technology at Uppsala University! The Faculty of Science and Technology includes all engineering and technical Bachelor's and Master's programmes. Want to know what to study? Try our study compass below where you can answer various questions to find your optimal programme.",
+    "welcomeText": "Welcome to the Faculty of Science and Technology at Uppsala University! The Faculty of Science and Technology encompasses all engineering, technical bachelor’s, and master’s degree programs at Uppsala University. On this page, you can explore our various programs and learn more about what it’s like to study within the Faculty. You can find specific programs using the search button above, or by browsing the full list provided at the bottom of the page. Not sure which program is the best fit for you? Try our Program Compass below—answer a few questions to discover the program that’s the perfect match for you. You can also use our Compare Programs feature to view different programs side-by-side, helping you better understand their similarities and differences. Do you have questions about our programs or what it’s like to study within the Faculty? Use our Chat with a Student or Lecturer feature to ask anything you’d like—and take a step closer to your future career in technology.",
     "flagAlt": "Byt till svenska",
     "valkompass": "Program compass",
     "jamfor": "Compare programs",
@@ -235,7 +239,6 @@
     "chat_students_title": "Current students:",
     "chat_students_desc": "Student life, nations and everyday studies in Uppsala.",
     "chat_hours": "Mon–Fri 09:00–16:00 (CET)",
-    "admin":"Admin",
     "ändra": "Edit",
     "svenskt_namn": "Swedish name",
     "engelskt_namn": "English name",
@@ -254,6 +257,11 @@
     "spara":"Save",
     "stäng":"Close",
     "ändra_fråga":"Change fråga",
-    "studerande":"Student"
+    "studerande":"Student",
+    "valkompass_h2": "What do you want to study?",
+    "valkompass_p": "Take a quiz to find out what suits you the best.",
+    "jamfor_h2": "Do you already have options?",
+    "jamfor_p": "Compare them here.",
+    "admin":"Admin"
   }
 }
