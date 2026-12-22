@@ -352,6 +352,7 @@ const studyPlan = computed(() => {
 }
 
 .stacked-chart-wrapper {
+    font-family:'DM Sans', sans-serif;
     display: flex;
     gap: 25px;
     background-color: #394C46;
