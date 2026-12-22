@@ -675,11 +675,18 @@ h1, h3, th, td {
 
 /* Knapparnas färger */
 .compass-card {
-  background-color: #DFD3C3;
-}
+background-image: url("/img/robot.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  }
 
 .compare-card {
-  background-color: #799072;
+   background-image: url("/img/gröna_thinker.png");
+   background-color: black;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 /* Den stora knappen */
