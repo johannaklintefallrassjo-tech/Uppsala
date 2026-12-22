@@ -23,11 +23,11 @@
 
         <div class="info-blocks">
           <div class="info-block">
-            <strong>{{ t.chat_teachers_title }}</strong>
+            <strong>{{ t.chat_teachers_title }}:</strong>
             <p>{{ t.chat_teachers_desc }}</p>
           </div>
           <div class="info-block">
-            <strong>{{ t.chat_students_title }}</strong>
+            <strong>{{ t.chat_students_title }}:</strong>
             <p>{{ t.chat_students_desc }}</p>
           </div>
         </div>
