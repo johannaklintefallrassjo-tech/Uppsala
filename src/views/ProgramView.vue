@@ -3,12 +3,11 @@
     <router-link to="/" class="btn-back-home">
         ← {{t.Tillbaka}}
     </router-link>
-    
-                <img
-                    @click="toggleLanguage"
-                    :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
-                    :alt="t.flagAlt"
-                    class="language_flag"
+    <img
+        @click="toggleLanguage"
+        :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
+        :alt="t.flagAlt"
+        class="language_flag"
 
                 >
 
@@ -57,7 +56,6 @@
             <h2>{{t.Ämnesfördelning}}</h2>
 
             <div class="stacked-chart-wrapper">
-
                 <div class="vertical-bar">
                     <div
                         v-for="item in programData.summaryItems"
@@ -69,7 +67,6 @@
                         }"
                     ></div>
                 </div>
-
                 <ul class="legend-list">
                     <li
                         v-for="item in programData.summaryItems"
@@ -82,11 +79,10 @@
                         ></span>
 
                         <span>
-  {{ language === 'en'
-    ? (classificationsEn.classifications?.[item.subject] || t.subjects?.[item.subject] || item.subject)
-    : item.subject }}
-</span>
-
+                        {{ language === 'en'
+                        ? (classificationsEn.classifications?.[item.subject] || t.subjects?.[item.subject] || item.subject)
+                        : item.subject }}
+                        </span>
 
                         <strong>{{ item.percent }} %</strong>
                     </li>
@@ -95,15 +91,37 @@
             <h2 class="studyplan-heading"> {{t.Studieplan}} </h2>
 
             <div class="studyplan-card">
-                <details v-for="(courses, semester) in studyPlan" :key="semester">
-                    <summary>{{t.Läsår}} {{ semester }}</summary>
-                    <p v-for="(course, index) in courses" :key="index">
-                        {{ courseNames[course.code]?.[0] || course.code }} - {{ course.credits}} hp
-                    </p>  
+                <details
+                     v-for="(courses, semester) in studyPlan"
+                        :key="semester"
+                         class="studyplan-year"
+                >
+                    <summary>
+                        <span>{{ t.Läsår }} {{ semester }}</span>
+                        <span class="chevron">⌄</span>
+                    </summary>
+
+                    <ul class="course-list">
+                        <li v-for="(course, index) in courses" :key="index">
+                            <a
+                                :href="`https://www.uu.se/utbildning/kurs?query=${course.code}`"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="course-link"
+                            >
+                                <span class="course-name">
+                                    {{ courseNames[course.code]?.[0] || course.code }}
+                                </span>
+                                <span class="course-meta">
+                                    {{ course.credits }} {{t.hp}} ↗
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
                 </details>
             </div>
+        </div>
     </div>
-</div>
 </template>
 
 <script setup>
@@ -398,17 +416,87 @@ const studyPlan = computed(() => {
 .studyplan-card {
     background-color: #394C46;
     border: 1px solid #7B9075;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.studyplan-year {
+    background-color: #2B453D;
+    border: 1px solid #6E886B;
     border-radius: 10px;
-    padding: 40px;
+    overflow: hidden;
 }
 
-.studyplan-card details {
-    padding: 15px 0;
-    border-bottom: 1px solid #7B9075;
-}
-
-.studyplan-card summary {
+.studyplan-year summary {
+    padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #F7F3EB;
     cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    outline: none;
+    transition: background-color 0.2s ease;
+}
+
+.studyplan-year summary::-webkit-details-marker {
+    display: none; /* Tar bort standardpilen i Safari/Chrome */
+}
+
+.studyplan-year summary:hover {
+    background-color: #4E6558;
+}
+
+.chevron {
+    font-size: 1.2rem;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.studyplan-year[open] .chevron {
+    transform: rotate(180deg);
+}
+
+.course-list {
+    list-style: none;
+    margin: 0;
+    padding: 4px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.course-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #DCE5D8;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.course-link:hover {
+    background-color: #9AB099;
+    color: #1F3A33;
+    transform: translateX(4px);
+}
+
+.course-meta {
+    font-size: 0.85rem;
+    opacity: 0.85;
+    white-space: nowrap;
+    margin-left: 12px;
 }
 
 .btn-back-home {

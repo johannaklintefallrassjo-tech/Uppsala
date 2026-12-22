@@ -3,7 +3,7 @@
     "university": "UPPSALA UNIVERSITET",
     "faculty": "TEKNISK-NATURVETENSKAPLIGA FAKULTETEN",
     "searchPlaceholder": "Sök...",
-    "welcomeText": "Välkommen till Teknisk-Naturvetenskapliga Fakulteten vid Uppsala Universitet!  Teknisk-Naturvetenskapliga Fakulteten inkluderar alla ingenjörer och tekniska kandidat- och masterprogram vid Uppsala Universitet. På den här sida kan du hitta alla olika program och lära dig mer om vad det innebär att plugga vid Tex-nat. Du kan lokalisera dig genom sökknappen ovan eller längst ner på sidan där alla program finns listade. Vill du veta vilket program som passar dig bäst? Testa vårt programkompass nedan där du kan besvara olika frågor för att hitta det optimala programmet för dig. Du kan även prova vår funktion jämför program där du kan läsa om de olika programmen parallellt för att få en bättre uppfattning om likheter och skillnader mellan programmen. Har du frågor om de olika programmen och om vad det innebär att studera inom Tex-nat? Prova vår funktion chatta med en student eller lärare, där du kan ställa vilka frågor som helst, för att komma ett steg närmare din framtida karriär inom tekniken.",
+    "welcomeText": "Välkommen till Teknisk-Naturvetenskapliga Fakulteten vid Uppsala Universitet!  Teknisk-Naturvetenskapliga Fakulteten inkluderar alla ingenjörer och tekniska kandidat- och masterprogram vid Uppsala Universitet. På den här sida kan du hitta alla olika program och lära dig mer om vad det innebär att plugga vid Tek-nat. Du kan lokalisera dig genom sökknappen ovan eller längst ner på sidan där alla program finns listade. Vill du veta vilket program som passar dig bäst? Testa vårt programkompass nedan där du kan besvara olika frågor för att hitta det optimala programmet för dig. Du kan även prova vår funktion jämför program där du kan läsa om de olika programmen parallellt för att få en bättre uppfattning om likheter och skillnader mellan programmen. Har du frågor om de olika programmen och om vad det innebär att studera inom Tek-nat? Prova vår funktion chatta med en student eller lärare, där du kan ställa vilka frågor som helst, för att komma ett steg närmare din framtida karriär inom tekniken.",
     "flagAlt": "Switch to English",
     "valkompass": "Programkompass",
     "jamfor": "Jämför program",
@@ -128,7 +128,8 @@
     "valkompass_p": "Gör ett quiz för att få reda på vad som passar dig bäst.",
     "jamfor_h2": "Har du redan funderat på några alternativ?",
     "jamfor_p": "Jämför dem här.",
-    "admin": "Admin"
+    "admin": "Admin",
+    "hp" : "hp"
   },
   "en": {
     "university": "UPPSALA UNIVERSITY",
@@ -262,6 +263,7 @@
     "valkompass_p": "Take a quiz to find out what suits you the best.",
     "jamfor_h2": "Do you already have options?",
     "jamfor_p": "Compare them here.",
-    "admin":"Admin"
+    "admin":"Admin",
+    "hp" : "ECTS credit"
   }
 }
