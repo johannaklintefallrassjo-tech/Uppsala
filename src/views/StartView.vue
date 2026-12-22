@@ -6,7 +6,7 @@
       <video
         ref="pendulum"
         class="banner-video"
-        src="/img/Guldpendel.mp4"
+        src="/img/Guldpendel-transparent.webm"
         autoplay
         muted
         loop
@@ -82,21 +82,24 @@
               <span class="game-arrow">↗</span>                     
             </router-link>
 
-            <p class="game-info">
-              {{ t.valkompass_description }}
+            <div class="game-info">
+               <h3>
+                {{t.valkompass_h2}}
+              </h3>
+              <p>
+                {{t.valkompass_p}}
             </p>
+            </div>
            </div>
 
            <!-- Jämför program -->
            <div class="game-block right-block">
             <div class="right-text">
               <h3>
-                {{ language === 'sv' ? 'Redan några alternativ?' : 'Already have some options?' }}
+                {{t.jamfor_h2}}
               </h3>
               <p>
-                {{ language === 'sv'
-                  ? 'Jämför dem här.'
-                  : 'Compare them here.' }}
+                {{t.jamfor_p}}
               </p>
             </div>
 
@@ -499,8 +502,8 @@ computed: {
   .banner-video {
     position: absolute;
     
-    top: calc(100% + var(--pendulum-gap) + 280px);
-    left: 22%;
+    top: calc(100% + var(--pendulum-gap) + 30px);
+    left: 8%;
 
     
     width: calc(100% + var(--extra));
@@ -511,7 +514,7 @@ transform-origin: center top;
     transform: translate(
       calc(-50% + var(--extra) * var(--pan-x, 0.425)),
       calc(-32.6% - (4vw + var(--extra) * var(--pan-y, 0)))
-    ) scale(0.6);
+    ) scale(1);
 
     pointer-events: none;
     z-index: -2;
@@ -602,6 +605,7 @@ h1, h3, th, td {
 /* Rubriken ovanför knapparna */
 .games-heading {
   margin-bottom: clamp(15px, 2vw, 30px);
+  color: #9AB099;
 }
 
 .games-heading h2 {
@@ -609,7 +613,7 @@ h1, h3, th, td {
   font-family: 'Libre Caslon Display', serif;
   font-size: clamp(26px, 4vw, 52px);
   font-weight: 400;
-  color: #F7F3EB;
+  color: #9AB099;
 }
 
 .games-eyebrow {
@@ -704,13 +708,21 @@ h1, h3, th, td {
 }
 
 /* Informationstext under valkompassen */
-.game-info {
-  max-width: 380px;
-  margin-top: 18px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: clamp(14px, 1.15vw, 18px);
+.game-info h3 {
+  margin: 0 0 8px;
+  padding: 0;
+  font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 400;
   line-height: 1.6;
   color: #F7F3EB;
+}
+
+.game-info p {
+  margin: 0 0 18px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(14px, 1.2vw, 18px);
+  color: #9AB099;
 }
 
 /* Informationstext ovanför jämför program */
@@ -766,6 +778,7 @@ h1, h3, th, td {
 
   .game-info {
     max-width: 100%;
+    color: #9AB099;
   }
 }
 
@@ -798,12 +811,17 @@ h1, h3, th, td {
 }
 
 .language-flag {
-  width: clamp(40px, 6vw, 90px);
-  height: auto;
-  padding: clamp(4px, 0.7vw, 10px);
+   position: relative;
+  top: 24px;
+  left: 30px;
+  z-index: 9999;
+  width: 90px;
+  height: 63px;
+  padding: 10px;
+  box-sizing: content-box;
+  border-radius: 4px;
   cursor: pointer;
-  flex-shrink: 0;
-  box-sizing: border-box;
+  transition: transform 0.2s ease;
 }
 
 .search {

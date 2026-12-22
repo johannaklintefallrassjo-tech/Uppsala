@@ -107,7 +107,12 @@
     "chat_teachers_desc": "Behörighet, studieplaner och karriärmöjligheter.",
     "chat_students_title": "Nuvarande studenter:",
     "chat_students_desc": "Studentliv, nationer och hur plugget faktiskt är i Uppsala.",
-    "chat_hours": "Öppet mån–fre 09:00–16:00"
+    "chat_hours": "Öppet mån–fre 09:00–16:00",
+    "valkompass_h2": "Funderar du på vad du vill plugga?",
+    "valkompass_p": "Gör ett quiz för att få reda på vad som passar dig bäst.",
+    "jamfor_h2": "Har du redan funderat på några alternativ?",
+    "jamfor_p": "Jämför dem här."
+    
   },
   "en": {
     "university": "UPPSALA UNIVERSITY",
@@ -217,6 +222,10 @@
     "chat_teachers_desc": "Eligibility, study plans and career paths.",
     "chat_students_title": "Current students:",
     "chat_students_desc": "Student life, nations and everyday studies in Uppsala.",
-    "chat_hours": "Mon–Fri 09:00–16:00 (CET)"
+    "chat_hours": "Mon–Fri 09:00–16:00 (CET)",
+    "valkompass_h2": "What do you want to study?",
+    "valkompass_p": "Take a quiz to find out what suits you the best.",
+    "jamfor_h2": "Do you already have options?",
+    "jamfor_p": "Compare them here."
   }
 }
