@@ -176,6 +176,13 @@
   </div>
 
 </div>
+
+ <video
+        class="video_down"
+        src="/img/video.mov"
+        controls
+        playsinline>
+      </video>
 <footer>
 <div class="footer">
 
@@ -417,25 +424,15 @@ computed: {
 <style scoped>
 
   .main-content {
-    background-image: 
-      linear-gradient(rgba(31, 58, 51, 0.65)),
-      url("https://ergo.nu/sites/default/files/inline-images/taket.jpg");
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
+    background-attachment: scroll;
     background-repeat: no-repeat;
     display: flow-root;
   }
 
   .start-page {
     position: relative;
-    background-image:
-      linear-gradient(rgba(31, 58, 51, 0.5), rgba(31, 58, 51, 0.5)),
-      url("/img/Ångan.webp");
-
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
     background-repeat: no-repeat;
     min-height: 100vh;
     width: 100%;
@@ -447,27 +444,34 @@ computed: {
   .start-page > header {
     background-color: transparent;
     width: 100%;
+       background-image:
+      url("/img/angstrom-2-morkgron-v2.webp");
+
+    background-size: cover;
+    background-position: center;
+        background-attachment: scroll;
+
 
     --pendulum-gap: 12px;
     --pendulum-zoom: 1.15;
     --extra: clamp(0px, max(100vw, 1440px - 55vw) * var(--pendulum-zoom) - 100vw, 300vw);
 
-    overflow: visible;
+    overflow: hidden;
     position: relative;
     z-index: 1;
-    mix-blend-mode: screen;
     padding-top: clamp(70px, 10vw, 150px);
-    padding-bottom: calc(var(--pendulum-gap) + 18% + var(--extra) * 0.225 + 12px);
+    padding-bottom: calc(var(--pendulum-gap) + 28% + var(--extra) * 0.225 + 12px);
 
   }
   .logo {
 
     position: relative;
     overflow: visible;
-    isolation: isolate;
-    background-color: #000;
+    background-color: transparent;
     padding: 0 clamp(15px, 13vw, 200px);
     margin: 0;
+    top: 0px;
+    top: 20px;
     width: 100%;
     box-sizing: border-box;
     display: flex;
@@ -480,7 +484,7 @@ computed: {
       letter-spacing: 0.15em;
       font-size: clamp(30px, 3.2vw, 48px);
       font-weight:bold;
-      color: #8e1b1b;
+      color: white;
   }
 
   
@@ -495,23 +499,25 @@ computed: {
   .banner-video {
     position: absolute;
     
-    top: calc(100% + var(--pendulum-gap));
-    left: 50%;
-
+    top: calc(100% + var(--pendulum-gap) + 280px);
+    left: 22%;
 
     
     width: calc(100% + var(--extra));
     max-width: none;
     height: auto;
     aspect-ratio: 16 / 9;
-
+transform-origin: center top;
     transform: translate(
       calc(-50% + var(--extra) * var(--pan-x, 0.425)),
       calc(-32.6% - (4vw + var(--extra) * var(--pan-y, 0)))
-    );
+    ) scale(0.6);
 
     pointer-events: none;
     z-index: -2;
+
+    mix-blend-mode: screen;
+      filter: contrast(1.3) brightness(1.25) saturate(1.8);
 
   }
 
@@ -544,6 +550,7 @@ computed: {
   margin: 0 auto 20px;              /* Centrerar hela paketet på sidan */
   text-align: left;
   padding: clamp(10px, 2vw, 30px);
+  padding-bottom: 200px;
   box-sizing: border-box;
 
 }
@@ -578,6 +585,7 @@ h1, h3, th, td {
 
 .welcome-text {
   padding: clamp(35px, 10vw, 150px);
+  padding-top: 0px;
   margin: 0;
 }
 
@@ -674,15 +682,15 @@ h1, h3, th, td {
 
 /* Den stora knappen */
 .card-large {
-  width: clamp(250px, 34vw, 480px);
-  min-height: clamp(195px, 26vw, 330px);
+  width: clamp(300px, 42vw, 600px);
+  min-height: clamp(230px, 32vw, 420px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
 }
 
 /* Den lilla knappen */
 .card-small {
-  width: clamp(195px, 25vw, 345px);
-  min-height: clamp(140px, 18vw, 220px);
+  width: clamp(240px, 32vw, 440px);
+  min-height: clamp(180px, 24vw, 300px);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
 }
 
@@ -956,13 +964,23 @@ h1, h3, th, td {
     #799072 50%
   );
 }
-.start-page > p,
+
 .start-page > section,
 .tables-container,
-.start-page,
-.main-content {
-  background: #000;
+.start-page
+ {
+  background: #1F3A33;
 }
+
+.video_down {
+    
+ display: block;
+  width: 80%;           /* Samma bredd som dina programtabeller (ändra till t.ex. 100% för full bredd) */
+  max-width: 900px;     /* Hindrar att videon blir jättestor på breda skärmar */
+  height: auto;         /* Behåller rätt proportioner */
+  margin: 0 auto 30px;
+  padding-bottom: 100px;
+  }
   
 
 

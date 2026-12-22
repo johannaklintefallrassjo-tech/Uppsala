@@ -172,9 +172,7 @@ Här är hela **`src/views/JamforView.vue`** uppdaterad med samma gröna färgpa
       </p>
     </div>
 
-      <div class="video-section">
-  <video class="local-video" :src="'/intro.mov'" controls playsinline></video>
-</div>
+
 
 </div>
 
