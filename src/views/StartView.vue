@@ -72,10 +72,11 @@
 
               ]"
             >
+              <h2>{{ t.valkompass }}</h2>
               <div class="figure-compass">
                 <div class="compass-needle"></div>
               </div>
-              <h2>{{ t.valkompass }}</h2>
+              
               <span class="game-arrow">↗</span>                     
             </router-link>
 
@@ -670,24 +671,34 @@ h1, h3, th, td {
     transform 0.9s ease-in-out,
     width var(--width-transition, 0.45s ease),
     min-height 0.9s ease-in-out,
+    background-position 0.9s ease-in-out,
     box-shadow 0.45s ease;
 }
 
 /* Knapparnas färger */
 .compass-card {
-background-image: url("/img/robot.webp");
-  background-size: cover;
-  background-position: center;
+  --width-transition: 0.9s ease-in-out;
+
+  background-image: url("/img/robot.webp");
+  background-size: 110% auto;
+  background-position: 15% center;
   background-repeat: no-repeat;
   scale: -1 1;
-  }
 
-.compass-card h2, .compass-card .figure-compass {
-  scale: -1 1;
-  
+  justify-content: flex-start;
+  align-items: flex-start;
+
+  padding: 2px clamp(12px, 2.5vw, 22px) 12px;
 }
 
+.compass-card.card-large {
+  background-position: 0% center;
+}
 
+.compass-card h2, .compass-card .figure-compass {
+  color:#1F3A33;
+  scale: -1 1;
+}
 
 .compare-card {
   --width-transition: 0.9s ease-in-out;
@@ -697,6 +708,10 @@ background-image: url("/img/robot.webp");
   background-size: 60% auto;
   background-position: 95% clamp(12px, 30%, 24px);
   background-repeat: no-repeat;
+}
+
+.compare-card h2 {
+  color: #DCE5D8
 }
 
 /* Den stora knappen */
@@ -717,9 +732,9 @@ background-image: url("/img/robot.webp");
 .game-link h2 {
   margin: 16px 0 0;
   font-family: 'Libre Caslon Display', serif;
-  font-size: clamp(22px, 2.5vw, 38px);
+  font-size: clamp(35px, 4vw, 60px);
   font-weight: 400;
-  color: #1F3A33;
+  
 }
 
 /* Informationstext under valkompassen */
@@ -772,29 +787,45 @@ background-image: url("/img/robot.webp");
   max-width: 100%;
   height: auto;
   object-fit: contain;
-  filter: brightness(2)
+  filter: brightness(3)
 }
 
 .game-link:hover {
   transform: translateY(-4px);
 }
 
+
 /* Mobilanpassning */
 @media screen and (max-width: 700px) {
-  .games-grid {
-    grid-template-columns: 1fr;
-    gap: 25px;
+  .game-block {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
   }
 
-  .card-large,
-  .card-small {
+  .right-block {
+    flex-direction: column-reverse;
+    padding-top: 0;
+  }
+
+  .game-link {
     width: 100%;
+    max-width: 100%;
     min-height: 185px;
+    aspect-ratio: 3 / 2;
   }
 
-  .game-info {
-    max-width: 100%;
-    color: #9AB099;
+  .game-link h2 {
+    font-size: clamp(22px, 7vw, 36px);
+  }
+
+  .compare-card h2 {
+    max-width: 50%;
+  }
+
+  .compass-card {
+    justify-content: flex-end;
+    background-size: cover;
   }
 }
 
@@ -969,7 +1000,7 @@ background-image: url("/img/robot.webp");
   border: 5px solid #4E6558;
   box-sizing: border-box;
   width: clamp(52px, 7vw, 95px);
-  margin: 0;
+  margin: clamp(6px, 2%, 12px) 0 clamp(8px, 3%, 20px) 0;
   max-width: 100%;
   border-width: clamp(2px, 0.4vw, 5px);
   --rotation: 38deg;
