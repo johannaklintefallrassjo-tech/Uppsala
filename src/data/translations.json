@@ -129,7 +129,9 @@
     "jamfor_h2": "Har du redan funderat på några alternativ?",
     "jamfor_p": "Jämför dem här.",
     "admin": "Admin",
-    "hp" : "hp"
+    "hp" : "hp",
+    "ingen_match" : "Inga program matchade", 
+    "jamfar_besk": "Sök efter ett program ovan och klicka på \"Lägg till program\" för att börja jämföra."
   },
   "en": {
     "university": "UPPSALA UNIVERSITY",
@@ -264,6 +266,8 @@
     "jamfor_h2": "Do you already have options?",
     "jamfor_p": "Compare them here.",
     "admin":"Admin",
-    "hp" : "ECTS credit"
-  }
+    "hp" : "ECTS credit", 
+    "ingen_match" : "No program matches",
+    "jamfar_besk": "Search for a program above and click \"Add program\" to start comparing."
+}
 }

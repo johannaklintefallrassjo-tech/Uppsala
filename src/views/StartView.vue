@@ -36,18 +36,16 @@
   <img src="/img/search.webp" style="width:20px;height:20px">
   <input type="text" v-model="searchQuery" :placeholder="t.searchPlaceholder">
   <ul v-if="searchQuery !== ''" class="dropdown">
-    <li v-for="item in searchResults" :key="item.path">
-      <router-link :to="item.path">{{ item.name }}</router-link>
+    <li v-for="item in searchResults" :key="getProgramPath(item)">
+      <router-link :to="getProgramPath(item)">{{ getProgramName(item) }}</router-link>
+    </li>
+    <li v-if="searchResults.length === 0" class="no-results">
+        {{t.ingen_match}} "{{ searchQuery }}"
     </li>
   </ul>
 </div>
 
 </div>
-
-
-
-
-
 
     <p class="intro-text welcome-text">{{ t.welcomeText }}</p>
 
@@ -138,8 +136,11 @@
   </tr>
 
   <tbody v-if="showIngenjor">
-          <tr v-for="program in ingenjorsprogram" :key="program.path">
-            <td><router-link :to="program.path">{{ program.name }}</router-link></td>
+          <tr v-for="program in ingenjorsprogram" :key="program.code">
+            <td>
+              <router-link :to="getProgramPath(program)">
+                {{ getProgramName(program)}}
+              </router-link></td>
           </tr>
         </tbody>
       </table>
@@ -154,8 +155,11 @@
           </th>
         </tr>
         <tbody v-if="showKandidat">
-          <tr v-for="program in kandidatprogram" :key="program.path">
-            <td><router-link :to="program.path">{{ program.name }}</router-link></td>
+          <tr v-for="program in kandidatprogram" :key="program.code">
+            <td>
+              <router-link :to="getProgramPath(program)">
+                {{ getProgramName(program)}}
+              </router-link></td>
           </tr>
         </tbody>
       </table>
@@ -169,8 +173,8 @@
           </th>
         </tr>
         <tbody v-if="showMaster">
-          <tr v-for="program in masterprogram" :key="program.path">
-            <td><router-link :to="program.path">{{ program.name }}</router-link></td>
+          <tr v-for="program in masterprogram" :key="program.code">
+            <td><router-link :to="getProgramPath(program)">{{ getProgramName(program)}}</router-link></td>
           </tr>
         </tbody>
       </table>
@@ -223,22 +227,16 @@
 
 
 <script>
-
-import { ref, computed } from 'vue'
 import translations from '@/data/translations.json'
-
-import io from 'socket.io-client';
-const socket = io("localhost:3000");
-
+import programAliases from '@/data/programAliases.json'
+import programNamesSv from '../../server/data/program_names_sv.json'
+import programNamesEn from '../../server/data/program_names_en.json'
 
 export default {
   name: 'StartView',
-  data: function () {
+  data () {
     return {
       language: 'sv',
-      uiLabels: {},
-      newPollId: "",
-      lang: localStorage.getItem( "lang") || "en",
       hideNav: true,
       compareFocus: false,
       searchQuery: "",
@@ -246,61 +244,61 @@ export default {
       showKandidat: false,
       showMaster: false,
 
-     ingenjorsprogram: [
-        { name: "Civilingenjörsprogrammet i elektroteknik", path: "/program/TEL2Y" },
-        { name: "Civilingenjörsprogrammet i energisystem", path: "/program/TES2Y" },
-        { name: "Civilingenjörsprogrammet i industriell ekonomi", path: "/program/TIE2Y" },
-        { name: "Civilingenjörsprogrammet i informationsteknologi", path: "/program/TIT2Y" },
-        { name: "Civilingenjörsprogrammet i kemiteknik", path: "/program/TKT2Y" },
-        { name: "Civilingenjörsprogrammet i miljö- och vattenteknik", path: "/program/TMV2Y" },
-        { name: "Civilingenjörsprogrammet i molekylär bioteknik", path: "/program/TMB2Y" },
-        { name: "Civilingenjörsprogrammet i system i teknik och samhälle", path: "/program/TST2Y" },
-        { name: "Civilingenjörsprogrammet i teknisk fysik", path: "/program/TTF2Y" },
-        { name: "Civilingenjörsprogrammet i teknisk fysik med materialvetenskap", path: "/program/TTM2Y" },
-        { name: "Civilingenjörsprogrammet i teknisk matematik", path: "/program/teknisk-matematik" },
-        { name: "Högskoleingenjörsprogrammet i byggteknik", path: "/program/TBY1Y" },
-        { name: "Högskoleingenjörsprogrammet i elektroteknik", path: "/program/TEL1Y" },
-        { name: "Högskoleingenjörsprogrammet i maskinteknik", path: "/program/TMA1Y" },
-        { name: "Högskoleingenjörsprogrammet i medicinsk teknik", path: "/program/TME1Y" },
-        { name: "Landskapsingenjörsprogrammet – Uppsala", path: "/program/landskapsingenjor" }
+      ingenjorsprogram: [
+        { code: 'TEL2Y' },
+        { code: 'TES2Y' },
+        { code: 'TIE2Y' },
+        { code: 'TIT2Y' },
+        { code: 'TKT2Y' },
+        { code: 'TMV2Y' },
+        { code: 'TMB2Y' },
+        { code: 'TST2Y' },
+        { code: 'TTF2Y' },
+        { code: 'TTM2Y' },
+        { code: 'teknisk-matematik', name: 'Civilingenjörsprogrammet i teknisk matematik' },
+        { code: 'TBY1Y' },
+        { code: 'TEL1Y' },
+        { code: 'TMA1Y' },
+        { code: 'TME1Y' },
+        { code: 'landskapsingenjor', name: 'Landskapsingenjörsprogrammet – Uppsala' }
       ],
 
       kandidatprogram: [
-        { name: "Kandidatprogram i biologi/molekylärbiologi", path: "/program/TBM1K" },
-        { name: "Kandidatprogram i datavetenskap", path: "/program/TDV1K" },
-        { name: "Kandidatprogram i energiomställning", path: "/program/TEO1K" },
-        { name: "Kandidatprogram i fysik", path: "/program/TFY1K" },
-        { name: "Kandidatprogram i geovetenskap", path: "/program/TGE1K" },
-        { name: "Kandidatprogram i kemi", path: "/program/TKE1K" },
-        { name: "Kandidatprogram i ledarskap", path: "/program/TKV1K" },
-        { name: "Kandidatprogram i matematik", path: "/program/TMA1K" }
+        { code: 'TBM1K' },
+        { code: 'TDV1K' },
+        { code: 'TEO1K' },
+        { code: 'TFY1K' },
+        { code: 'TGE1K' },
+        { code: 'TKE1K' },
+        { code: 'TKV1K' },
+        { code: 'TMA1K' }
       ],
 
       masterprogram: [
-        { name: "Masterprogram i analytisk kemi", path: "/program/TAK2M" },
-        { name: "Masterprogram i batteriteknik och energilagring", path: "/program/TBT2M" },
-        { name: "Masterprogram i bildanalys och maskininlärning", path: "/program/TDA2M_BIMA" },
-        { name: "Masterprogram i bioinformatik", path: "/program/TBK2M" },
-        { name: "Masterprogram i biologi", path: "/program/TBI2M" },
-        { name: "Masterprogram i dataanalys", path: "/program/TDA2M" },
-        { name: "Masterprogram i datavetenskap", path: "/program/TDV2M" },
-        { name: "Masterprogram i elektriska framdrivningssystem", path: "/program/TEF2M" },
-        { name: "Masterprogram i evolutionsbiologi", path: "/program/TEB2M" },
-        { name: "Masterprogram i fysik", path: "/program/TFY2M" },
-        { name: "Masterprogram i förnybar elgenerering", path: "/program/TFE2M" },
-        { name: "Masterprogram i geovetenskap", path: "/program/TGV2M" },
-        { name: "Masterprogram i hållbar och innovativ hantering av naturresurser", path: "/program/THH2M" },
-        { name: "Masterprogram i hållbar utveckling", path: "/program/THU2M" },
-        { name: "Masterprogram i hållbar utveckling av kustområden", path: "/program/master-hallbar-utveckling-av-kustomraden" },
-        { name: "Masterprogram i inbyggda system", path: "/program/TIS2M" },
-        { name: "Masterprogram i industriell ledning och innovation", path: "/program/TIL2M" },
-        { name: "Masterprogram i kemi", path: "/program/TKE2M" },
-        { name: "Masterprogram i kvantteknologi", path: "/program/TKT2M" },
-        { name: "Masterprogram i matematik", path: "/program/TMA2M" },
-        { name: "Masterprogram i materialvetenskap", path: "/program/TMV2M" },
-        { name: "Masterprogram i paleobiologi", path: "/program/TPA2M" },
-        { name: "Masterprogram i tillämpad beräkningsvetenskap", path: "/program/master-tillampad-berakningsvetenskap" },
-        { name: "Magisterprogram i vindkraftsprojektering", path: "/program/TVP2N" }
+        { code: 'TAK2M' },
+        { code: 'TBT2M' },
+        { code: 'TDA2M_BIMA' },
+        { code: 'TBK2M' },
+        { code: 'TBI2M' },
+        { code: 'TDA2M' },
+        { code: 'TDV2M' },
+        { code: 'TEF2M' },
+        { code: 'TEB2M' },
+        { code: 'TFY2M' },
+        { code: 'TFE2M' },
+        { code: 'TGV2M' },
+        { code: 'THH2M' },
+        { code: 'THU2M' },
+        { code: 'master-hallbar-utveckling-av-kustomraden', name: 'Masterprogram i hållbar utveckling av kustområden' },
+        { code: 'TIS2M' },
+        { code: 'TIL2M' },
+        { code: 'TKE2M' },
+        { code: 'TKT2M' },
+        { code: 'TMA2M' },
+        { code: 'TMV2M' },
+        { code: 'TPA2M' },
+        { code: 'master-tillampad-berakningsvetenskap', name: 'Masterprogram i tillämpad beräkningsvetenskap' },
+        { code: 'TVP2N' }
       ]
     }
   },
@@ -311,6 +309,7 @@ computed: {
     },
   searchResults() {
     const sokord = this.searchQuery.toLowerCase();
+    if(!sokord) return []
 
     const allaAlternativ = [
       { name: "Valkompass", path: "/Valkompass" },
@@ -320,14 +319,18 @@ computed: {
       ...this.masterprogram
     ];
 
-    return allaAlternativ.filter(item => item.name.toLowerCase().includes(sokord));
+    return allaAlternativ.filter(item => {
+      const code = item.code || ''
+      const displayName = this.getProgramName(item).toLowerCase()
+      const codeMatch = (code || item.path || '').toLowerCase().includes(sokord)
+
+      const aliases = item.aliases || programAliases[code] || []
+      const aliasMatch = aliases.some((alias) => alias.toLowerCase().includes(sokord))
+
+      return displayName.includes(sokord) || codeMatch || aliasMatch
+    })
   }
 },
-
-  created: function () {
-    socket.on( "uiLabels", labels => this.uiLabels = labels );
-    socket.emit( "getUILabels", this.lang );
-  },
 
   mounted() {
     window.addEventListener('scroll', this.handleScroll)
@@ -339,10 +342,27 @@ computed: {
     window.removeEventListener('scroll', this.handleScroll)
     this.stopTrackingPendulum()
   },
+
   methods: {
+
+    getProgramPath(item) {
+      return item.path || `/program/${item.code}`
+    },
+
+    getProgramName(item) {
+      const code = item.code || item.path?.split('/').pop()
+      const names = this.language === 'en' ? programNamesEn : programNamesSv
+      const entry = names[code]
+
+      if (Array.isArray(entry)) {
+        return entry[0] || item.name || code
+      }
+      return entry || item.name || code 
+    },
 
     trackPendulum() {
       const video = this.$refs.pendulum
+      if(!video) return 
 
       const useVideoFrames = 
         typeof video.requestVideoFrameCallback === 'function'
@@ -380,7 +400,6 @@ computed: {
 
     handleScroll() {
       const gamesSection = document.getElementById('games')
-
       if (!gamesSection) return
 
       const rect = gamesSection.getBoundingClientRect()
@@ -412,9 +431,6 @@ computed: {
     }
   }
 }
-
-
-
 </script>
 
 
@@ -1060,8 +1076,11 @@ h1, h3, th, td {
   
 }
 
-
-
-
+.dropdown li.no-results {
+  padding: 8px;
+  color: #1F3A33;
+  cursor: default;
+  font-style: italic;
+}
 
 </style>
