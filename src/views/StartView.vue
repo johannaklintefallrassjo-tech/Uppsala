@@ -1,4 +1,5 @@
 <template>
+
 <div class="start-page">
   <header>
     <div class="logo">
@@ -177,13 +178,14 @@
   </div>
 
 </div>
-
+<section class="video-section">
  <video
         class="video_down"
         src="/img/video.mov"
         controls
         playsinline>
       </video>
+</section>
 <footer>
 <div class="footer">
 
@@ -423,6 +425,7 @@ computed: {
 </style>
 
 <style scoped>
+
 
   .main-content {
     background-size: cover;
@@ -947,6 +950,10 @@ h1, h3, th, td {
   color: #1F3A33;
 }
 
+.clickable-header:hover {
+  text-decoration: underline;
+}
+
 .table-column td a {
   text-decoration: none;
   color: inherit;
@@ -1038,15 +1045,23 @@ h1, h3, th, td {
 }
 
 .video_down {
-    
+  background-color: #1F3A33;
  display: block;
-  width: 80%;           /* Samma bredd som dina programtabeller (ändra till t.ex. 100% för full bredd) */
+  width: 100%;           /* Samma bredd som dina programtabeller (ändra till t.ex. 100% för full bredd) */
   max-width: 900px;     /* Hindrar att videon blir jättestor på breda skärmar */
   height: auto;         /* Behåller rätt proportioner */
   margin: 0 auto 30px;
   padding-bottom: 100px;
   }
+
+.video-section {
+  background-color: #1F3A33;
+  display: flex;
   
+}
+
+
+
 
 
 </style>

@@ -2,7 +2,7 @@
     <header class="page-header">
       <img
         class="banner-bg"
-        src="/img/valkompass_header.webp"
+        src="/img/valkompass-header.png"
         alt=""
       />
       <div class="logo">
