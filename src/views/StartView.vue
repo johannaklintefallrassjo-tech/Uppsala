@@ -312,8 +312,8 @@ computed: {
     if(!sokord) return []
 
     const allaAlternativ = [
-      { name: "Valkompass", path: "/Valkompass" },
-      { name: "Jämför program", path: "/jamfor" },
+      { name: this.t.valkompass, path: "/Valkompass"},
+      { name: this.t.jamfor, path: "/jamfor" },
       ...this.ingenjorsprogram,
       ...this.kandidatprogram,
       ...this.masterprogram
@@ -500,7 +500,6 @@ computed: {
     text-align: center;
       text-transform: uppercase;
       font-family: 'Libre Caslon Display', serif;
-      rem: 2px;
       letter-spacing: 0.15em;
       font-size: clamp(30px, 3.2vw, 48px);
       font-weight:bold;

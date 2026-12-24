@@ -644,7 +644,7 @@ export default {
     align-items: center;
     text-align: center;
       font-family: 'Libre Caslon Display', serif;
-      rem: 2px;
+      gap: 2px;
       letter-spacing: 0.2em;
       font-size: clamp(60px, 6vw, 100px);
       font-weight:700;
