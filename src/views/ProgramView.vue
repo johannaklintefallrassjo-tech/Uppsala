@@ -19,7 +19,7 @@
 
     <div class="program-page">
         <div class="leftview">
-            <img class="program-image":src="programImages[route.params.id]">
+            <img class="program-image" :src="programImages[route.params.id]">
 
             <p class="program-type">{{ programTypes[route.params.id.split('_')[0].slice(-2)]}}</p>
 
@@ -29,6 +29,18 @@
                 {{ language === 'sv'
                     ? programDescriptionsSv[route.params.id]
                     : programDescriptionsEn[route.params.id] }}
+            </p>
+
+            <p class="program-teaching">
+                {{ language === 'sv'
+                    ? programTeachingSv[route.params.id]
+                    : programTeachingEn[route.params.id] }}
+            </p>
+
+            <p class="program-career">
+                {{ language == 'sv'
+                    ? programCareerSv[route.params.id]
+                    : programCareerEn[route.params.id] }}
             </p>
         </div>
         
@@ -118,11 +130,14 @@ import translations from '@/data/translations.json'
 import ResponsiveNav from '@/components/ResponsiveNav.vue'
 import programDescriptionsSv from '../../server/data/program_descriptions_sv.json'
 import programDescriptionsEn from '../../server/data/program_descriptions_en.json'
+import programTeachingSv from '../../server/data/program_teaching_sv.json'
+import programTeachingEn from '../../server/data/program_teaching_en.json'
+import programCareerSv from '../../server/data/program_career_sv.json'
+import programCareerEn from '../../server/data/program_career_en.json'
 import JamforView from './JamforView.vue'
 import courseNamesSv from '../../server/data/course_names_sv.json'
 import courseNamesEn from '../../server/data/course_names_en.json'
 import classificationsEn from '../../server/data/classifications-profiles_en.json'
-
 
 const route = useRoute()
 
@@ -270,7 +285,7 @@ const studyPlan = computed(() => {
     margin-bottom: 0;
 }
 
-.program-description {
+.program-description, .program-teaching, .program-career {
     font-family: 'Libre Caslon Display', serif;
   font-size: clamp(10px, 1.5vw, 22px);
   font-weight: 400;
@@ -278,6 +293,8 @@ const studyPlan = computed(() => {
     color: #D1DCD2;
     margin: 0;
 }
+
+
 
 .program-page {
     background-color: #1F3A33;
