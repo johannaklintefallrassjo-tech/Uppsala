@@ -1,44 +1,21 @@
 
-<template>
-    <router-link to="/" class="btn-back-home">
-        ← {{t.Tillbaka}}
-    </router-link>
-    <img
+<template>    
+    <header class="program-banner">
+        <img
         @click="toggleLanguage"
         :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
         :alt="t.flagAlt"
         class="language_flag"
-
-                >
-
-               <!-- 
-               
-                   <header class="header">
-        <ResponsiveNav :hideNav="false">
-
-         <div class="nav-tools">
+        >
         
-        <div class="search-box">
+        <span class="banner-title">
+            {{ language === 'sv' ? 'Uppsala universitet' : 'Uppsala University' }}
+        </span>
 
-                    <img src="/img/search.webp" style="width: 20px; height: 20px">
-
-                <input
-                    type="text"
-                    v-model="searchQuery"
-                    :placeholder="t.searchPlaceholder"
-                >
-
-                <ul v-if="searchQuery !== ''" class="dropdown">
-                    <li v-for="item in searchResults" :key="item.path">
-                        <router-link :to="item.path">
-                            {{ item.name }}
-                        </router-link>
-                    </li>
-                </ul>
-            </div> 
-        </div>
-    </ResponsiveNav>
-    </header>-->
+        <router-link to="/" class="btn-back-home">
+            ← {{t.Tillbaka}}
+        </router-link>
+    </header>
 
     <div class="program-page">
         <div class="leftview">
@@ -48,7 +25,11 @@
 
             <h1>{{ programNames[route.params.id]?.[0] }}</h1>
 
-            <p class="program-description">{{ programDescriptions[route.params.id]}}</p>
+            <p class="program-description">
+                {{ language === 'sv'
+                    ? programDescriptionsSv[route.params.id]
+                    : programDescriptionsEn[route.params.id] }}
+            </p>
         </div>
         
         <div class="rightview">
@@ -135,7 +116,8 @@ import programImages from '../../server/data/program_images.json'
 import { ref } from 'vue'
 import translations from '@/data/translations.json'
 import ResponsiveNav from '@/components/ResponsiveNav.vue'
-import programDescriptions from '../../server/data/program_descriptions.json'
+import programDescriptionsSv from '../../server/data/program_descriptions_sv.json'
+import programDescriptionsEn from '../../server/data/program_descriptions_en.json'
 import JamforView from './JamforView.vue'
 import courseNamesSv from '../../server/data/course_names_sv.json'
 import courseNamesEn from '../../server/data/course_names_en.json'
@@ -242,6 +224,23 @@ const studyPlan = computed(() => {
 </script>
 
 <style scoped>
+.program-banner {
+    width: 100%;
+    height: 55px;
+    background-color: #9AB099;
+    color: #1F3A33;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+.banner-title {
+    font-family: 'Libre Caslon Display', serif;
+    font-size: 30px;
+}
+
 .program-header {
     width: 50%;
     text-align: left;
@@ -265,10 +264,10 @@ const studyPlan = computed(() => {
     width: 100%;
     height: 42vh;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: 6px;
     display: block;
-    margin-top: 70px;
-    margin-bottom: 24px
+    margin: 0;
+    margin-bottom: 0;
 }
 
 .program-description {
@@ -281,7 +280,7 @@ const studyPlan = computed(() => {
 }
 
 .program-page {
-    background-color: #1E3A33;
+    background-color: #1F3A33;
     color: #F3F3EB;
     min-height: 100vh;
     width: 100%;
@@ -302,7 +301,7 @@ const studyPlan = computed(() => {
 
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 12px;
 }
 
 .leftview h1 {
@@ -312,6 +311,7 @@ const studyPlan = computed(() => {
     text-transform: uppercase;
     color: #F3F3EB;
     overflow-wrap: break-word;
+    line-height: 1;
 }
 
 .rightview {
@@ -322,11 +322,6 @@ const studyPlan = computed(() => {
     display: flex;
     flex-direction: column;
     gap: 12px;
-}
-
-.rightview h2 {
-    margin: 0;
-    margin-top: 0;
 }
 
 .nav-tools {
@@ -356,8 +351,7 @@ const studyPlan = computed(() => {
     display: flex;
     gap: 25px;
     background-color: #394C46;
-    border: 1px solid #7B9075;
-    border-radius: 10px;
+    border-radius: 6px;
     padding: 25px;
     align-items: stretch;
 }
@@ -404,10 +398,11 @@ const studyPlan = computed(() => {
     font-family: 'Libre Caslon Display', serif;
   font-size: clamp(18px, 2.0vw, 32px);
   font-weight: 400;
-    color: #9DB4A0;
+    color: #D1DCD2;
     letter-spacing: 2px;
     text-transform: uppercase;
-    padding: 25px;
+    padding: 0;
+    margin: 0;
 }
 
 .rightview h2.studyplan-heading {
@@ -417,7 +412,7 @@ const studyPlan = computed(() => {
 .studyplan-card {
     background-color: #394C46;
     border: 1px solid #7B9075;
-    border-radius: 12px;
+    border-radius: 6px;
     padding: 20px;
     display: flex;
     flex-direction: column;
@@ -427,7 +422,7 @@ const studyPlan = computed(() => {
 .studyplan-year {
     background-color: #2B453D;
     border: 1px solid #6E886B;
-    border-radius: 10px;
+    border-radius: 6px;
     overflow: hidden;
 }
 
@@ -501,27 +496,10 @@ const studyPlan = computed(() => {
 }
 
 .btn-back-home {
-  position: fixed;
-  top: 24px;
-  left: 30px;
-  z-index: 110;
-
-  display: inline-flex;
-  align-items: center;
-
-  padding: 8px 16px;
-  border: 1px solid #76886B;
-  border-radius: 10px;
-
-  background-color: #394C45;
-  color: #F7F3EB;
-
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 500;
-  text-decoration: none;
-
-  transition: all 0.2s ease;
+    color: #1F3A33;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: none;
+    font-size: 15px;
 }
 
 .btn-back-home:hover {
@@ -531,17 +509,9 @@ const studyPlan = computed(() => {
 }
 
 .language_flag {
-  position: fixed;
-  bottom: 24px;
-  left: 30px;
-  z-index: 9999;
-  width: 90px;
-  height: 63px;
-  padding: 10px;
-  box-sizing: content-box;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: transform 0.2s ease;
+    width: 60px;
+    height: auto;
+    cursor: pointer;
 }
 
 .language_flag:hover {

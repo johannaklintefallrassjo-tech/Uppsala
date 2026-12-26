@@ -1183,6 +1183,7 @@ export default {
   z-index: -1;
 }
 
+<<<<<<< HEAD
 .page-header::after {
   content: "";
   position: absolute;
@@ -1243,6 +1244,28 @@ export default {
   font-size: clamp(15px, 1.3vw, 19px);
   line-height: 1.5;
   color: #9AB099;
+=======
+.logo {
+ text-transform: uppercase;
+      position: relative;
+    overflow: visible;
+    background-color: transparent;
+    padding: 0 clamp(15px, 13vw, 200px);
+    margin: 0;
+    width: 100%;
+    top: -5vh;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+      font-family: 'Libre Caslon Display', serif;
+      letter-spacing: 0.2em;
+      font-size: clamp(60px, 6vw, 100px);
+      font-weight:700;
+      text-decoration: none;
+      color: white;
+>>>>>>> d7bae33ba4536cde11d784a33d055eba5ca668ab
 }
 
 

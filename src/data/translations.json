@@ -41,7 +41,7 @@
     "add_program": "Lägg till program",
     "Programkod":"Programkod",
     "Obligatoriska_kurser": "Obligatoriska kurser",
-    "Ämnesfördelning": "Ämnesfördelning (100 % av programmet):",
+    "Ämnesfördelning": "Ämnesfördelning",
     "Dölj": "Dölj info",
     "Mer": "Mer info",
     "go_to": "Gå till programsidan",
@@ -129,7 +129,9 @@
     "jamfor_h2": "Har du redan funderat på några alternativ?",
     "jamfor_p": "Jämför dem här.",
     "admin": "Admin",
-    "hp" : "hp"
+    "hp" : "hp",
+    "ingen_match" : "Inga program matchade", 
+    "jamfar_besk": "Sök efter ett program ovan och klicka på \"Lägg till program\" för att börja jämföra."
   },
   "en": {
     "university": "UPPSALA UNIVERSITY",
@@ -175,7 +177,7 @@
     "add_program": "Add program",
     "Programkod":"Program code",
     "Obligatoriska_kurser" : "Mandatory courses",
-    "Ämnesfördelning": "Subject disputation (100% of the programme)",
+    "Ämnesfördelning": "Subject disputation",
     "Dölj": "Hide info",
     "Mer": "More info",
     "go_to":"Go to programme site",
@@ -264,6 +266,8 @@
     "jamfor_h2": "Do you already have options?",
     "jamfor_p": "Compare them here.",
     "admin":"Admin",
-    "hp" : "ECTS credit"
-  }
+    "hp" : "ECTS credit", 
+    "ingen_match" : "No program matches",
+    "jamfar_besk": "Search for a program above and click \"Add program\" to start comparing."
+}
 }

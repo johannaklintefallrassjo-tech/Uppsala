@@ -63,7 +63,7 @@
                 <span v-if="comparedCodes.includes(item.code)" class="added-tag">✓ Vald</span>
               </li>
               <li v-if="filteredPrograms.length === 0" class="no-results">
-                Inga program matchade "{{ searchQuery }}"
+                {{t.ingen_match}} "{{ searchQuery }}"
               </li>
             </ul>
           </div>
@@ -182,7 +182,13 @@
         </div>
       </div>
 
+<<<<<<< HEAD
  
+=======
+      <p v-else class="empty-hint">
+        {{ t.jamfar_besk }}
+      </p>
+>>>>>>> d7bae33ba4536cde11d784a33d055eba5ca668ab
     </div>
 
 
@@ -201,6 +207,7 @@ import allStudieplaner from '../../server/data/all_studieplaner.json'
 import programNamesSv from '../../server/data/program_names_sv.json'
 import programNamesEn from '../../server/data/program_names_en.json'
 import translations from '@/data/translations.json'
+import programAliases from '@/data/programAliases.json'
 
 
 const SUBJECT_PALETTE = [
@@ -245,7 +252,12 @@ export default {
   name: 'JamforView',
   data() {
     return {
+<<<<<<< HEAD
       language: localStorage.getItem('language') || 'sv',      programNamesSv,
+=======
+      language: localStorage.getItem('language') || 'sv',
+      programNamesSv,
+>>>>>>> d7bae33ba4536cde11d784a33d055eba5ca668ab
       programNamesEn,
       allStudieplaner,
       searchQuery: '',
@@ -268,15 +280,19 @@ export default {
       if (!sokord) return []
 
       const sourceNames = this.language === 'en' ? this.programNamesEn : this.programNamesSv
-      return Object.entries(sourceNames)        .map(([code, names]) => ({
-          code,
-          name: names[0]
-        }))
-        .filter(
-          item =>
-            item.name.toLowerCase().includes(sokord) ||
-            item.code.toLowerCase().includes(sokord)
+      return Object.entries(sourceNames)        
+        .map(([code, names]) => ({
+        code,
+        name: names[0]
+      }))
+        .filter(item => {
+          const nameMatch = item.name.toLowerCase().includes(sokord)
+          const codeMatch = item.code.toLowerCase().includes(sokord)
+          const aliasMatch = programAliases[item.code]?.some(alias =>
+            alias.toLowerCase().includes(sokord)
         )
+        return nameMatch || codeMatch || aliasMatch 
+      })
     }
   },
   methods: {
@@ -660,6 +676,10 @@ export default {
 .logo h1 {
       margin: 0;
       font-family: 'Libre Caslon Display', serif;
+<<<<<<< HEAD
+=======
+      gap: 2px;
+>>>>>>> d7bae33ba4536cde11d784a33d055eba5ca668ab
       letter-spacing: 0.2em;
       font-size: clamp(60px, 6vw, 100px);
       font-weight:400;
