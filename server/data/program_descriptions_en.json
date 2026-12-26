@@ -1,97 +1,50 @@
 {
-    "TEL2Y": "You learn to develop the electrical systems and technological solutions of the future. The programme combines electronics, mathematics and physics with applications in areas such as energy and electrification.",
-
-    "TES2Y": "You study energy, climate and the environment to develop sustainable energy systems for the future. The programme combines engineering and natural sciences with an understanding of society's energy needs.",
-
-    "TIE2Y": "You combine engineering knowledge with economics, innovation and leadership. The programme prepares you to develop sustainable products, businesses and industrial operations.",
-
-    "TIT2Y": "You learn to develop digital systems and solve advanced technical problems. The programme covers programming, computer science and mathematics with applications in modern information technology.",
-
-    "TKT2Y": "You combine chemistry and engineering to develop new products, materials and processes. The programme offers opportunities to specialise in pharmaceuticals or materials.",
-
-    "TMV2Y": "You develop engineering solutions to challenges related to the environment, water and sustainable resource management. The programme combines natural sciences with modern engineering methods.",
-
-    "TMB2Y": "You combine biology, chemistry and engineering to understand and apply biological systems. The programme provides knowledge applicable to pharmaceutical development, biotechnology and biological data analysis.",
-
-    "TST2Y": "You study the interaction between technology, people and society. The programme combines engineering with perspectives from the social sciences and humanities on technological development.",
-
-    "TTF2Y": "You gain in-depth knowledge of mathematics, physics and engineering to solve complex problems. The broad scope of the programme enables you to work in several advanced technological fields.",
-
-    "TTM2Y": "You study how material properties can be understood and applied to develop new technologies. The programme combines physics, mathematics and materials science with engineering applications.",
-
-    "teknisk-matematik": "You deepen your knowledge of mathematics and develop methods for solving advanced technical problems. The programme combines mathematical theory with programming, modelling and computation.",
-
-    "TBY1Y": "You learn to plan and develop buildings and sustainable built environments. The programme combines construction engineering knowledge with practical and professionally oriented activities.",
-
-    "TEL1Y": "You gain practical and theoretical knowledge of electronics and electrical systems. The programme prepares you for work involving the development and application of modern electrical engineering.",
-
-    "TMA1Y": "You learn to design and develop technical products and mechanical systems. The programme combines engineering with practical problem-solving and product development.",
-
-    "TME1Y": "You study how technology can improve diagnostics, treatment and healthcare. The programme combines engineering knowledge with an understanding of the technological needs of healthcare.",
-
-    "landskapsingenjor": "You learn to create, develop and manage sustainable outdoor environments. The programme at SLU combines knowledge of plants, soil, technology, economics and leadership.",
-
-    "TBM1K": "You study living organisms, from molecules and cells to entire ecosystems. The programme provides a broad foundation in biology with opportunities for further specialisation in natural sciences.",
-
-    "TDV1K": "You learn to understand and develop modern computer-based systems. The programme covers programming, algorithms, databases and software development.",
-
-    "TEO1K": "You study how society can transition towards a more sustainable energy system. The programme combines energy-related issues with sustainable development, societal perspectives and leadership.",
-
-    "TFY1K": "You explore the laws of nature and the physical principles that shape the world around us. The programme combines theoretical physics, mathematics and experimental methods.",
-
-    "TGE1K": "You study the Earth's structure, development and natural processes. The programme provides knowledge of topics such as rocks, water, climate and natural resources.",
-
-    "TKE1K": "You learn to understand the properties, structures and chemical reactions of substances. The programme combines chemical theory with practical laboratory work.",
-
-    "TKV1K": "You develop knowledge of leadership, quality management and organisational development. The programme provides tools for driving improvements and sustainable change within organisations.",
-
-    "TMA1K": "You study mathematical structures, theories and problem-solving methods. The programme provides a foundation for further studies and work involving advanced mathematical applications.",
-
-    "TAK2M": "You deepen your knowledge of methods for identifying and analysing chemical substances. The programme combines advanced analytical chemistry with experimental work in an international learning environment.",
-
-    "TBT2M": "You study battery chemistry, functionality and applications in modern energy systems. The programme provides knowledge for developing efficient and sustainable energy storage solutions.",
-
-    "TDA2M_BIMA": "You develop advanced methods for analysing images and interpreting visual data. The programme combines machine learning, programming and mathematical methods.",
-
-    "TBK2M": "You combine biology, computer science and statistics to analyse biological data. The programme provides tools for understanding complex biological systems through computational methods.",
-
-    "TBI2M": "You deepen your knowledge of living organisms and biological processes. The programme offers specialisation in several areas of biological research, from molecular biology to ecology.",
-
-    "TDA2M": "You learn to process, analyse and interpret large amounts of data. The programme combines statistics, machine learning and advanced computational methods to solve complex problems.",
-
-    "TDV2M": "You deepen your knowledge of advanced computer science and the development of complex digital systems. The programme allows you to tailor your studies to your technical and research interests.",
-
-    "TEF2M": "You study electrical drive systems and technological solutions for the transport systems of the future. The programme combines electrical engineering with electromobility and the development of electric propulsion systems.",
-
-    "TEB2M": "You investigate how organisms evolve and change over time. The international programme combines evolutionary theory with genomics, ecology and bioinformatics.",
-
-    "TFY2M": "You deepen your understanding of physical theories and methods to explore complex natural phenomena. The programme offers specialisation in several areas of modern physics.",
-
-    "TFE2M": "You study how electricity can be generated and distributed using renewable energy sources. The programme focuses on electrical power engineering and the development of sustainable electrical energy systems.",
-
-    "TGV2M": "You deepen your knowledge of the Earth's structure, history and natural processes. The programme offers specialisation in areas such as geology, hydrology, physical geography and palaeobiology.",
-
-    "THH2M": "You study how natural resources can be used efficiently and sustainably. The programme combines resource management with innovation and entrepreneurship to develop new solutions.",
-
-    "THU2M": "You explore global sustainability challenges from ecological, economic and social perspectives. The programme combines interdisciplinary methods and systems thinking to understand societal change.",
-
-    "master-hallbar-utveckling-av-kustomraden": "You study environmental and societal challenges in coastal areas. The programme provides tools for sustainable coastal management in a world affected by climate change.",
-
-    "TIS2M": "You learn to develop advanced computer systems integrated into technological products. The programme combines hardware, software and methods for developing reliable embedded systems.",
-
-    "TIL2M": "You study how technology-based organisations can be managed and developed. The programme combines industrial operations, innovation, entrepreneurship and business management.",
-
-    "TKE2M": "You deepen your knowledge of chemical processes, molecular structures and advanced analytical methods. The programme offers several specialisations in chemistry and its technological and scientific applications.",
-
-    "TKT2M": "You study quantum physics and how quantum mechanical phenomena can be applied in modern technology. The programme combines theoretical knowledge with applications in emerging quantum technologies.",
-
-    "TMA2M": "You develop advanced knowledge of mathematical theories and methods. The programme offers opportunities to specialise in both theoretical and applied mathematics.",
-
-    "TMV2M": "You study the relationship between the structure, properties and functionality of materials. The programme provides advanced knowledge for developing and analysing materials used in modern technology.",
-
-    "TPA2M": "You investigate the history of life through the study of fossils, evolution and past environments. The programme combines biological and geological perspectives on the Earth's development.",
-
-    "master-tillampad-berakningsvetenskap": "You learn to use numerical methods, mathematical models and computer simulations to solve scientific problems. The programme combines computational science with applications in natural sciences.",
-
-    "TVP2N": "You study the planning and development of wind power projects. The programme combines technical, environmental and economic perspectives on the role of wind energy in society."
+    "TEL2Y": "You learn to develop electrical systems using electronics, programming, physics and mathematics. Applications include electrical power and control systems.",
+    "TES2Y": "You explore how energy systems function and how they can address climate and resource challenges. Engineering is combined with natural sciences and a systems perspective.",
+    "TIE2Y": "You combine engineering and business economics with industrial analytics. Data processing and systems thinking help you develop processes, products and organisations.",
+    "TIT2Y": "You learn to develop digital solutions through programming, mathematics and computer science. The programme covers both the underlying technology and how systems are used.",
+    "TKT2Y": "You use chemistry and engineering methods to create and improve products and materials. You can specialise in pharmaceuticals or materials.",
+    "TMV2Y": "Courses combine engineering and natural sciences to address water, environmental and sustainability challenges. You develop solutions with an understanding of wider societal environmental issues.",
+    "TMB2Y": "You combine molecular biology, chemistry, mathematics and engineering. You learn to use biological processes and data to develop new technological solutions.",
+    "TST2Y": "You combine engineering with the humanities and social sciences. Subjects include mathematics, philosophy, AI and the interaction between technological systems and society.",
+    "TTF2Y": "You deepen your knowledge of mathematics and physics and apply it to advanced engineering problems. Later in the programme, you choose a technical specialisation.",
+    "TTM2Y": "You study the structure and physical properties of materials to understand how new materials can be developed. Mathematics, physics and engineering provide the foundation.",
+    "teknisk-matematik": "You use advanced mathematics, programming and models to understand and solve engineering problems. The programme combines abstract theory with practical computation.",
+    "TBY1Y": "You learn how buildings are planned, constructed and developed. The programme combines construction engineering with practical tools and a sustainability perspective.",
+    "TEL1Y": "You study electronics, electrical power, measurement and control technology to develop and use electrical systems. Practical applications are central.",
+    "TMA1Y": "You study mechanics, design, manufacturing methods and product development. Later, you can specialise in product development or production management.",
+    "TME1Y": "You learn to apply engineering knowledge to developing and managing healthcare technology. The programme connects technological solutions to users' and healthcare providers' needs.",
+    "landskapsingenjor": "SLU's programme focuses on creating, developing and managing sustainable outdoor environments. You study plants, soil, construction technology, economics and leadership.",
+    "TBM1K": "You explore living organisms at different levels, from cells and molecules to ecosystems. You can specialise in areas such as molecular biology or ecology.",
+    "TDV1K": "You learn to understand and build computer-based systems. Programming, algorithms, computer systems and databases provide a foundation for practical development and theoretical analysis.",
+    "TEO1K": "You study the energy transition with a focus on sustainability, society and leadership. The programme addresses technical and organisational challenges in transforming energy systems.",
+    "TFY1K": "You learn to describe natural phenomena using fundamental physics and mathematics. Theoretical and experimental methods lay the foundation for further specialisation in physics.",
+    "TGE1K": "You study the Earth's development, natural resources and processes shaping the landscape. Geology, climate and water are examples of central topics.",
+    "TKE1K": "You study the structure, reactions and analysis of substances. You gain a broad chemistry foundation connected to pharmaceuticals, energy and materials.",
+    "TKV1K": "You study how organisations can improve through leadership, quality development and structured change methods. The programme combines theory with organisational practice.",
+    "TMA1K": "You develop a mathematical approach to describing and analysing problems. The programme provides a broad foundation with elements of programming and numerical computation.",
+    "TAK2M": "EACH is an international programme in advanced chemical analysis. You study how substances are identified and quantified, and how complex analytical data can be interpreted.",
+    "TBT2M": "You study rechargeable batteries through chemistry, materials science and engineering. The focus is on energy storage, battery materials and their role in electrification.",
+    "TDA2M_BIMA": "You develop methods for image analysis and machine learning. Mathematical and computer science tools are used to interpret visual data, such as medical or satellite images.",
+    "TBK2M": "You combine molecular biology, computer science and statistics to analyse biological information. The programme is partly tailored to your previous background in biology or computer science.",
+    "TBI2M": "You deepen your knowledge of biological processes and choose an area such as ecology, cell biology or evolution. The specialisation determines which courses you take.",
+    "TDA2M": "You use mathematics, statistics and computer science to process and analyse data. Specialisations include machine learning, statistical methods and data engineering.",
+    "TDV2M": "You deepen your knowledge of computer science and advanced digital systems. Course choices allow you to pursue interests such as algorithms, systems and software development.",
+    "TEF2M": "You study how electric drive systems are developed for future transport. Electrical engineering is applied to electrification and propulsion, with a focus on engineering solutions.",
+    "TEB2M": "MEME is an international programme in evolutionary biology. You study the processes shaping biological variation and modern methods for investigating evolution.",
+    "TFY2M": "You deepen your knowledge of physical theories and methods. Depending on your specialisation, you may focus on theoretical physics, materials, energy or other areas of physics.",
+    "TFE2M": "You study renewable electricity generation and electrical power systems. The focus is on how electricity can be generated and integrated into an energy system using sustainable technologies.",
+    "TGV2M": "You deepen your knowledge of the Earth's materials, history and processes. Depending on the specialisation, studies may cover geology, water, landscapes or palaeobiology.",
+    "THH2M": "SINReM combines sustainable raw material and resource use with technology, innovation and entrepreneurship. You explore how natural resources can be managed more efficiently and responsibly.",
+    "THU2M": "You analyse sustainability challenges from ecological, economic and social perspectives. Interdisciplinary systems thinking helps you understand how different parts of society affect the transition.",
+    "master-hallbar-utveckling-av-kustomraden": "You study coastal resources, climate change and how society manages coastal areas. The programme combines environmental science with societal perspectives and sustainable planning.",
+    "TIS2M": "You learn to develop computers and software integrated into technological products. Real-time systems, hardware, security and modelling are examples of study areas.",
+    "TIL2M": "You study innovation, business development and management in technology-intensive organisations. The programme connects industrial development with economics, strategy and data-driven decisions.",
+    "TKE2M": "You deepen your chemistry knowledge in a chosen specialisation, such as analytical, organic or physical chemistry. The focus is on advanced theory and scientific methods.",
+    "TKT2M": "You study quantum physics and quantum mechanical applications in modern technology. The programme combines theoretical knowledge with technological development in areas such as quantum systems and measurement technology.",
+    "TMA2M": "You develop advanced mathematical understanding and problem-solving skills. Studies can focus on theoretical or applied areas depending on your course choices.",
+    "TMV2M": "You study how materials' structure affects their function and properties. The programme connects materials science research with the development of materials for modern engineering applications.",
+    "TPA2M": "PANGEA is an international programme in palaeobiology. You study fossils, evolution and past environments to understand how life on Earth has developed.",
+    "master-tillampad-berakningsvetenskap": "You apply mathematical models, numerical methods and computer simulations to scientific problems. The focus is on selecting and applying advanced computational methods.",
+    "TVP2N": "You study how wind power projects are planned and developed. Technical, environmental and economic issues are considered alongside societal processes affecting projects."
 }

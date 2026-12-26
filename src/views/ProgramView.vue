@@ -78,7 +78,7 @@
                          class="studyplan-year"
                 >
                     <summary>
-                        <span>{{ t.Läsår }} {{ semester }}</span>
+                        <span>{{ t.Läsår }} {{ semester - Number(Object.keys(studyPlan)[0]) + 1 }}</span>
                         <span class="chevron">⌄</span>
                     </summary>
 

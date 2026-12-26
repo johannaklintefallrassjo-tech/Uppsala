@@ -1,97 +1,50 @@
 {
-    "TEL2Y": "Du lär dig att utveckla framtidens elektriska system och tekniska lösningar. Utbildningen kombinerar elektronik, matematik och fysik med tillämpningar inom bland annat energi och elektrifiering.",
-
-    "TES2Y": "Du studerar energi, klimat och miljö för att utveckla framtidens hållbara energisystem. Utbildningen kombinerar teknik och naturvetenskap med förståelse för samhällets energibehov.",
-
-    "TIE2Y": "Du kombinerar tekniska kunskaper med ekonomi, innovation och ledarskap. Utbildningen förbereder dig för att utveckla hållbara produkter, företag och industriella verksamheter.",
-
-    "TIT2Y": "Du lär dig att utveckla digitala system och lösa avancerade tekniska problem. Utbildningen omfattar programmering, datavetenskap och matematik med tillämpningar inom modern informationsteknologi.",
-
-    "TKT2Y": "Du kombinerar kemi och teknik för att utveckla nya produkter, material och processer. Utbildningen ger möjlighet till fördjupning inom läkemedel eller material.",
-
-    "TMV2Y": "Du utvecklar tekniska lösningar på utmaningar inom miljö, vatten och hållbar resursanvändning. Utbildningen kombinerar naturvetenskapliga kunskaper med moderna ingenjörsmetoder.",
-
-    "TMB2Y": "Du kombinerar biologi, kemi och teknik för att förstå och använda biologiska system. Utbildningen ger kunskaper som kan tillämpas inom läkemedelsutveckling, bioteknik och biologisk dataanalys.",
-
-    "TST2Y": "Du studerar samspelet mellan teknik, människor och samhälle. Utbildningen kombinerar ingenjörsvetenskap med samhällsvetenskapliga och humanistiska perspektiv på teknisk utveckling.",
-
-    "TTF2Y": "Du får djupa kunskaper inom matematik, fysik och teknik för att lösa komplexa problem. Utbildningens bredd ger dig möjlighet att arbeta inom flera avancerade teknikområden.",
-
-    "TTM2Y": "Du studerar hur materials egenskaper kan förstås och användas för att utveckla ny teknik. Utbildningen kombinerar fysik, matematik och materialvetenskap med tekniska tillämpningar.",
-
-    "teknisk-matematik": "Du fördjupar dig i matematik och utvecklar metoder för att lösa avancerade tekniska problem. Utbildningen kombinerar matematisk teori med programmering, modellering och beräkningar.",
-
-    "TBY1Y": "Du lär dig att planera och utveckla byggnader och hållbara samhällsmiljöer. Utbildningen kombinerar byggtekniska kunskaper med praktiska och yrkesnära moment.",
-
-    "TEL1Y": "Du får praktiska och teoretiska kunskaper inom elektronik och elektriska system. Utbildningen förbereder dig för arbete med utveckling och tillämpning av modern elektroteknik.",
-
-    "TMA1Y": "Du lär dig att konstruera och utveckla tekniska produkter och mekaniska system. Utbildningen kombinerar ingenjörsvetenskap med praktisk problemlösning och produktutveckling.",
-
-    "TME1Y": "Du studerar hur teknik kan användas för att förbättra diagnostik, behandling och vård. Utbildningen kombinerar ingenjörskunskaper med förståelse för sjukvårdens tekniska behov.",
-
-    "landskapsingenjor": "Du lär dig att anlägga, utveckla och förvalta hållbara utemiljöer. Utbildningen vid SLU kombinerar kunskaper om växter, mark, teknik, ekonomi och ledarskap.",
-
-    "TBM1K": "Du studerar levande organismer, från molekyler och celler till hela ekosystem. Utbildningen ger en bred biologisk grund med möjligheter till naturvetenskaplig fördjupning.",
-
-    "TDV1K": "Du lär dig att förstå och utveckla moderna datorbaserade system. Utbildningen omfattar programmering, algoritmer, databaser och programvaruutveckling.",
-
-    "TEO1K": "Du studerar hur samhället kan ställa om till ett mer hållbart energisystem. Utbildningen kombinerar energifrågor med hållbar utveckling, samhällsperspektiv och ledarskap.",
-
-    "TFY1K": "Du utforskar naturlagarna och de fysikaliska principer som formar vår omvärld. Utbildningen kombinerar teoretisk fysik, matematik och experimentella metoder.",
-
-    "TGE1K": "Du studerar jordens uppbyggnad, utveckling och naturliga processer. Utbildningen ger kunskaper om bland annat bergarter, vatten, klimat och naturresurser.",
-
-    "TKE1K": "Du lär dig att förstå ämnens egenskaper, struktur och kemiska reaktioner. Utbildningen kombinerar kemisk teori med praktiskt laboratoriearbete.",
-
-    "TKV1K": "Du utvecklar kunskaper inom ledarskap, kvalitetsarbete och verksamhetsutveckling. Utbildningen ger verktyg för att driva förbättringar och hållbara förändringar i organisationer.",
-
-    "TMA1K": "Du studerar matematiska strukturer, teorier och metoder för problemlösning. Utbildningen ger en grund för vidare studier och arbete med avancerade matematiska tillämpningar.",
-
-    "TAK2M": "Du fördjupar dig i metoder för att identifiera och analysera kemiska ämnen. Utbildningen kombinerar avancerad analytisk kemi med experimentellt arbete i en internationell studiemiljö.",
-
-    "TBT2M": "Du studerar batteriers kemi, funktion och användning i moderna energisystem. Utbildningen ger kunskaper för utveckling av effektiva och hållbara energilagringslösningar.",
-
-    "TDA2M_BIMA": "Du utvecklar avancerade metoder för att analysera bilder och tolka visuella data. Utbildningen kombinerar maskininlärning, programmering och matematiska metoder.",
-
-    "TBK2M": "Du kombinerar biologi, datavetenskap och statistik för att analysera biologiska data. Utbildningen ger verktyg för att förstå komplexa biologiska system med hjälp av beräkningsmetoder.",
-
-    "TBI2M": "Du fördjupar dina kunskaper om levande organismer och biologiska processer. Utbildningen erbjuder specialisering inom flera biologiska forskningsområden, från molekylärbiologi till ekologi.",
-
-    "TDA2M": "Du lär dig att bearbeta, analysera och tolka stora mängder data. Utbildningen kombinerar statistik, maskininlärning och avancerade beräkningsmetoder för att lösa komplexa problem.",
-
-    "TDV2M": "Du fördjupar dig i avancerad datavetenskap och utveckling av komplexa digitala system. Utbildningen ger möjlighet att anpassa dina studier efter tekniska och forskningsrelaterade intressen.",
-
-    "TEF2M": "Du studerar elektriska drivsystem och tekniska lösningar för framtidens transporter. Utbildningen kombinerar elektroteknik med elektromobilitet och utveckling av elektriska framdrivningssystem.",
-
-    "TEB2M": "Du undersöker hur organismer utvecklas och förändras över tid. Den internationella utbildningen kombinerar evolutionsteori med genomik, ekologi och bioinformatik.",
-
-    "TFY2M": "Du fördjupar dig i fysikens teorier och metoder för att förstå avancerade naturfenomen. Utbildningen erbjuder specialisering inom flera områden av modern fysik.",
-
-    "TFE2M": "Du studerar hur elektricitet kan produceras och distribueras med hjälp av förnybara energikällor. Utbildningen fokuserar på elkraftteknik och utveckling av hållbara elektriska energisystem.",
-
-    "TGV2M": "Du fördjupar dig i jordens uppbyggnad, historia och naturliga processer. Utbildningen erbjuder specialisering inom exempelvis geologi, hydrologi, naturgeografi och paleobiologi.",
-
-    "THH2M": "Du studerar hur naturresurser kan användas effektivt och hållbart. Utbildningen kombinerar resursförvaltning med innovation och entreprenörskap för att utveckla nya lösningar.",
-
-    "THU2M": "Du undersöker globala hållbarhetsutmaningar ur ekologiska, ekonomiska och sociala perspektiv. Utbildningen kombinerar tvärvetenskapliga metoder och systemtänkande för att förstå samhällsförändringar.",
-
-    "master-hallbar-utveckling-av-kustomraden": "Du studerar miljömässiga och samhälleliga utmaningar i kustnära områden. Utbildningen ger verktyg för hållbar kustförvaltning i en värld präglad av klimatförändringar.",
-
-    "TIS2M": "Du lär dig att utveckla avancerade datorsystem integrerade i tekniska produkter. Utbildningen kombinerar hårdvara, mjukvara och metoder för tillförlitliga inbyggda system.",
-
-    "TIL2M": "Du studerar hur teknikbaserade organisationer kan ledas och utvecklas. Utbildningen kombinerar industriell verksamhet, innovation, entreprenörskap och företagsledning.",
-
-    "TKE2M": "Du fördjupar dig i kemiska processer, molekylära strukturer och avancerade analysmetoder. Utbildningen erbjuder flera inriktningar inom kemi och dess tekniska och naturvetenskapliga tillämpningar.",
-
-    "TKT2M": "Du studerar kvantfysik och hur kvantmekaniska fenomen kan användas inom modern teknik. Utbildningen kombinerar teoretiska kunskaper med tillämpningar inom framväxande kvantteknologier.",
-
-    "TMA2M": "Du utvecklar avancerade kunskaper inom matematiska teorier och metoder. Utbildningen ger möjlighet till fördjupning inom både teoretisk och tillämpad matematik.",
-
-    "TMV2M": "Du studerar sambandet mellan materials struktur, egenskaper och funktion. Utbildningen ger avancerade kunskaper för utveckling och analys av material inom modern teknik.",
-
-    "TPA2M": "Du undersöker livets historia genom studier av fossil, evolution och tidigare miljöer. Utbildningen kombinerar biologiska och geovetenskapliga perspektiv på jordens utveckling.",
-
-    "master-tillampad-berakningsvetenskap": "Du lär dig att använda numeriska metoder, matematiska modeller och datorsimuleringar för att lösa vetenskapliga problem. Utbildningen kombinerar beräkningsvetenskap med naturvetenskapliga tillämpningar.",
-
-    "TVP2N": "Du studerar planering och utveckling av vindkraftsprojekt. Utbildningen kombinerar tekniska, miljömässiga och ekonomiska perspektiv på vindenergins roll i samhället."
+    "TEL2Y": "Du lär dig att utveckla elektriska system med hjälp av elektronik, programmering, fysik och matematik. Tillämpningarna omfattar bland annat elkraft och styrsystem.",
+    "TES2Y": "Du undersöker hur energisystem fungerar och hur de kan utvecklas för att möta klimat- och resursutmaningar. Teknik kombineras med naturvetenskap och ett systemperspektiv.",
+    "TIE2Y": "Du kombinerar teknik och företagsekonomi med industriell analys. Med hjälp av databehandling och systemtänkande lär du dig att utveckla processer, produkter och verksamheter.",
+    "TIT2Y": "Du lär dig utveckla digitala lösningar genom programmering, matematik och datavetenskap. Utbildningen behandlar både tekniken bakom systemen och hur de används.",
+    "TKT2Y": "Du använder kemi och ingenjörsmetoder för att skapa och förbättra produkter och material. Fördjupning kan ske mot läkemedel eller material.",
+    "TMV2Y": "Du studerar vatten, miljö och tekniska system för att utveckla hållbara lösningar. Utbildningen förenar ingenjörskunskap med naturvetenskap och samhällsrelaterade miljöfrågor.",
+    "TMB2Y": "Du förenar molekylärbiologi, kemi, matematik och ingenjörsvetenskap. Du lär dig använda biologiska processer och data i utvecklingen av nya tekniska lösningar.",
+    "TST2Y": "Du kombinerar ingenjörsvetenskap med humaniora och samhällsvetenskap. Du studerar bland annat matematik, filosofi, AI och hur tekniska system samspelar med samhället.",
+    "TTF2Y": "Du fördjupar dig i matematik och fysik och tillämpar kunskaperna på avancerade ingenjörsproblem. Mot slutet av utbildningen väljer du en teknisk inriktning.",
+    "TTM2Y": "Du studerar materialens uppbyggnad och fysikaliska egenskaper för att förstå hur nya material kan utvecklas. Matematik, fysik och teknik bildar grunden.",
+    "teknisk-matematik": "Du använder avancerad matematik, programmering och modeller för att förstå och lösa tekniska problem. Utbildningen förenar abstrakt teori med praktisk beräkning.",
+    "TBY1Y": "Du lär dig hur byggnader planeras, konstrueras och utvecklas. Utbildningen förenar byggteknik med praktiska verktyg och ett hållbarhetsperspektiv.",
+    "TEL1Y": "Du studerar elektronik, elkraft och mät- och styrteknik för att kunna utveckla och använda elektriska system. Praktiska tillämpningar är centrala.",
+    "TMA1Y": "Du studerar mekanik, konstruktion, tillverkningsmetoder och produktutveckling. Senare kan du fördjupa dig mot utveckling av produkter eller ledning av produktion.",
+    "TME1Y": "Du lär dig använda ingenjörskunskaper för att utveckla och hantera teknik i sjukvården. Utbildningen kopplar tekniska lösningar till användarnas och vårdens behov.",
+    "landskapsingenjor": "SLU:s utbildning handlar om att skapa, utveckla och förvalta hållbara utemiljöer. Du studerar växter, mark, anläggningsteknik, ekonomi och ledarskap.",
+    "TBM1K": "Du utforskar levande organismer på olika nivåer, från celler och molekyler till ekosystem. Du kan fördjupa dig inom exempelvis molekylärbiologi eller ekologi.",
+    "TDV1K": "Du lär dig förstå och bygga datorbaserade system. Programmering, algoritmer, datorsystem och databaser ger en grund för både praktisk utveckling och teoretisk analys.",
+    "TEO1K": "Du studerar energiomställning med fokus på hållbarhet, samhälle och ledarskap. Utbildningen behandlar både tekniska och organisatoriska utmaningar när energisystem ska förändras.",
+    "TFY1K": "Du lär dig beskriva naturfenomen genom fysikens grundprinciper och matematik. Teoretiska och experimentella metoder lägger grunden för senare fördjupning inom fysik.",
+    "TGE1K": "Du studerar jordens utveckling, naturresurser och processer som formar landskapet. Berggrund, klimat och vatten är exempel på centrala studieområden.",
+    "TKE1K": "Du studerar hur ämnen är uppbyggda, reagerar och kan analyseras. Du får en bred kemisk grund med koppling till läkemedel, energi och material.",
+    "TKV1K": "Du studerar hur organisationer kan förbättras genom ledarskap, kvalitetsutveckling och strukturerade förändringsmetoder. Utbildningen förenar teori och tillämpning i verksamheter.",
+    "TMA1K": "Du utvecklar ett matematiskt sätt att beskriva och analysera problem. Utbildningen ger en bred grund med inslag av programmering och numeriska beräkningar.",
+    "TAK2M": "EACH är en internationell utbildning i avancerad kemisk analys. Du studerar hur ämnen identifieras och kvantifieras samt hur komplexa analysdata kan tolkas.",
+    "TBT2M": "Du studerar uppladdningsbara batterier genom kemi, materialvetenskap och teknik. Fokus ligger på energilagringens funktion, material och roll i elektrifieringen.",
+    "TDA2M_BIMA": "Du utvecklar metoder för bildanalys och maskininlärning. Matematiska och datavetenskapliga verktyg används för att tolka visuella data, exempelvis medicinska bilder eller satellitbilder.",
+    "TBK2M": "Du kombinerar molekylärbiologi, datavetenskap och statistik för att analysera biologisk information. Utbildningen anpassas delvis efter din tidigare utbildning inom biologi eller datavetenskap.",
+    "TBI2M": "Du fördjupar dig i biologiska processer och väljer ett område som exempelvis ekologi, cellbiologi eller evolution. Inriktningen styr vilka kurser du läser.",
+    "TDA2M": "Du använder matematik, statistik och datavetenskap för att bearbeta och analysera data. Specialisering kan ske inom exempelvis maskininlärning, statistiska metoder eller data engineering.",
+    "TDV2M": "Du fördjupar dig i datavetenskap och avancerade digitala system. Kursvalet ger utrymme för egna intressen inom exempelvis algoritmer, system och programvaruutveckling.",
+    "TEF2M": "Du studerar hur elektriska drivsystem utvecklas för framtidens transporter. Elektroteknik tillämpas på elektrifiering och framdrivning med fokus på tekniska lösningar.",
+    "TEB2M": "MEME är en internationell utbildning i evolutionsbiologi. Du studerar de processer som formar biologisk variation och hur evolution kan undersökas med moderna metoder.",
+    "TFY2M": "Du fördjupar dig i fysikens teorier och metoder. Inriktningen avgör om du exempelvis fokuserar på teoretisk fysik, material, energi eller andra fysikområden.",
+    "TFE2M": "Du studerar förnybar elproduktion och elkraftsystem. Fokus ligger på hur el kan genereras och integreras i ett energisystem med hållbara tekniska lösningar.",
+    "TGV2M": "Du fördjupar dig i jordens material, historia och processer. Beroende på inriktning kan studierna handla om geologi, vatten, landskap eller paleobiologi.",
+    "THH2M": "SINReM kombinerar hållbar råvaru- och resursanvändning med teknik, innovation och entreprenörskap. Du undersöker hur naturresurser kan hanteras mer effektivt och ansvarsfullt.",
+    "THU2M": "Du analyserar hållbarhetsutmaningar ur ekologiska, ekonomiska och sociala perspektiv. Tvärvetenskapligt systemtänkande hjälper dig förstå hur olika delar av samhället påverkar omställningen.",
+    "master-hallbar-utveckling-av-kustomraden": "Du studerar kustnära resurser, klimatförändringar och samhällets förvaltning av kusten. Utbildningen förenar miljövetenskap med samhällsperspektiv och hållbar planering.",
+    "TIS2M": "Du lär dig utveckla datorer och programvara integrerade i tekniska produkter. Realtidssystem, hårdvara, säkerhet och modellering är exempel på studieområden.",
+    "TIL2M": "Du studerar innovation, affärsutveckling och ledning i teknikintensiva organisationer. Utbildningen kopplar industriell utveckling till ekonomi, strategi och datadrivna beslut.",
+    "TKE2M": "Du fördjupar dina kemikunskaper inom en vald inriktning, exempelvis analytisk, organisk eller fysikalisk kemi. Fokus ligger på avancerad teori och vetenskapliga metoder.",
+    "TKT2M": "Du studerar kvantfysik och kvantmekaniska tillämpningar i modern teknik. Utbildningen kombinerar teoretiska kunskaper med teknikutveckling inom exempelvis kvantsystem och mätteknik.",
+    "TMA2M": "Du utvecklar avancerad matematisk förståelse och problemlösningsförmåga. Studierna kan inriktas mot teoretiska eller tillämpade områden beroende på dina kursval.",
+    "TMV2M": "Du studerar hur materials struktur påverkar deras funktion och egenskaper. Utbildningen kopplar materialvetenskaplig forskning till utveckling av material för moderna tekniska tillämpningar.",
+    "TPA2M": "PANGEA är en internationell utbildning i paleobiologi. Du studerar fossil, evolution och tidigare miljöer för att förstå hur livet på jorden har utvecklats.",
+    "master-tillampad-berakningsvetenskap": "Du använder matematiska modeller, numeriska metoder och datorsimuleringar på naturvetenskapliga problem. Fokus ligger på att välja och tillämpa avancerade beräkningsmetoder.",
+    "TVP2N": "Du studerar hur vindkraftsprojekt planeras och utvecklas. Tekniska, miljömässiga och ekonomiska frågor behandlas tillsammans med de samhällsprocesser som påverkar projekten."
 }
