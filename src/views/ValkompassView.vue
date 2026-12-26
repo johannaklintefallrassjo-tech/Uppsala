@@ -2,11 +2,21 @@
     <header class="page-header">
       <img
         class="banner-bg"
-        src="/img/valkompass-header.png"
+        src="/img/valkompass.jpg"
         alt=""
       />
-      <div class="logo">
-        {{t.valkompass}}
+        <div class="banner-fog" aria-hidden="true"></div>
+       <div class="hero-inner">
+        <div class="hero-eyebrow">
+          <img src="/img/Uppsala-logo.png" alt="Uppsala universitet" class="hero-seal" />
+          <span>{{ language === 'sv' ? 'Uppsala universitet' : 'Uppsala University' }}</span>
+        </div>
+
+        <h1 class="hero-title">{{ t.valkompass }}</h1>
+
+        <p class="hero-subtitle">
+          {{ t.discover }}
+        </p>
       </div>
     </header>
 
@@ -16,13 +26,17 @@
         ← {{t.Tillbaka}}
       </router-link>
 
-      <img
-      @click="toggleLanguage"
-      :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
-      :alt="t.flagAlt"
-       class="language_flag"
+           <button
+        type="button"
+        class="lang-switch"
+        @click="toggleLanguage"
+        :aria-label="t.flagAlt"
+      >
+        <span :class="{ active: language === 'sv' }">SV</span>
+        <span class="divider">|</span>
+        <span :class="{ active: language === 'en' }">EN</span>
+      </button>
 
-      />
 
       <button
           v-if="hasStarted && !isFinished"
@@ -1087,24 +1101,39 @@ export default {
   background-color: var(--green-9);
 }
 
-.language_flag {
-position: fixed;
-  bottom: 24px;
-  left: 30px;
-  z-index: 9999;
-  width: 90px;
-  height: 63px;
-  padding: 10px;
-  box-sizing: content-box;
-  border-radius: 4px;
+.lang-switch {
+    position: fixed;
+  top: 24px;
+  left: 150px;
+  z-index: 110;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(31, 58, 51, 0.55);
+  border: 1px solid rgba(154, 176, 153, 0.55);
+  border-radius: 999px;
+  color: #9AB099;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
   cursor: pointer;
-  transition: transform 0.2s ease;
-
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.language_flag:hover {
-  transform: scale(1.05);
+.lang-switch:hover {
+  border-color: #F7F3EB;
 }
+
+.lang-switch .active {
+  color: #F7F3EB;
+  font-weight: 600;
+}
+
+.lang-switch .divider {
+  opacity: 0.5;
+}
+
 
 .kompass-page:has(.questions-container)::before {
   content: "";
@@ -1137,8 +1166,9 @@ position: fixed;
   box-sizing: border-box;
   overflow: hidden;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
+  padding-left: clamp(24px, 6vw, 96px);
   z-index: 1;
 }
 
@@ -1153,29 +1183,87 @@ position: fixed;
   z-index: -1;
 }
 
-.logo {
- text-transform: uppercase;
-      position: relative;
-    overflow: visible;
-    background-color: transparent;
-    padding: 0 clamp(15px, 13vw, 200px);
-    margin: 0;
-    width: 100%;
-    top: -5vh;
-    box-sizing: border-box;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-      font-family: 'Libre Caslon Display', serif;
-      rem: 2px;
-      letter-spacing: 0.2em;
-      font-size: clamp(60px, 6vw, 100px);
-      font-weight:700;
-      text-decoration: none;
-      color: white;
+.page-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(31, 58, 51, 0.85) 0%, rgba(31, 58, 51, 0.45) 45%, rgba(31, 58, 51, 0.15) 100%),
+    linear-gradient(180deg, rgba(31, 58, 51, 0.55) 0%, rgba(31, 58, 51, 0.05) 45%, #1F3A33 100%);
+  pointer-events: none;
+  z-index: 0;
 }
 
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(20px, 1.5vw, 23px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #DCE5D8;
+}
+
+.hero-seal {
+  width: clamp(32px, 3vw, 44px);
+  height: auto;
+  flex-shrink: 0;
+}
+
+.hero-title {
+  margin: 0;
+  padding: 0;
+  max-width: 15ch;
+  font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(38px, 5vw, 72px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: #F7F3EB;
+  align-items: left;
+}
+
+.hero-subtitle {
+  margin: 20px 0 0;
+  max-width: 44ch;
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(15px, 1.3vw, 19px);
+  line-height: 1.5;
+  color: #9AB099;
+}
+
+
+
+
+
+.banner-fog {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    linear-gradient(
+      180deg,
+          linear-gradient(90deg, rgba(31, 58, 51, 0.85) 0%, rgba(31, 58, 51, 0.45) 45%, rgba(31, 58, 51, 0.15) 100%),
+    ),
+    radial-gradient(
+      circle at 50% 45%,
+        linear-gradient(180deg, rgba(31, 58, 51, 0.55) 0%, rgba(31, 58, 51, 0.05) 45%, #1F3A33 100%);
+    );
+}
 
 
 

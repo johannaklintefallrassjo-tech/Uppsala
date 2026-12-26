@@ -1,29 +1,44 @@
-Här är hela **`src/views/JamforView.vue`** uppdaterad med samma gröna färgpalett (`--green-1` till `--green-9`), typsnitt (`DM Sans` + `Libre Caslon Display`) och knappar som i `ValkompassView.vue`:
-
-* **Tillbaka-knapp uppe till vänster (`.btn-back-home`):** Fast positionerad i övre vänstra hörnet med `border-radius: 10px` och mörkgrön bakgrund precis som i valkompassen.
-* **Primärknapp (`Lägg till program`):** Samma stil som `.btn-next` / `.btn-start` (`--green-9` bakgrund, mörkgrön text `--green-1`, rundade hörn `10px`, lyft vid hover).
-* **Sekundärknappar (`Ta bort ✕` och `Mer info ▼`):** Samma stil som `.btn-prev` / `.btn-important` (`--green-2` bakgrund, kantlinje `--green-6`, ljus text `--text-light`, `border-radius: 10px`).
-* **Bannern (`.logo`):** Ligger korrekt placerad högst upp över hela skärmbredden med `rgba` och responsiv padding.
-
-### Komplett kod för `src/views/JamforView.vue`
-
-```vue
 <template>
+
   <div class="jamfor-page">
-    <!-- Diskret tillbaka-knapp (samma som i ValkompassView) -->
     <router-link to="/" class="btn-back-home">
       ← {{t.Tillbaka}}
     </router-link>
 
-    <!-- Toppbanner med bakgrundsbild -->
+
+    <button
+    type="button"
+    class="lang-switch"
+    @click="toggleLanguage"
+    :aria-label="t.flagAlt"
+  >
+    <span :class="{ active: language === 'sv' }">SV</span>
+    <span class="divider">|</span>
+    <span :class="{ active: language === 'en' }">EN</span>
+  </button>
+
+
     <div class="logo">
-      <h1>{{t.jamfor}}</h1>
+      <div class="hero-brand">
+        <img src="/img/Uppsala-logo.png" alt="Uppsala universitet" class="hero-logo-img" />
+        <span>{{ language === 'sv' ? 'Uppsala universitet' : 'Uppsala University' }}</span>
+      </div>
+      <h1>{{ t.jamfor }}</h1>
+      <p class="hero-subtitle">
+    {{ language === 'sv'
+      ? 'Jämför utbildningar utifrån behörighet, poäng och kursupplägg.'
+      : 'Compare programmes by entry requirements, credits and structure.' }}
+  </p>
     </div>
+
 
     <div class="jamfor-container">
       <!-- Sökfält + separat Lägg till-knapp -->
       <div class="selector-box">
         <label for="program-search">{{t.sok_och_lagg_till}}</label>
+        <p>
+        Sök efter ett program nedan och klicka på "Lägg till program" för att jämföra olika program med varandra.
+      </p>
         <div class="search-row">
           <div class="search-box">
             <img src="/img/search.webp" alt="Sök" style="width: 20px; height: 20px" />
@@ -114,7 +129,7 @@ Här är hela **`src/views/JamforView.vue`** uppdaterad med samma gröna färgpa
               :class="['btn-prev', 'btn-more-info', { active: expandedCodes[code] }]"
               @click="toggleDetails(code)"
             >
-              {{ expandedCodes[code] ? t.Dölj + '▲' : t.Mer +'▼' }}
+              {{ expandedCodes[code] ? t.Dölj + '▲' : t.Mer + '▼' }}
             </button>
 
             <router-link :to="'/program/' + code" class="btn-next btn-program-link">
@@ -167,21 +182,14 @@ Här är hela **`src/views/JamforView.vue`** uppdaterad med samma gröna färgpa
         </div>
       </div>
 
-      <p v-else class="empty-hint">
-        Sök efter ett program ovan och klicka på "Lägg till program" för att börja jämföra.
-      </p>
+ 
     </div>
 
 
 
 </div>
 
-  <img
-  @click="toggleLanguage"
-  :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
-  :alt="t.flagAlt"
-  class="language_flag"
-/>
+ 
 
 
 
@@ -238,7 +246,6 @@ export default {
   data() {
     return {
       language: localStorage.getItem('language') || 'sv',      programNamesSv,
-       programNamesSv,
       programNamesEn,
       allStudieplaner,
       searchQuery: '',
@@ -273,6 +280,7 @@ export default {
     }
   },
   methods: {
+    
      toggleLanguage() {
       this.language = this.language === 'sv' ? 'en' : 'sv'
       localStorage.setItem('language', this.language)
@@ -517,7 +525,7 @@ export default {
         .map(([subject, hp], idx) => ({
           subject,
           percent: Math.round((hp / totalDenominator) * 1000) / 10,
-          color: this.getSubjectColor(subject, idx),
+          color: this.getSubjectColor(subject),
           isSpecial: false
         }))
         .sort((a, b) => b.percent - a.percent)
@@ -575,6 +583,9 @@ export default {
   min-height: 100vh;
   font-family: 'DM Sans', sans-serif;
   color: var(--text-dark);
+
+    background-color: var(--green-1);
+  color: var(--text-light);
 }
 
 /* Diskret tillbaka-knapp – identisk med ValkompassView */
@@ -611,46 +622,56 @@ export default {
 /* Toppbanner */
 .logo {
   background-image:
-    linear-gradient(rgba(252, 254, 253, 0.55), rgba(253, 253, 253, 0.55)),
-    url("/img/header_jamfor.webp");
+    linear-gradient(180deg, rgba(20, 40, 35, 0.72) 0%, rgba(31, 58, 51, 0.52) 55%, #1F3A33 100%),    url("/img/vindkraft.jpeg");
   min-height: 100vh;
-  background-attachment: relative;
   background-size: cover;
   background-position: center;
-  padding: 140px 24px;
+  padding: 120px 24px 64px;
   margin: 0;
   width: 100%;
   box-sizing: border-box;
   display: flex;
   justify-content: center;
-  align-items: center;
-  text-align: center;
-  text-transform: uppercase;
-  font-family: 'Libre Caslon Display', serif;
-  font-size: clamp(60px, 6vw, 100px);
-  font-weight: 400;
-  letter-spacing: 0.2em;
-  font-size: 3rem;
-  color: var(--green-1);
+  align-items: flex-start;
+   flex-direction: column;
+  gap: 14px;
+    text-align: left;
+      padding: 120px 24px 64px;
 }
 
+.hero-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hero-logo-img {
+  width: 28px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+
 .logo h1 {
-  justify-content: center;
-    align-items: center;
-    text-align: center;
+      margin: 0;
       font-family: 'Libre Caslon Display', serif;
-      rem: 2px;
       letter-spacing: 0.2em;
       font-size: clamp(60px, 6vw, 100px);
-      font-weight:700;
-      text-decoration: none;
-      color: #1F3A33;
+      font-weight:400;
+      color: var(--text-light);
+       letter-spacing: 0.04em;
+  max-width: 14ch;
 }
 
 .jamfor-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 24px 20px 48px;
+  padding: 36px 20px 96px;
 }
 
 .selector-box {
@@ -661,7 +682,7 @@ export default {
   display: block;
   font-weight: 600;
   margin-bottom: 8px;
-  color: var(--green-1);
+  color: var(--text-light);
 }
 
 .search-row {
@@ -672,6 +693,7 @@ export default {
 }
 
 .search-box {
+    background-color: rgba(20, 40, 35, 0.72);
   position: relative;
   display: flex;
   align-items: center;
@@ -696,10 +718,9 @@ export default {
   background-color: transparent;
   font-weight: 400;
   font-size: 0.95rem;
+  color: var(--text-light);
   
 }
-
-/* Primärknapp (Lägg till program) – identisk stil med .btn-next i ValkompassView */
 .btn-next {
   padding: 12px 26px;
   background-color: var(--green-9);
@@ -755,9 +776,10 @@ export default {
 }
 
 .btn-more-info {
-  width: 100%;
-  padding: 12px 22px;
-  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .btn-more-info.active {
@@ -772,6 +794,7 @@ export default {
   cursor: pointer;
   color: #666;
   font-size: 1rem;
+    color: var(--text-muted);
 }
 
 .dropdown {
@@ -789,6 +812,9 @@ export default {
   margin: 0;
   z-index: 100;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  background: var(--text-light);
+  border-color: var(--green-4);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
 }
 
 .dropdown li {
@@ -799,6 +825,8 @@ export default {
   color: var(--text-dark);
   cursor: pointer;
   border-bottom: 1px solid #eee;
+    background-color: #e7ece6;
+  color: #5a6b62;
 }
 
 .dropdown li:last-child {
@@ -817,8 +845,9 @@ export default {
 }
 
 .dropdown li.no-results {
-  color: #666;
   cursor: default;
+   color: var(--green-2);
+  font-style: italic;
 }
 
 .added-tag {
@@ -839,7 +868,9 @@ export default {
   border: 1.5px solid var(--green-6);
   border-radius: 16px;
   padding: 22px;
-  background-color: white;
+  background-color: var(--text-light); /* #F7F3EB istället för ren vit */
+  color: var(--text-dark);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
 }
 
 .card-header {
@@ -999,10 +1030,6 @@ export default {
 }
 
 .language_flag {
-  position: fixed;
-  bottom: 24px;
-  left: 30px;
-  z-index: 9999;
   width: 90px;
   height: 63px;
   padding: 10px;
@@ -1016,5 +1043,75 @@ export default {
   transform: scale(1.05);
 }
 
+.lang-switch {
+   position: fixed;
+  top: 24px;
+  left: 150px;
+  z-index: 110;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(31, 58, 51, 0.55);
+  border: 1px solid rgba(154, 176, 153, 0.55);
+  border-radius: 999px;
+  color: #9AB099;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-switch:hover {
+  border-color: #F7F3EB;
+}
+
+.lang-switch .active {
+  color: #F7F3EB;
+  font-weight: 600;
+}
+
+.lang-switch .divider {
+  opacity: 0.5;
+}
+
+
+@media screen and (max-width: 700px) {
+  .btn-back-home {
+    top: 16px;
+    left: 16px;
+    padding: 7px 12px;
+  }
+
+  .lang-switch {
+    top: 16px;
+    right: 16px;
+  }
+
+  .logo {
+    min-height: 46vh;
+    padding: 96px 18px 44px;
+  }
+
+  .search-row {
+    flex-direction: column;
+    max-width: 100%;
+  }
+
+  .search-box {
+    flex: 1 1 auto;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stacked-chart-wrapper {
+    gap: 14px;
+  }
+}
 
 </style>

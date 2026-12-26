@@ -2,34 +2,54 @@
 
 <div class="start-page">
   <header>
-    <div class="logo">
-
-      <video
-        ref="pendulum"
-        class="banner-video"
-        src="/img/Guldpendel-transparent.webm"
-        autoplay
-        muted
-        loop
-        playsinline>
-      </video>
-      <img src="/img/Uppsala-logo.png">
-
-      {{ t.university }}
-      {{ t.faculty }}
+    <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <img src="/img/Uppsala-logo.png" alt="Uppsala universitet" class="hero-seal">
+      <span>{{ t.university }}</span>
     </div>
+
+    <h1 class="hero-title">{{ t.faculty }}</h1>
+
+    <p class="hero-subtitle">
+      {{ language === 'sv'
+        ? 'Utforska utbildningar, forskning och stipendier'
+        : 'Explore programmes, research and scholarships' }}
+    </p>
+
+    <div class="hero-actions">
+      <router-link to="/Valkompass" class="btn-primary">
+        {{ language === 'sv' ? 'Hitta ditt program' : 'Find your programme' }}
+      </router-link>
+      <a href="#games" class="btn-secondary">
+        {{ language === 'sv' ? 'Utforska mer' : 'Explore more' }}
+      </a>
+    </div>
+  </div>
+
+  <video
+    ref="pendulum"
+    class="banner-video"
+    src="/img/Guldpendel-transparent.webm"
+    autoplay
+    muted
+    loop
+    playsinline>
+  </video>
+
   </header>
+
   <div class="toolbar">
 
-
-
-<img
-@click="toggleLanguage"
-      :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
-      :alt="t.flagAlt"
-       class="language-flag"
-
-      />
+  <button
+    type="button"
+    class="lang-switch"
+    @click="toggleLanguage"
+    :aria-label="t.flagAlt"
+  >
+    <span :class="{ active: language === 'sv' }">SV</span>
+    <span class="divider">|</span>
+    <span :class="{ active: language === 'en' }">EN</span>
+  </button>
      
 
 <div class="search-box">
@@ -177,7 +197,7 @@
     </div>
   </div>
 
-</div>
+
 <section class="video-section">
  <video
         class="video_down"
@@ -186,6 +206,8 @@
         playsinline>
       </video>
 </section>
+</div>
+
 <footer>
 <div class="footer">
 
@@ -204,14 +226,7 @@
 
 <div>
 <h2>{{t.genvag}}</h2>
- <button type="submit">{{t.Anders}} </button>
-  <button type="submit">{{t.universitetsbutiken}} </button>
-   <button type="submit">{{t.press}} </button>
  <button type="submit">{{t.ledigajobb}} </button>
- <button type="submit">{{t.malochregler}} </button>
- <button type="submit">{{t.stod}} </button>
-  <button type="submit">{{t.aktuellahandlingar}} </button>
- <button type="submit">{{t.visselblås}} </button>
 
  </div>
 
@@ -446,10 +461,10 @@ computed: {
   }
 
   .start-page > header {
-    background-color: transparent;
+    background-color: #1F3A33;
     width: 100%;
        background-image:
-      url("/img/angstrom-2-morkgron-v2.webp");
+      url("/img/angstrom-2.jpg");
 
     background-size: cover;
     background-position: center;
@@ -467,44 +482,110 @@ computed: {
     padding-bottom: calc(var(--pendulum-gap) + 28% + var(--extra) * 0.225 + 12px);
 
   }
-  .logo {
 
-    position: relative;
-    overflow: visible;
-    background-color: transparent;
-    padding: 0 clamp(15px, 13vw, 200px);
-    margin: 0;
-    top: 0px;
-    top: 20px;
-    width: 100%;
-    box-sizing: border-box;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-      text-transform: uppercase;
-      font-family: 'Libre Caslon Display', serif;
-      rem: 2px;
-      letter-spacing: 0.15em;
-      font-size: clamp(30px, 3.2vw, 48px);
-      font-weight:bold;
-      color: white;
-  }
+.start-page > header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(31, 58, 51, 0.85) 0%, rgba(31, 58, 51, 0.45) 45%, rgba(31, 58, 51, 0.15) 100%),
+    linear-gradient(180deg, rgba(31, 58, 51, 0.55) 0%, rgba(31, 58, 51, 0.05) 45%, #1F3A33 100%);
+  pointer-events: none;
+  z-index: 0;
+}
 
-  
-  .logo img {
-    width: clamp(80px, 17vw, 250px);
-    height: auto;
-    vertical-align: bottom;
-    margin-right: 0.5rem; 
-    flex-shrink: 0;
-  }
+  .hero-inner {
+  position: relative;
+  z-index: 2;
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(20px, 1.5vw, 23px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #DCE5D8;
+}
+
+.hero-seal {
+  width: clamp(32px, 3vw, 44px);
+  height: auto;
+  flex-shrink: 0;
+}
+
+.hero-title {
+  margin: 0;
+  padding: 0;
+  max-width: 15ch;
+  font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(38px, 5vw, 72px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: #F7F3EB;
+}
+
+.hero-subtitle {
+  margin: 20px 0 32px;
+  max-width: 44ch;
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(15px, 1.3vw, 19px);
+  line-height: 1.5;
+  color: #9AB099;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary {
+  background-color: #F7F3EB;
+  color: #1F3A33;
+}
+
+.btn-secondary {
+  background-color: rgba(31, 58, 51, 0.4);
+  color: #F7F3EB;
+  border: 1px solid #9AB099;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  transform: translateY(-2px);
+}
+
 
   .banner-video {
     position: absolute;
     
-    top: calc(100% + var(--pendulum-gap) + 30px);
-    left: 8%;
+    top: calc(100% + var(--pendulum-gap) - 800px);
+    left: 78%;
 
     
     width: calc(100% + var(--extra));
@@ -849,15 +930,16 @@ h1, h3, th, td {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: nowrap;
+  gap: 16px;
 
-  padding: clamp(5px, 1vw, 15px);
-  min-height: clamp(60px, 10vw, 150px);
-  gap: clamp(5px, 1.3vw, 20px);
-
+  padding: clamp(14px, 2vw, 24px) clamp(18px, 4vw, 48px);
   background-color: transparent;
   width: 100%;
   box-sizing: border-box;
+
+    background: rgba(20, 40, 35, 0.65);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(154, 176, 153, 0.22);
 }
 
 .language-flag {
@@ -900,6 +982,9 @@ h1, h3, th, td {
   border-radius: 10px;
   padding: clamp(5px, 1vw ,10px)
            clamp(8px, 1.3vw, 20px);
+
+  background-color: rgba(31, 58, 51, 0.55);
+  backdrop-filter: blur(6px);
 
 }
 
@@ -1060,7 +1145,34 @@ h1, h3, th, td {
   
 }
 
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(31, 58, 51, 0.55);
+  border: 1px solid rgba(154, 176, 153, 0.55);
+  border-radius: 999px;
+  color: #9AB099;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
 
+.lang-switch:hover {
+  border-color: #F7F3EB;
+}
+
+.lang-switch .active {
+  color: #F7F3EB;
+  font-weight: 600;
+}
+
+.lang-switch .divider {
+  opacity: 0.5;
+}
 
 
 
