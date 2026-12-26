@@ -499,7 +499,6 @@ computed: {
 
   }
 
-<<<<<<< HEAD
 .start-page > header::after {
   content: "";
   position: absolute;
@@ -596,28 +595,6 @@ computed: {
 .btn-secondary:hover {
   transform: translateY(-2px);
 }
-=======
-    position: relative;
-    overflow: visible;
-    background-color: transparent;
-    padding: 0 clamp(15px, 13vw, 200px);
-    margin: 0;
-    top: 0px;
-    top: 20px;
-    width: 100%;
-    box-sizing: border-box;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-      text-transform: uppercase;
-      font-family: 'Libre Caslon Display', serif;
-      letter-spacing: 0.15em;
-      font-size: clamp(30px, 3.2vw, 48px);
-      font-weight:bold;
-      color: white;
-  }
->>>>>>> d7bae33ba4536cde11d784a33d055eba5ca668ab
 
 
   .banner-video {
@@ -1184,7 +1161,6 @@ h1, h3, th, td {
   
 }
 
-<<<<<<< HEAD
 .lang-switch {
   display: inline-flex;
   align-items: center;
@@ -1215,13 +1191,5 @@ h1, h3, th, td {
 }
 
 
-=======
-.dropdown li.no-results {
-  padding: 8px;
-  color: #1F3A33;
-  cursor: default;
-  font-style: italic;
-}
->>>>>>> d7bae33ba4536cde11d784a33d055eba5ca668ab
 
 </style>
