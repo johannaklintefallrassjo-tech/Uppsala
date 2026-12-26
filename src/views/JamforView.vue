@@ -182,13 +182,9 @@
         </div>
       </div>
 
-<<<<<<< HEAD
- 
-=======
-      <p v-else class="empty-hint">
-        {{ t.jamfar_besk }}
-      </p>
->>>>>>> d7bae33ba4536cde11d784a33d055eba5ca668ab
+<p v-else class="empty-hint">
+    {{ t.jamfar_besk }}
+</p>
     </div>
 
 
@@ -252,12 +248,8 @@ export default {
   name: 'JamforView',
   data() {
     return {
-<<<<<<< HEAD
-      language: localStorage.getItem('language') || 'sv',      programNamesSv,
-=======
       language: localStorage.getItem('language') || 'sv',
       programNamesSv,
->>>>>>> d7bae33ba4536cde11d784a33d055eba5ca668ab
       programNamesEn,
       allStudieplaner,
       searchQuery: '',
@@ -676,10 +668,7 @@ export default {
 .logo h1 {
       margin: 0;
       font-family: 'Libre Caslon Display', serif;
-<<<<<<< HEAD
-=======
       gap: 2px;
->>>>>>> d7bae33ba4536cde11d784a33d055eba5ca668ab
       letter-spacing: 0.2em;
       font-size: clamp(60px, 6vw, 100px);
       font-weight:400;
