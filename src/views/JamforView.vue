@@ -905,7 +905,7 @@ display: flex;
 /* Vertikal staplad pelare + teckenförklaring */
 .stacked-chart-wrapper {
   display: flex;
-  align-items: stretch;
+  align-items: flex-start;
   gap: 20px;
   margin-top: 14px;
 }
@@ -937,7 +937,7 @@ display: flex;
   list-style: none;
   padding: 0;
   margin: 0;
-  flex: 1;
+  flex: 0 1 auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -959,7 +959,7 @@ display: flex;
 }
 
 .subject-name {
-  flex: 1;
+  flex: 0 1 auto;
 }
 
 .subject-percent {
