@@ -1,20 +1,24 @@
 
 <template>    
     <header class="program-banner">
-        <img
-        @click="toggleLanguage"
-        :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
-        :alt="t.flagAlt"
-        class="language_flag"
+        <router-link to="/" class="btn-back-home">
+            ← {{t.Tillbaka}}
+        </router-link>
+        <button
+            type="button"
+            class="lang-switch"
+            @click="toggleLanguage"
+            :aria-label="t.flagAlt"
         >
+            <span :class="{ active: language === 'sv' }">SV</span>
+            <span class="divider">|</span>
+            <span :class="{ active: language === 'en' }">EN</span>
+        </button>
         
         <span class="banner-title">
             {{ language === 'sv' ? 'Uppsala universitet' : 'Uppsala University' }}
         </span>
 
-        <router-link to="/" class="btn-back-home">
-            ← {{t.Tillbaka}}
-        </router-link>
     </header>
 
     <div class="program-page">
@@ -104,6 +108,7 @@
                             >
                                 <span class="course-name">
                                     {{ courseNames[course.code]?.[0] || course.code }}
+        
                                 </span>
                                 <span class="course-meta">
                                     {{ course.credits }} {{t.hp}} ↗
@@ -227,6 +232,7 @@ const studyPlan = computed(() => {
                         code: code,
                         credits: course.credits,
                         period: period.period
+                        
                     })
                 }
             }
@@ -293,8 +299,6 @@ const studyPlan = computed(() => {
     color: #D1DCD2;
     margin: 0;
 }
-
-
 
 .program-page {
     background-color: #1F3A33;
@@ -515,27 +519,53 @@ const studyPlan = computed(() => {
 }
 
 .btn-back-home {
-    color: #1F3A33;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border: 1px solid #76886B;
+    border-radius: 10px;
+    background-color: #394C45;
+    color: #F7F3EB;
     font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
     text-decoration: none;
-    font-size: 15px;
+    transition: all 0.2s ease;
 }
 
 .btn-back-home:hover {
-  background-color: #4E6558;
-  border-color: #9AB099;
-  text-decoration: none;
+    background-color: #4E6558;
+    border-color: #9AB099;
+    text-decoration: none;
 }
 
-.language_flag {
-    width: 60px;
-    height: auto;
+.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: rgba(31, 58, 51, 0.55);
+    border: 1px solid rgba(154, 176, 153, 0.55);
+    border-radius: 999px;
+    color: #9AB099;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.08em;
     cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.language_flag:hover {
-  transform: scale(1.05);
+.lang-switch:hover {
+    border-color: #F7F3EB;
 }
 
+.lang-switch .active {
+    color: #F7F3EB;
+    font-weight: 600;
+}
+
+.lang-switch .divider {
+    opacity: 0.5;
+}
 
 </style>
