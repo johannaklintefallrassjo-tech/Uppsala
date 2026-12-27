@@ -182,9 +182,6 @@
         </div>
       </div>
 
-<p v-else class="empty-hint">
-    {{ t.jamfar_besk }}
-</p>
     </div>
 
 
@@ -248,8 +245,7 @@ export default {
   name: 'JamforView',
   data() {
     return {
-      language: localStorage.getItem('language') || 'sv',
-      programNamesSv,
+      language: localStorage.getItem('language') || 'sv',      programNamesSv,
       programNamesEn,
       allStudieplaner,
       searchQuery: '',
@@ -630,7 +626,7 @@ export default {
 /* Toppbanner */
 .logo {
   background-image:
-    linear-gradient(180deg, rgba(20, 40, 35, 0.72) 0%, rgba(31, 58, 51, 0.52) 55%, #1F3A33 100%),    url("/img/vindkraft.jpeg");
+    linear-gradient(180deg, rgba(20, 40, 35, 0.72) 0%, rgba(31, 58, 51, 0.52) 55%, #1F3A33 100%),    url("/img/chip.webp");
   min-height: 100vh;
   background-size: cover;
   background-position: center;
@@ -648,14 +644,15 @@ export default {
 }
 
 .hero-brand {
-  display: inline-flex;
+display: flex;
   align-items: center;
-  gap: 10px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.85rem;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(20px, 1.5vw, 23px);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: #DCE5D8;
 }
 
 .hero-logo-img {
@@ -664,17 +661,25 @@ export default {
   flex-shrink: 0;
 }
 
+.hero-subtitle {
+   margin: 20px 0 32px;
+  max-width: 44ch;
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(15px, 1.3vw, 19px);
+  line-height: 1.5;
+  color: #9AB099;
+}
 
 .logo h1 {
-      margin: 0;
-      font-family: 'Libre Caslon Display', serif;
-      gap: 2px;
-      letter-spacing: 0.2em;
-      font-size: clamp(60px, 6vw, 100px);
-      font-weight:400;
-      color: var(--text-light);
-       letter-spacing: 0.04em;
-  max-width: 14ch;
+  margin: 0;
+  padding: 0;
+  max-width: 15ch;
+  font-family: 'Libre Caslon Display', serif;
+  font-size: clamp(38px, 5vw, 72px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: #F7F3EB;
 }
 
 .jamfor-container {

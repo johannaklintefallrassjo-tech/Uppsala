@@ -2,7 +2,7 @@
     <header class="page-header">
       <img
         class="banner-bg"
-        src="/img/valkompass.jpg"
+        src="/img/labb.webp"
         alt=""
       />
         <div class="banner-fog" aria-hidden="true"></div>
@@ -1233,11 +1233,10 @@ export default {
   line-height: 1.08;
   letter-spacing: 0.01em;
   color: #F7F3EB;
-  align-items: left;
 }
 
 .hero-subtitle {
-  margin: 20px 0 0;
+  margin: 20px 0 32px;
   max-width: 44ch;
   font-family: 'DM Sans', sans-serif;
   font-size: clamp(15px, 1.3vw, 19px);
