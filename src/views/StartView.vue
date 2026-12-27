@@ -212,6 +212,15 @@
 </section>
 </div>
 
+<router-link
+  to="/chat"
+  class="btn-chat-fab"
+  :aria-label="language === 'sv' ? 'Gå till chatten' : 'Go to chat'"
+>
+  {{ language === 'sv' ? 'Fråga chatten' : 'Ask chat' }} →
+</router-link>
+
+
 <footer>
 <div class="footer">
 
@@ -1191,5 +1200,20 @@ h1, h3, th, td {
 }
 
 
+.btn-chat-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  padding: 10px 16px;
+  border-radius: 9999999px;
+  border: 1px solid #9AB099;
+  background: #1F3A33;
+  color: #F7F3EB;
+  text-decoration: none;
+   width: 60px;
+  height: 60px;
+    display: grid;
+  place-items: center;
+}
 
 </style>
