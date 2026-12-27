@@ -264,6 +264,16 @@ const studyPlan = computed(() => {
     margin: 0;
 }
 
+.program-image {
+    width: 100%;
+    height: 42vh;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+    margin: 0;
+    margin-bottom: 0;
+}
+
 .program-type {
     font-family: 'Libre Caslon Display', serif;
   font-size: clamp(22px, 2.5vw, 38px);
@@ -275,19 +285,9 @@ const studyPlan = computed(() => {
     margin: 0;
 }
 
-.program-image {
-    width: 100%;
-    height: 42vh;
-    object-fit: cover;
-    border-radius: 6px;
-    display: block;
-    margin: 0;
-    margin-bottom: 0;
-}
-
 .program-description, .program-teaching, .program-career {
-    font-family: 'Libre Caslon Display', serif;
-  font-size: clamp(10px, 1.5vw, 22px);
+    font-family: 'DM Sans', serif;
+  font-size: clamp(10px, 1.5vw, 15px);
   font-weight: 400;
     line-height: 1.6;
     color: #D1DCD2;
@@ -323,11 +323,13 @@ const studyPlan = computed(() => {
 
 .leftview h1 {
     margin: 0;
-    font-size: 38px;
-    letter-spacing: 2px;
+    font-size: clamp(22px, 2.2vw, 35px);
+    letter-spacing: 1px;
     text-transform: uppercase;
     color: #F3F3EB;
-    overflow-wrap: break-word;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
     line-height: 1;
 }
 
