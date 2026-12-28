@@ -1,5 +1,5 @@
 
-<template>    
+<template>  
     <header class="program-banner">
         <router-link to="/" class="btn-back-home">
             ← {{t.Tillbaka}}
@@ -15,10 +15,23 @@
             <span :class="{ active: language === 'en' }">EN</span>
         </button>
         
-        <span class="banner-title">
-            {{ language === 'sv' ? 'Uppsala universitet' : 'Uppsala University' }}
-        </span>
 
+        <div class="search-box">
+            <img src="/img/search.webp" style="width:20px;height:20px">
+            <input type="text" v-model="searchQuery" :placeholder="t.searchPlaceholder">
+
+            <ul v-if="searchQuery !== ''" class="dropdown">
+                <li v-for="item in searchResults" :key="getProgramPath(item)">
+                    <router-link :to="getProgramPath(item)" @click="searchQuery = ''">
+                        {{ getProgramName(item) }}
+                    </router-link>
+                </li>
+
+                <li v-if="searchResults.length === 0" class="no-results">
+                    {{t.ingen_match}} "{{ searchQuery }}"
+                </li>
+            </ul>
+        </div>   
     </header>
 
     <div class="program-page">
@@ -143,6 +156,7 @@ import JamforView from './JamforView.vue'
 import courseNamesSv from '../../server/data/course_names_sv.json'
 import courseNamesEn from '../../server/data/course_names_en.json'
 import classificationsEn from '../../server/data/classifications-profiles_en.json'
+import programAliases from '@/data/programAliases.json'
 
 const route = useRoute()
 
@@ -188,23 +202,105 @@ const programData = computed(() => {
     return jamfor.getProgramData(route.params.id)
 })
 
+const { ingenjorsprogram, kandidatprogram, masterprogram } = {
+    ingenjorsprogram: [
+        { code: 'TEL2Y' },
+        { code: 'TES2Y' },
+        { code: 'TIE2Y' },
+        { code: 'TIT2Y' },
+        { code: 'TKT2Y' },
+        { code: 'TMV2Y' },
+        { code: 'TMB2Y' },
+        { code: 'TST2Y' },
+        { code: 'TTF2Y' },
+        { code: 'TTM2Y' },
+        { code: 'teknisk-matematik', name: 'Civilingenjörsprogrammet i teknisk matematik' },
+        { code: 'TBY1Y' },
+        { code: 'TEL1Y' },
+        { code: 'TMA1Y' },
+        { code: 'TME1Y' },
+        { code: 'landskapsingenjor', name: 'Landskapsingenjörsprogrammet – Uppsala' }
+    ],
+
+    kandidatprogram: [
+        { code: 'TBM1K' },
+        { code: 'TDV1K' },
+        { code: 'TEO1K' },
+        { code: 'TFY1K' },
+        { code: 'TGE1K' },
+        { code: 'TKE1K' },
+        { code: 'TKV1K' },
+        { code: 'TMA1K' }
+    ],
+
+    masterprogram: [
+        { code: 'TAK2M' },
+        { code: 'TBT2M' },
+        { code: 'TDA2M_BIMA' },
+        { code: 'TBK2M' },
+        { code: 'TBI2M' },
+        { code: 'TDA2M' },
+        { code: 'TDV2M' },
+        { code: 'TEF2M' },
+        { code: 'TEB2M' },
+        { code: 'TFY2M' },
+        { code: 'TFE2M' },
+        { code: 'TGV2M' },
+        { code: 'THH2M' },
+        { code: 'THU2M' },
+        { code: 'master-hallbar-utveckling-av-kustomraden', name: 'Masterprogram i hållbar utveckling av kustområden' },
+        { code: 'TIS2M' },
+        { code: 'TIL2M' },
+        { code: 'TKE2M' },
+        { code: 'TKT2M' },
+        { code: 'TMA2M' },
+        { code: 'TMV2M' },
+        { code: 'TPA2M' },
+        { code: 'master-tillampad-berakningsvetenskap  ', name: 'Masterprogram i tillämpad beräkningsvetenskap' },
+        { code: 'TVP2N' }
+    ]
+}
+
 const searchQuery = ref('')
 
 const searchResults = computed(() => {
     const sokord = searchQuery.value.toLowerCase()
+    if (!sokord) return []
 
     const allaAlternativ = [
-        { name: "Valkompass", path: "/Valkompass" },
-        { name: "Jämför program", path: "/jamfor" },
+        { name: t.value.valkompass, path: "/Valkompass" },
+        { name: t.value.jamfor, path: "/jamfor" },
         ...ingenjorsprogram,
         ...kandidatprogram,
         ...masterprogram
     ]
 
-    return allaAlternativ.filter(item =>
-        item.name.toLowerCase().includes(sokord)
-    )
+    return allaAlternativ.filter(item => {
+        const code = item.code || ''
+        const displayName = getProgramName(item).toLowerCase()
+        const codeMatch = (code || item.path || '').toLowerCase().includes(sokord)
+
+        const aliases = item.aliases || programAliases[code] || []
+        const aliasMatch = aliases.some(alias => alias.toLowerCase().includes(sokord))
+
+        return displayName.includes(sokord) || codeMatch || aliasMatch
+    })
 })
+
+function getProgramPath(item) {
+    return item.path || `/program/${item.code}`
+}
+
+function getProgramName(item) {
+    const code = item.code || item.path?.split('/').pop()
+    const entry = programNames.value[code]
+
+    if (Array.isArray(entry)) {
+        return entry[0] || item.name || code
+    }
+
+    return entry || item.name || code
+}
 
 const programTypes = computed(() => ({
     '2Y': t.value['2Y'],
@@ -252,14 +348,19 @@ const studyPlan = computed(() => {
     color: #1F3A33;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 10px;
     padding: 0 30px;
     box-sizing: border-box;
+    position: relative;
 }
 
 .banner-title {
     font-family: 'Libre Caslon Display', serif;
     font-size: 30px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 .program-header {
@@ -358,9 +459,58 @@ const studyPlan = computed(() => {
 .search-box {
     position: relative;
     display: flex;
-    flex-direction: row;
     align-items: center;
-    gap: 8px;
+    align-self: center;
+    gap: clamp(4px, 0.6vw, 8px);
+    width: 30%;
+    max-width: 300px;
+    flex: 0 1 300px;
+    min-width: 0;
+    box-sizing: border-box;
+    margin-left: auto;
+    border: 1.5px solid #9AB099;
+    border-radius: 10px;
+    padding: clamp(5px, 1vw, 10px)
+             clamp(8px, 1.3vw, 20px);
+    background-color: rgba(31, 58, 51, 0.55);
+    backdrop-filter: blur(6px);
+}
+
+.search-box input {
+    width: 100%;
+    min-width: 0;
+    font-size: clamp(12px, 1.2vw, 16px);
+    background-color: transparent;
+    border: none;
+    outline: none;
+    color: #F7F3EB;
+}
+
+.search-box input::placeholder {
+    color: #9AB099;
+}
+
+.search-box:focus-within {
+    border-color: #F7F3EB;
+}
+
+.dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 100%;
+    background: #9AB099;
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 0 0;
+    z-index: 100;
+}
+
+.dropdown li a {
+    display: block;
+    padding: 8px;
+    color: #1F3A33;
+    text-decoration: none;
 }
 
 .search-box img {
