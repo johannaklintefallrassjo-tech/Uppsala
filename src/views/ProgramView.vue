@@ -343,14 +343,14 @@ const studyPlan = computed(() => {
 <style scoped>
 .program-banner {
     width: 100%;
-    height: 55px;
-    background-color: #9AB099;
+    height: 80px;
+    background-color: #192F29;
     color: #1F3A33;
     display: flex;
     align-items: center;
     justify-content: flex-start;
     gap: 10px;
-    padding: 0 30px;
+    padding: 0 clamp(18px, 4vw, 48px);
     box-sizing: border-box;
     position: relative;
 }

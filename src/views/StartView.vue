@@ -957,7 +957,8 @@ h1, h3, th, td {
   justify-content: space-between;
   gap: 16px;
 
-  padding: clamp(14px, 2vw, 24px) clamp(18px, 4vw, 48px);
+  height: 80px;
+  padding: 0 clamp(18px, 4vw, 48px);
   background-color: transparent;
   width: 100%;
   box-sizing: border-box;
