@@ -1270,8 +1270,8 @@ export default {
     ),
     radial-gradient(
       circle at 50% 45%,
-        linear-gradient(180deg, rgba(31, 58, 51, 0.55) 0%, rgba(31, 58, 51, 0.05) 45%, #1F3A33 100%);
-    );
+        linear-gradient(180deg, rgba(31, 58, 51, 0.55) 0%, rgba(31, 58, 51, 0.05) 45%, #1F3A33 100%),
+    ),
 }
 
 

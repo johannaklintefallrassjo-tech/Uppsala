@@ -1,20 +1,37 @@
 
-<template>    
+<template>  
     <header class="program-banner">
-        <img
-        @click="toggleLanguage"
-        :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
-        :alt="t.flagAlt"
-        class="language_flag"
-        >
-        
-        <span class="banner-title">
-            {{ language === 'sv' ? 'Uppsala universitet' : 'Uppsala University' }}
-        </span>
-
         <router-link to="/" class="btn-back-home">
             ← {{t.Tillbaka}}
         </router-link>
+        <button
+            type="button"
+            class="lang-switch"
+            @click="toggleLanguage"
+            :aria-label="t.flagAlt"
+        >
+            <span :class="{ active: language === 'sv' }">SV</span>
+            <span class="divider">|</span>
+            <span :class="{ active: language === 'en' }">EN</span>
+        </button>
+        
+
+        <div class="search-box">
+            <img src="/img/search.webp" style="width:20px;height:20px">
+            <input type="text" v-model="searchQuery" :placeholder="t.searchPlaceholder">
+
+            <ul v-if="searchQuery !== ''" class="dropdown">
+                <li v-for="item in searchResults" :key="getProgramPath(item)">
+                    <router-link :to="getProgramPath(item)" @click="searchQuery = ''">
+                        {{ getProgramName(item) }}
+                    </router-link>
+                </li>
+
+                <li v-if="searchResults.length === 0" class="no-results">
+                    {{t.ingen_match}} "{{ searchQuery }}"
+                </li>
+            </ul>
+        </div>   
     </header>
 
     <div class="program-page">
@@ -104,6 +121,7 @@
                             >
                                 <span class="course-name">
                                     {{ courseNames[course.code]?.[0] || course.code }}
+        
                                 </span>
                                 <span class="course-meta">
                                     {{ course.credits }} {{t.hp}} ↗
@@ -138,6 +156,7 @@ import JamforView from './JamforView.vue'
 import courseNamesSv from '../../server/data/course_names_sv.json'
 import courseNamesEn from '../../server/data/course_names_en.json'
 import classificationsEn from '../../server/data/classifications-profiles_en.json'
+import programAliases from '@/data/programAliases.json'
 
 const route = useRoute()
 
@@ -183,23 +202,105 @@ const programData = computed(() => {
     return jamfor.getProgramData(route.params.id)
 })
 
+const { ingenjorsprogram, kandidatprogram, masterprogram } = {
+    ingenjorsprogram: [
+        { code: 'TEL2Y' },
+        { code: 'TES2Y' },
+        { code: 'TIE2Y' },
+        { code: 'TIT2Y' },
+        { code: 'TKT2Y' },
+        { code: 'TMV2Y' },
+        { code: 'TMB2Y' },
+        { code: 'TST2Y' },
+        { code: 'TTF2Y' },
+        { code: 'TTM2Y' },
+        { code: 'teknisk-matematik', name: 'Civilingenjörsprogrammet i teknisk matematik' },
+        { code: 'TBY1Y' },
+        { code: 'TEL1Y' },
+        { code: 'TMA1Y' },
+        { code: 'TME1Y' },
+        { code: 'landskapsingenjor', name: 'Landskapsingenjörsprogrammet – Uppsala' }
+    ],
+
+    kandidatprogram: [
+        { code: 'TBM1K' },
+        { code: 'TDV1K' },
+        { code: 'TEO1K' },
+        { code: 'TFY1K' },
+        { code: 'TGE1K' },
+        { code: 'TKE1K' },
+        { code: 'TKV1K' },
+        { code: 'TMA1K' }
+    ],
+
+    masterprogram: [
+        { code: 'TAK2M' },
+        { code: 'TBT2M' },
+        { code: 'TDA2M_BIMA' },
+        { code: 'TBK2M' },
+        { code: 'TBI2M' },
+        { code: 'TDA2M' },
+        { code: 'TDV2M' },
+        { code: 'TEF2M' },
+        { code: 'TEB2M' },
+        { code: 'TFY2M' },
+        { code: 'TFE2M' },
+        { code: 'TGV2M' },
+        { code: 'THH2M' },
+        { code: 'THU2M' },
+        { code: 'master-hallbar-utveckling-av-kustomraden', name: 'Masterprogram i hållbar utveckling av kustområden' },
+        { code: 'TIS2M' },
+        { code: 'TIL2M' },
+        { code: 'TKE2M' },
+        { code: 'TKT2M' },
+        { code: 'TMA2M' },
+        { code: 'TMV2M' },
+        { code: 'TPA2M' },
+        { code: 'master-tillampad-berakningsvetenskap  ', name: 'Masterprogram i tillämpad beräkningsvetenskap' },
+        { code: 'TVP2N' }
+    ]
+}
+
 const searchQuery = ref('')
 
 const searchResults = computed(() => {
     const sokord = searchQuery.value.toLowerCase()
+    if (!sokord) return []
 
     const allaAlternativ = [
-        { name: "Valkompass", path: "/Valkompass" },
-        { name: "Jämför program", path: "/jamfor" },
+        { name: t.value.valkompass, path: "/Valkompass" },
+        { name: t.value.jamfor, path: "/jamfor" },
         ...ingenjorsprogram,
         ...kandidatprogram,
         ...masterprogram
     ]
 
-    return allaAlternativ.filter(item =>
-        item.name.toLowerCase().includes(sokord)
-    )
+    return allaAlternativ.filter(item => {
+        const code = item.code || ''
+        const displayName = getProgramName(item).toLowerCase()
+        const codeMatch = (code || item.path || '').toLowerCase().includes(sokord)
+
+        const aliases = item.aliases || programAliases[code] || []
+        const aliasMatch = aliases.some(alias => alias.toLowerCase().includes(sokord))
+
+        return displayName.includes(sokord) || codeMatch || aliasMatch
+    })
 })
+
+function getProgramPath(item) {
+    return item.path || `/program/${item.code}`
+}
+
+function getProgramName(item) {
+    const code = item.code || item.path?.split('/').pop()
+    const entry = programNames.value[code]
+
+    if (Array.isArray(entry)) {
+        return entry[0] || item.name || code
+    }
+
+    return entry || item.name || code
+}
 
 const programTypes = computed(() => ({
     '2Y': t.value['2Y'],
@@ -227,6 +328,7 @@ const studyPlan = computed(() => {
                         code: code,
                         credits: course.credits,
                         period: period.period
+                        
                     })
                 }
             }
@@ -241,19 +343,24 @@ const studyPlan = computed(() => {
 <style scoped>
 .program-banner {
     width: 100%;
-    height: 55px;
-    background-color: #9AB099;
+    height: 80px;
+    background-color: #192F29;
     color: #1F3A33;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 0 30px;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 0 clamp(18px, 4vw, 48px);
     box-sizing: border-box;
+    position: relative;
 }
 
 .banner-title {
     font-family: 'Libre Caslon Display', serif;
     font-size: 30px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 .program-header {
@@ -261,17 +368,6 @@ const studyPlan = computed(() => {
     text-align: left;
     margin-left: 20px;
     font-size: 16px;
-    margin: 0;
-}
-
-.program-type {
-    font-family: 'Libre Caslon Display', serif;
-  font-size: clamp(22px, 2.5vw, 38px);
-  font-weight: 400;
-    font-size: 13px;
-    color: #9DB4A0;
-    letter-spacing: 2px;
-    text-transform: uppercase;
     margin: 0;
 }
 
@@ -285,16 +381,25 @@ const studyPlan = computed(() => {
     margin-bottom: 0;
 }
 
-.program-description, .program-teaching, .program-career {
+.program-type {
     font-family: 'Libre Caslon Display', serif;
-  font-size: clamp(10px, 1.5vw, 22px);
+  font-size: clamp(22px, 2.5vw, 38px);
+  font-weight: 400;
+    font-size: 13px;
+    color: #9DB4A0;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.program-description, .program-teaching, .program-career {
+    font-family: 'DM Sans', serif;
+  font-size: clamp(10px, 1.5vw, 15px);
   font-weight: 400;
     line-height: 1.6;
     color: #D1DCD2;
     margin: 0;
 }
-
-
 
 .program-page {
     background-color: #1F3A33;
@@ -323,11 +428,13 @@ const studyPlan = computed(() => {
 
 .leftview h1 {
     margin: 0;
-    font-size: 38px;
-    letter-spacing: 2px;
+    font-size: clamp(22px, 2.2vw, 35px);
+    letter-spacing: 1px;
     text-transform: uppercase;
     color: #F3F3EB;
-    overflow-wrap: break-word;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
     line-height: 1;
 }
 
@@ -352,9 +459,58 @@ const studyPlan = computed(() => {
 .search-box {
     position: relative;
     display: flex;
-    flex-direction: row;
     align-items: center;
-    gap: 8px;
+    align-self: center;
+    gap: clamp(4px, 0.6vw, 8px);
+    width: 30%;
+    max-width: 300px;
+    flex: 0 1 300px;
+    min-width: 0;
+    box-sizing: border-box;
+    margin-left: auto;
+    border: 1.5px solid #9AB099;
+    border-radius: 10px;
+    padding: clamp(5px, 1vw, 10px)
+             clamp(8px, 1.3vw, 20px);
+    background-color: rgba(31, 58, 51, 0.55);
+    backdrop-filter: blur(6px);
+}
+
+.search-box input {
+    width: 100%;
+    min-width: 0;
+    font-size: clamp(12px, 1.2vw, 16px);
+    background-color: transparent;
+    border: none;
+    outline: none;
+    color: #F7F3EB;
+}
+
+.search-box input::placeholder {
+    color: #9AB099;
+}
+
+.search-box:focus-within {
+    border-color: #F7F3EB;
+}
+
+.dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 100%;
+    background: #9AB099;
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 0 0;
+    z-index: 100;
+}
+
+.dropdown li a {
+    display: block;
+    padding: 8px;
+    color: #1F3A33;
+    text-decoration: none;
 }
 
 .search-box img {
@@ -513,27 +669,53 @@ const studyPlan = computed(() => {
 }
 
 .btn-back-home {
-    color: #1F3A33;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border: 1px solid #76886B;
+    border-radius: 10px;
+    background-color: #394C45;
+    color: #F7F3EB;
     font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
     text-decoration: none;
-    font-size: 15px;
+    transition: all 0.2s ease;
 }
 
 .btn-back-home:hover {
-  background-color: #4E6558;
-  border-color: #9AB099;
-  text-decoration: none;
+    background-color: #4E6558;
+    border-color: #9AB099;
+    text-decoration: none;
 }
 
-.language_flag {
-    width: 60px;
-    height: auto;
+.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: rgba(31, 58, 51, 0.55);
+    border: 1px solid rgba(154, 176, 153, 0.55);
+    border-radius: 999px;
+    color: #9AB099;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.08em;
     cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.language_flag:hover {
-  transform: scale(1.05);
+.lang-switch:hover {
+    border-color: #F7F3EB;
 }
 
+.lang-switch .active {
+    color: #F7F3EB;
+    font-weight: 600;
+}
+
+.lang-switch .divider {
+    opacity: 0.5;
+}
 
 </style>
