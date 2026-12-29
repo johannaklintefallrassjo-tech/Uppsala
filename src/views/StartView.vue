@@ -226,20 +226,34 @@
 
 <div>
 <h2>{{t.kontakt}}</h2>
-<button type="submit">uppsala@universitet.com</button>
-<button type="submit">0701234567</button>
+<a
+  href="mailto:uppsala@universitet.com"
+>
+  {{ language === 'sv' ? 'Mejla oss' : 'Email us' }}
+</a>
+
+<a href="tel:+46184710000" class="btn-phone">
+  {{ language === 'sv' ? 'Ring oss' : 'Call us' }}
+</a>
 </div>
 
 <div>
 <h2>{{t.besok}}</h2>
- <button type="submit">Polacksbacken 18 </button>
-  <button type="submit">{{t.wifi}} </button>
-
+ <a
+  href="https://www.google.com/maps/search/?api=1&query=%C3%85ngstr%C3%B6mlaboratoriet,+Regementsv%C3%A4gen+10,+752+37+Uppsala"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  {{ language === 'sv' ? 'Visa på kartan' : 'Open in maps' }}
+</a>
  </div>
 
 <div>
 <h2>{{t.genvag}}</h2>
- <button type="submit">{{t.ledigajobb}} </button>
+<router-link to="/valkompass" class="nav-pill">Valkompass</router-link>
+  <router-link to="/jamfor" class="nav-pill">Jämför</router-link>
+  <router-link to="/chat" class="nav-pill">Chatt</router-link>
+  <router-link to="/admin" class="nav-pill">Admin</router-link>
 
  </div>
 
@@ -1093,16 +1107,18 @@ h1, h3, th, td {
 
 }
 
-.footer button {
+.footer a {
   background: none;
   border: none;
   color: #1F3A33;
   padding: 0;       
   font-size: clamp(12px, 1.1vw, 16px);
   overflow-wrap: anywhere;    
-  cursor: pointer;    
+  cursor: pointer; 
+  font-family: 'DM Sans', sans-serif;
+
 }
-.footer button:hover {
+.footer a:hover {
   text-decoration: underline;
 }
 
@@ -1212,7 +1228,7 @@ h1, h3, th, td {
   text-decoration: none;
    width: 60px;
   height: 60px;
-    display: grid;
+  display: grid;
   place-items: center;
 }
 

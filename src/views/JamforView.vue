@@ -1049,19 +1049,6 @@ display: flex;
   margin-top: 24px;
 }
 
-.language_flag {
-  width: 90px;
-  height: 63px;
-  padding: 10px;
-  box-sizing: content-box;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-
-.language_flag:hover {
-  transform: scale(1.05);
-}
 
 .lang-switch {
    position: fixed;
