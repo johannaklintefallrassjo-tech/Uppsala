@@ -2,12 +2,16 @@
   <div class="admin-page">
     <router-link to="/" class="btn-back-home">← {{t.Tillbaka}}</router-link>
 
-    <img
-  @click="toggleLanguage"
-  :src="language === 'sv' ? '/img/uk_flag.webp' : '/img/sweden_flag.webp'"
-  :alt="t.flagAlt"
-  class="language-flag"
-/>
+    <button
+        type="button"
+        class="lang-switch"
+        @click="toggleLanguage"
+        :aria-label="t.flagAlt"
+      >
+        <span :class="{ active: language === 'sv' }">SV</span>
+        <span class="divider">|</span>
+        <span :class="{ active: language === 'en' }">EN</span>
+    </button>
 
     <div v-if="!isLoggedIn" class="admin-card login-card">
       <h1>{{t.admin}}</h1>
@@ -812,20 +816,6 @@ h1, h2 {
   cursor: pointer;
 }
 
-.language-flag {
-position: fixed;
-  bottom: 24px;
-  left: 30px;
-  z-index: 9999;
-  width: 90px;
-  height: 63px;
-  padding: 10px;
-  box-sizing: content-box;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-
 .tables-container {
   display: flex;
   gap: clamp(5px, 1vw,10px);                      /* Luft mellan tabellerna */
@@ -995,5 +985,41 @@ align-items: flex-start;
   margin: auto;
   text-align: center;
 }
+
+.lang-switch {
+  position: fixed;
+  top: 24px;
+  left: 150px;
+  z-index: 110;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(31, 58, 51, 0.55);
+  border: 1px solid rgba(154, 176, 153, 0.55);
+  border-radius: 999px;
+  color: #9AB099;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+  width:80px;
+  height: 24px;
+}
+
+.lang-switch:hover {
+  border-color: #F7F3EB;
+}
+
+.lang-switch .active {
+  color: #F7F3EB;
+  font-weight: 600;
+}
+
+.lang-switch .divider {
+  opacity: 0.5;
+}
+
 
 </style>

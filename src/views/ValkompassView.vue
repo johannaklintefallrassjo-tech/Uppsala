@@ -46,11 +46,9 @@
         ↺ {{t.Börja_om}}
       </button>
 
-      <!--Header enbart på resultatsidan-->
       <h1 v-if="isFinished">{{t.Valkompass_Resultat}}</h1>
       <hr v-if="isFinished" />
 
-      <!--Valkompassens välkomstsida-->
       <div v-if="!hasStarted" class="kompass-intro">
         <!--figurererna-->
         <div class="intro-figures">
@@ -468,13 +466,11 @@ export default {
   border-top: 1px solid #4B536D;
 }
 
-/*Gjorde denna för att förhindra att själva webbsidan scrollas */
 :global(html:has(.kompass-result-mode)),
 :global(body:has(.kompass-result-mode)) {
   overflow: hidden;
 }
-
-/* Diskret tillbaka-knapp */
+ 
 .kompass-page > .btn-back-home {
   position: fixed;
   top: 24px;
