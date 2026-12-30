@@ -59,6 +59,11 @@
                     ? programCareerSv[route.params.id]
                     : programCareerEn[route.params.id] }}
             </p>
+
+            <details>
+                <summary>läs mer</summary>
+                <p>Här finns den längre texten.</p>
+            </details>
         </div>
         
         <div class="rightview">
@@ -468,7 +473,7 @@ const studyPlan = computed(() => {
     min-width: 0;
     box-sizing: border-box;
     margin-left: auto;
-    border: 1.5px solid #9AB099;
+    border: 1px solid rgba(247, 243, 235, 0.6);
     border-radius: 10px;
     padding: clamp(5px, 1vw, 10px)
              clamp(8px, 1.3vw, 20px);
@@ -487,7 +492,7 @@ const studyPlan = computed(() => {
 }
 
 .search-box input::placeholder {
-    color: #9AB099;
+    color: #DCE5D8;
 }
 
 .search-box:focus-within {
@@ -517,15 +522,17 @@ const studyPlan = computed(() => {
     width: 20px;
     height: 20px;
     margin: 0;
+    filter: brightness(0) invert(1);
 }
 
 .stacked-chart-wrapper {
     font-family:'DM Sans', sans-serif;
     display: flex;
     gap: 25px;
-    background-color: #394C46;
+    background-color: transparent;
+    color: #F7F3EB;
     border-radius: 6px;
-    padding: 25px;
+    padding: 12px 0;
     align-items: stretch;
 }
 
@@ -571,7 +578,7 @@ const studyPlan = computed(() => {
     font-family: 'Libre Caslon Display', serif;
   font-size: clamp(18px, 2.0vw, 32px);
   font-weight: 400;
-    color: #D1DCD2;
+    color: #F7F3EB;
     letter-spacing: 2px;
     text-transform: uppercase;
     padding: 0;
@@ -583,10 +590,10 @@ const studyPlan = computed(() => {
 }
 
 .studyplan-card {
-    background-color: #394C46;
-    border: 1px solid #7B9075;
+    background-color: transparent;
+    border: none;
     border-radius: 6px;
-    padding: 20px;
+    padding: 0;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -672,10 +679,10 @@ const studyPlan = computed(() => {
     display: inline-flex;
     align-items: center;
     padding: 8px 16px;
-    border: 1px solid #76886B;
+    border: 1px solid #F7F3EB;
     border-radius: 10px;
-    background-color: #394C45;
-    color: #F7F3EB;
+    background-color: #F7F3EB;
+    color: #1F3A33;
     font-family: 'DM Sans', sans-serif;
     font-size: 0.8rem;
     font-weight: 500;
@@ -684,8 +691,8 @@ const studyPlan = computed(() => {
 }
 
 .btn-back-home:hover {
-    background-color: #4E6558;
-    border-color: #9AB099;
+    background-color: #DCE5D8;
+    border-color: #DCE5D8;
     text-decoration: none;
 }
 
@@ -695,7 +702,7 @@ const studyPlan = computed(() => {
     gap: 8px;
     padding: 6px 12px;
     background: rgba(31, 58, 51, 0.55);
-    border: 1px solid rgba(154, 176, 153, 0.55);
+    border: 1px solid rgba(247, 243, 235, 0.6);
     border-radius: 999px;
     color: #9AB099;
     font-family: 'DM Sans', sans-serif;
