@@ -131,7 +131,7 @@
     "admin": "Admin",
     "hp" : "hp",
     "ingen_match" : "Inga program matchade", 
-    "jamfar_besk": "Sök efter ett program ovan och klicka på \"Lägg till program\" för att börja jämföra."
+    "jamfor_besk": "Sök efter ett program nedan och klicka på \"Lägg till program\" för att börja jämföra program."
   },
   "en": {
     "university": "UPPSALA UNIVERSITY",
@@ -268,6 +268,6 @@
     "admin":"Admin",
     "hp" : "ECTS credit", 
     "ingen_match" : "No program matches",
-    "jamfar_besk": "Search for a program above and click \"Add program\" to start comparing."
+    "jamfor_besk": "Search for a program below and click \"Add program\" to start comparing programs."
 }
 }

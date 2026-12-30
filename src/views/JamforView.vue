@@ -37,7 +37,7 @@
       <div class="selector-box">
         <label for="program-search">{{t.sok_och_lagg_till}}</label>
         <p>
-        Sök efter ett program nedan och klicka på "Lägg till program" för att jämföra olika program med varandra.
+        {{t.jamfor_besk}}
       </p>
         <div class="search-row">
           <div class="search-box">
@@ -181,11 +181,7 @@
           </div>
         </div>
       </div>
-
     </div>
-
-
-
 </div>
 
  
