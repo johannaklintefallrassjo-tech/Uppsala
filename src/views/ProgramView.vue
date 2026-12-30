@@ -59,11 +59,14 @@
                     ? programCareerSv[route.params.id]
                     : programCareerEn[route.params.id] }}
             </p>
-
+            <!-- 
             <details>
-                <summary>läs mer</summary>
-                <p>Här finns den längre texten.</p>
+                <summary>
+                    {{ language === 'sv' ? 'Läs mer' : 'Read more' }}
+                </summary>
+                <p>{{ programMore[route.params.id]?.[language] }}</p>
             </details>
+        -->
         </div>
         
         <div class="rightview">
@@ -162,6 +165,7 @@ import courseNamesSv from '../../server/data/course_names_sv.json'
 import courseNamesEn from '../../server/data/course_names_en.json'
 import classificationsEn from '../../server/data/classifications-profiles_en.json'
 import programAliases from '@/data/programAliases.json'
+
 
 const route = useRoute()
 
